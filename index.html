@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Young App Solutions | Software und Apps für Betriebe</title>
+  <meta name="description" content="Web-Anwendungen und Apps für Betriebe mit 1 bis 30 Mitarbeitern. Ohne überflüssige Funktionen. Erste Version nach einer Woche einsatzbereit. Dr.-Ing. Manuel Jung." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.young-app-solutions.de/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:site_name" content="Young App Solutions" />
+  <meta property="og:title" content="Young App Solutions | Software und Apps für Betriebe" />
+  <meta property="og:description" content="Web-Anwendungen und Apps für Betriebe mit 1 bis 30 Mitarbeitern. Ohne überflüssige Funktionen. Erste Version nach rund einer Woche. Dr.-Ing. Manuel Jung." />
+  <meta property="og:url" content="https://www.young-app-solutions.de/" />
+  <meta property="og:image" content="https://www.young-app-solutions.de/assets/laptop-dashboard.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/hero-banner-poster.webp" fetchpriority="high" />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Young App Solutions",
+    "url": "https://www.young-app-solutions.de/",
+    "logo": "https://www.young-app-solutions.de/assets/logo.svg",
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "Young Solutions",
+      "url": "https://www.young-solutions.de/"
+    },
+    "founder": {
+      "@type": "Person",
+      "name": "Dr.-Ing. Manuel Jung"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Neue Straße 49",
+      "postalCode": "72138",
+      "addressLocality": "Kirchentellinsfurt",
+      "addressRegion": "Baden-Württemberg",
+      "addressCountry": "DE"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+49-7121-1591802",
+      "email": "manuel.jung@young-solutions.de",
+      "contactType": "customer service",
+      "availableLanguage": ["German", "English"]
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ======================= HEADER ======================= -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo" aria-label="Young App Solutions Startseite">
+        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="145" height="58" />
+      </a>
+
+      <nav class="nav-links" aria-label="Hauptnavigation">
+        <a href="projekte.html" class="nav-link nav-link--highlight">Projekte</a>
+        <a href="#preise" class="nav-link">Preise</a>
+        <a href="#ueber-mich" class="nav-link">Über mich</a>
+        <a href="#kontakt" class="nav-link">Kontakt</a>
+        <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--roof" title="Zur Dachmarke Young Solutions">Young Solutions</a>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Menü öffnen" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="projekte.html">Projekte</a>
+      <a href="#preise">Preise</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer">Dachmarke: Young Solutions</a>
+      <a href="https://www.young-net-solutions.de" target="_blank" rel="noopener noreferrer">Webdesign: Young Net Solutions</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= SEKTION 1: HERO SECTION ======================= -->
+    <section class="hero">
+      <div class="hero-video-bg" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/hero-banner-poster.webp">
+          <source src="assets/hero-banner.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hero-badge-lila">
+            <span class="badge-dot-lila" aria-hidden="true"></span>
+            <span>Software für Betriebe mit 1 bis 30 Mitarbeitern</span>
+          </div>
+
+          <h1 class="h1-hero">
+            <span class="hero-line">Software für deinen Betrieb.</span>
+            <span class="hero-line text-accent">Ohne überflüssige Funktionen.</span>
+          </h1>
+
+          <p class="lead">
+            Viele Programme haben etliche Optionen, die niemand versteht oder braucht und die sich nicht ausblenden lassen. Ich entwickle Anwendungen mit genau den Funktionen, die dein Betrieb im Alltag benötigt. Die erste Version steht nach rund einer Woche.
+          </p>
+
+          <div class="hero-actions">
+            <a href="projekte.html#ki-demo" class="btn btn--primary">
+              Sprachdemo testen
+            </a>
+            <a href="projekte.html#projekte" class="btn btn--outline">
+              Projekte ansehen
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              Erste Version nach rund einer Woche
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              Für Smartphone, Tablet und Computer
+            </div>
+            <div class="trust-item">
+              <span class="trust-dot" aria-hidden="true"></span>
+              Kleine Anwendungen ab 500 Euro
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Right Card: Typische Einsatzbereiche -->
+        <div class="hero-hub-card">
+          <div class="hub-card__header">
+            <h2 class="hub-card__title">Typische Einsatzbereiche</h2>
+            <span class="status-badge status-badge--indigo">
+              Praxis
+            </span>
+          </div>
+
+          <div class="hub-branches-list">
+            <a href="projekte.html#ki-demo" class="hub-branch-item">
+              <div class="hub-branch-item__left">
+                <div>
+                  <div class="hub-branch-item__title">Arbeitsberichte per Sprache</div>
+                  <div class="hub-branch-item__sub">Kurze Sprachaufnahme erzeugt fertige Berichte als PDF und E-Mail.</div>
+                </div>
+              </div>
+              <span class="status-badge status-badge--live">Demo</span>
+            </a>
+
+            <a href="projekte.html#projekte" class="hub-branch-item">
+              <div class="hub-branch-item__left">
+                <div>
+                  <div class="hub-branch-item__title">Datenerfassung vor Ort</div>
+                  <div class="hub-branch-item__sub">Apps für Baustelle und Werkstatt, die Berechnungen ohne Internet durchführen.</div>
+                </div>
+              </div>
+              <span class="status-badge status-badge--indigo">Praxis</span>
+            </a>
+
+            <a href="#preise" class="hub-branch-item">
+              <div class="hub-branch-item__left">
+                <div>
+                  <div class="hub-branch-item__title">Kompakte Werkzeuge</div>
+                  <div class="hub-branch-item__sub">Reduzierte Oberflächen, die sich auf den jeweiligen Arbeitsschritt beschränken.</div>
+                </div>
+              </div>
+              <span class="status-badge status-badge--indigo">Klar</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SEKTION 2: PREISE & ABLAUF ======================= -->
+    <section id="preise" class="section section--subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">
+            <span class="eyebrow__node" aria-hidden="true"></span>
+            Konditionen und Ablauf
+          </span>
+          <h2 class="h2-title">Preise und Projektablauf</h2>
+          <p class="lead">
+            Die Kosten hängen vom Umfang der gewünschten Funktionen ab. Kleine Anwendungen sind ab 500 Euro realisierbar. Laufende Betreuung und Hosting vereinbare ich individuell nach Bedarf.
+          </p>
+        </div>
+
+        <div class="pricing-models-grid">
+          <!-- Modell 1: Einmaliger Festpreis -->
+          <article class="package-card">
+            <div>
+              <span class="package-tier">Option 1: Einmalkauf</span>
+              <h3 class="package-name">Einmaliger Festpreis</h3>
+              <p class="package-tagline">
+                Du kaufst die Software zu einem festen Preis. Die Anwendung und der gesamte Programmcode gehören nach Fertigstellung dir.
+              </p>
+
+              <div class="package-price-box">
+                <span class="package-price-label">Preiseinstieg</span>
+                <div class="package-price">Ab 500 Euro</div>
+                <p class="package-vat">Keine laufenden Pflichtgebühren. Gemäß § 19 UStG wird keine MwSt. ausgewiesen.</p>
+              </div>
+
+              <ul class="package-features">
+                <li><span>Fester Projektpreis ohne Nachforderungen</span></li>
+                <li><span>Vollständige Übergabe des Programmcodes</span></li>
+                <li><span>Keine Lizenzgebühren pro Mitarbeiter</span></li>
+                <li><span>Spätere Erweiterungen jederzeit möglich</span></li>
+              </ul>
+            </div>
+
+            <a href="#kontakt" class="btn btn--outline btn--full" data-select-model="Einmaliger Festpreis">
+              Festpreis anfragen
+            </a>
+          </article>
+
+          <!-- Modell 2: Betreuung nach Vereinbarung -->
+          <article class="package-card package-card--featured">
+            <span class="package-ribbon">Betreuung</span>
+            <div>
+              <span class="package-tier">Option 2: Laufender Service</span>
+              <h3 class="package-name">Betreuung nach Vereinbarung</h3>
+              <p class="package-tagline">
+                Für Anwendungen, die regelmäßige Updates, Serverbetrieb oder Schnittstellenpflege erfordern.
+              </p>
+
+              <div class="package-price-box">
+                <span class="package-price-label">Abrechnungsmodell</span>
+                <div class="package-price">Individuelle Monatspauschale</div>
+                <p class="package-vat">Umfang nach Absprache. Gemäß § 19 UStG wird keine MwSt. ausgewiesen.</p>
+              </div>
+
+              <ul class="package-features">
+                <li><span>Geringe Einstiegskosten</span></li>
+                <li><span>Serverbetrieb, Backups und Sicherheitsupdates</span></li>
+                <li><span>Laufende Anpassungen nach Bedarf</span></li>
+                <li><span>Kündbar nach Vereinbarung</span></li>
+              </ul>
+            </div>
+
+            <a href="#kontakt" class="btn btn--primary btn--full" data-select-model="Betreuung nach Vereinbarung">
+              Betreuung anfragen
+            </a>
+          </article>
+        </div>
+
+        <!-- Projektablauf in vier Schritten -->
+        <div class="flex-support-banner">
+          <div class="flex-support-banner__content">
+            <h3 class="h3-title" style="margin-bottom:0.6rem;">Der Projektablauf in vier Schritten</h3>
+            <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1rem;">
+              Ich entwickle die Software schrittweise im direkten Austausch mit dir:
+            </p>
+            <div class="flex-support-pills" style="flex-direction:column;align-items:flex-start;gap:0.6rem;">
+              <span class="flex-pill">1. Erstgespräch: Wir klären, welche Probleme im Betriebsablauf bestehen und was das Programm können muss.</span>
+              <span class="flex-pill">2. Erste Version: Ich erstelle innerhalb einer Woche eine erste funktionale Version und teste sie selbst.</span>
+              <span class="flex-pill">3. Gemeinsame Abstimmung: Wir prüfen den Stand zusammen. Deine Rückmeldungen arbeite ich direkt ein.</span>
+              <span class="flex-pill">4. Praxistest: Die Anwendung geht in den ersten Testbetrieb in deinem Unternehmen.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SEKTION 5: ÜBER MICH ======================= -->
+    <section id="ueber-mich" class="section">
+      <div class="container">
+        <div class="about-box">
+          <div class="about-photo">
+            <img src="assets/manuel-jung.webp" alt="Dr.-Ing. Manuel Jung" width="290" height="360" loading="lazy" />
+          </div>
+          <div class="about-text">
+            <span class="eyebrow">
+              <span class="eyebrow__node" aria-hidden="true"></span>
+              Person
+            </span>
+            <h2 class="h2-title">Dr.-Ing. Manuel Jung</h2>
+            <div class="about-subtitle">Entwickler und Inhaber, Young App Solutions</div>
+            <p>
+              Ich habe an der Ruhr-Universität Bochum im Fachbereich Maschinenbau promoviert. Nach Forschungs- und Vorentwicklungsarbeiten in der Industrie programmiere ich heute Software für Betriebe mit 1 bis 30 Mitarbeitern.
+            </p>
+            <p>
+              Ich arbeite ohne zwischengeschaltete Projektmanager. Du sprichst direkt mit mir über deine Anforderungen. Ich setze Werkzeuge so um, dass sie einfach bedienbar bleiben und sich auf die nötigen Handgriffe beschränken.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= KONTAKT & FORMULAR ======================= -->
+    <section id="kontakt" class="section section--subtle">
+      <div class="container contact-grid">
+        <div class="contact-info-card">
+          <span class="eyebrow">
+            <span class="eyebrow__node" aria-hidden="true"></span>
+            Kontakt
+          </span>
+          <h2 class="h2-title" style="font-size:1.85rem;">Gespräch vereinbaren</h2>
+          <p style="color:var(--text-muted);font-size:0.95rem;">
+            Wenn du einen Ablauf in deinem Betrieb vereinfachen möchtest, beschreibe kurz dein Vorhaben. Ich melde mich mit einer ersten Einschätzung.
+          </p>
+
+          <div class="contact-list">
+            <div class="contact-list__item">
+              <div>
+                <strong style="display:block;color:var(--ys-navy);font-size:0.92rem;">Standort</strong>
+                <div style="color:var(--text-main);font-size:0.95rem;font-weight:600;">
+                  Kirchentellinsfurt bei Tübingen und Reutlingen
+                </div>
+                <div style="color:var(--text-muted);font-size:0.86rem;margin-top:0.15rem;">
+                  Zusammenarbeit vor Ort in der Region sowie per Videogespräch
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-list__item">
+              <div>
+                <strong style="display:block;color:var(--ys-navy);font-size:0.92rem;">Telefon</strong>
+                <a href="tel:+4971211591802" style="color:var(--ys-navy);font-size:0.95rem;font-weight:700;">+49 (0) 7121 / 159 18 02</a>
+              </div>
+            </div>
+
+            <div class="contact-list__item">
+              <div>
+                <strong style="display:block;color:var(--ys-navy);font-size:0.92rem;">E-Mail</strong>
+                <a href="mailto:manuel.jung@young-solutions.de" style="color:var(--text-muted);font-size:0.95rem;">manuel.jung@young-solutions.de</a>
+              </div>
+            </div>
+
+            <div class="contact-list__item">
+              <div>
+                <strong style="display:block;color:var(--ys-navy);font-size:0.92rem;">WhatsApp</strong>
+                <a href="https://wa.me/491727104641?text=Hallo%20Herr%20Jung,%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20App..." target="_blank" rel="noopener noreferrer" style="color:var(--ys-green-dark);font-size:0.95rem;font-weight:700;">
+                  Per WhatsApp schreiben
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 class="h3-title" style="margin-bottom:0.3rem;">Projekt anfragen</h3>
+          <p style="color:var(--text-muted);font-size:0.91rem;margin-bottom:1.4rem;">
+            Ich antworte in der Regel am selben oder nächsten Werktag.
+          </p>
+
+          <form class="js-inquiry-form" name="yas-kontakt" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/#kontakt">
+            <input type="hidden" name="form-name" value="yas-kontakt" />
+
+            <!-- Cookie-freier Spamschutz (Honeypot) -->
+            <div style="position:absolute;left:-9999px;top:-9999px;opacity:0;pointer-events:none;" aria-hidden="true">
+              <label for="yas-botcheck">Bitte dieses Feld leer lassen:</label>
+              <input type="text" id="yas-botcheck" name="bot-field" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="yas-name">Name oder Firma *</label>
+                <input class="form-control" type="text" id="yas-name" name="name" placeholder="Name" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="yas-email">E-Mail oder Telefon *</label>
+                <input class="form-control" type="text" id="yas-email" name="contact" placeholder="E-Mail oder Telefonnummer" required />
+              </div>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="model-select">Thema der Anfrage</label>
+              <select class="form-control" id="model-select" name="modell">
+                <option value="Beratung">Erstberatung zum passenden Modell</option>
+                <option value="Kleine App (ab 500 Euro)">Kleine App (ab 500 Euro)</option>
+                <option value="Einmaliger Festpreis">Einmaliger Festpreis für ein Projekt</option>
+                <option value="Betreuung nach Vereinbarung">Laufende Betreuung nach Vereinbarung</option>
+                <option value="Sonstiges">Sonstige Anfrage</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="yas-msg">Was soll das Programm in deinem Betrieb leisten?</label>
+              <textarea class="form-control" id="yas-msg" name="message" placeholder="Kurze Beschreibung des aktuellen Ablaufs und des Ziels."></textarea>
+            </div>
+
+            <label class="form-checkbox">
+              <input type="checkbox" required />
+              <span>Ich stimme der Verarbeitung meiner Angaben zur Beantwortung der Anfrage zu. Einzelheiten stehen in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span>
+            </label>
+
+            <button type="submit" class="btn btn--primary btn--full">Anfrage senden</button>
+
+            <div class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div>
+        <span>&copy; <span class="dynamic-year">2026</span> Young App Solutions • Eine Sparte von <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer" style="color:var(--ys-navy);font-weight:700;">Young Solutions</a> (Dr.-Ing. Manuel Jung)</span>
+        <span style="display:block;font-size:0.78rem;color:var(--text-light);margin-top:0.2rem;">
+          Kirchentellinsfurt bei Tübingen &amp; Reutlingen · Schwester-Sparte: <a href="https://www.young-net-solutions.de" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Young Net Solutions (Webdesign)</a>
+        </span>
+      </div>
+
+      <div class="footer-legal-links">
+        <a href="projekte.html">Projekte</a>
+        <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer">Dachmarke</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lokal eingebundene Skripte (0 externe CDNs, 100 % DSGVO-konform) -->
+  <script src="script.js"></script>
+</body>
+</html>
