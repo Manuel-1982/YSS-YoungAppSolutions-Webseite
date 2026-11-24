@@ -65,36 +65,36 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-logo" aria-label="Young App Solutions Startseite">
-        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="145" height="58" />
+        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="165" height="66" />
       </a>
 
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="projekte.html" class="nav-link nav-link--highlight">Projekte</a>
-        <a href="#preise" class="nav-link">Preise</a>
-        <a href="#ueber-mich" class="nav-link">Über mich</a>
-        <a href="#kontakt" class="nav-link">Kontakt</a>
-        <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--roof" title="Zur Dachmarke Young Solutions">Young Solutions</a>
+        <!-- Hauptseiten (kräftig & grafisch abgesetzt) -->
+        <div class="nav-group-pages" role="group" aria-label="Hauptseiten">
+          <a href="index.html" class="nav-link--page is-active" aria-current="page">Startseite</a>
+          <a href="projekte.html" class="nav-link--page">Projekte</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <!-- Sprungmarken auf dieser Seite (dezent mit ↓ Pfeil) -->
+        <div class="nav-group-sections" role="group" aria-label="Abschnitte auf dieser Seite">
+          <a href="#preise" class="nav-link--section">Preise</a>
+          <a href="#ablauf" class="nav-link--section">Ablauf</a>
+          <a href="#kontakt" class="nav-link--section">Kontakt</a>
+        </div>
       </nav>
 
-      <button class="mobile-toggle" aria-label="Menü öffnen" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="projekte.html">Projekte</a>
-      <a href="#preise">Preise</a>
-      <a href="#ueber-mich">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
-      <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer">Dachmarke: Young Solutions</a>
-      <a href="https://www.young-net-solutions.de" target="_blank" rel="noopener noreferrer">Webdesign: Young Net Solutions</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+      <div class="nav-actions">
+        <button class="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#ueber-mich" class="nav-about-right">Über mich</a>
+      </div>
     </div>
   </header>
 
@@ -267,7 +267,7 @@
         </div>
 
         <!-- Projektablauf in vier Schritten -->
-        <div class="flex-support-banner">
+        <div id="ablauf" class="flex-support-banner">
           <div class="flex-support-banner__content">
             <h3 class="h3-title" style="margin-bottom:0.6rem;">Der Projektablauf in vier Schritten</h3>
             <p style="color:var(--text-muted);font-size:0.95rem;margin-bottom:1rem;">

@@ -3,296 +3,372 @@
  * Young App Solutions (YAS) - Referenzprojekte-Konfiguration (js/projects.js)
  * ==========================================================================
  *
- * Strukturierte Konfiguration aller Referenzprojekte.
- * Die Startseiten-Karten sowie das interaktive Detail-Modal mit Live-Mockups,
- * Vorher/Nachher-Vergleich, Kennzahlen und interaktiven Schritten
- * rendern sich aus diesen Daten.
+ * Strukturierte Konfiguration aller 4 Referenzprojekte:
+ * 1. DoorMeasure Pro (Handwerk & Montage)
+ * 2. TaskPulse AI (Sprache & Mobiler Workflow)
+ * 3. RegioLead Radar (Vertrieb & Recherche)
+ * 4. WeDoIst (Das Beste aus zwei Welten: Bewährter Kern + Freie Module)
  */
 
 window.YAS_PROJECTS = [
   {
     id: "doormeasure-pro",
-    category: "Handwerk und Montage",
-    platformBadge: "Android und Web-App (Offline-Betrieb)",
-    icon: "",
-    title: "DoorMeasure Pro: Türaufmaß- und Norm-App",
-    subtitle: "Mobile Vor-Ort-Erfassung, automatische Norm-Berechnung und PDF-Angebotsabgleich",
+    category: "Handwerk & Montage",
+    platformBadge: "Android & Web-App · 100 % Offline",
+    title: "DoorMeasure Pro",
+    tagline: "Türaufmaß, DIN-Toleranzampel & PDF-Angebotsabgleich direkt auf der Baustelle",
+    subtitle: "Schluss mit Zettelwirtschaft: Vor Ort messen, Normmaße live berechnen und Lieferantenangebote automatisch abgleichen.",
     shortText:
-      "Erfassung von Türmaßen, Wandstärken und Anschlagrichtungen direkt vor Ort auf Smartphone oder Tablet statt auf Notizzetteln. Fertige Datengrundlage für Angebot und Bestellung.",
+      "Führt auf der Baustelle Schritt für Schritt durch jedes Türmaß, prüft Toleranzen live nach DIN 18101 und erstellt fertige Aufmaß-PDFs ohne Abtippen im Büro.",
+    cardBullets: [
+      "Live-Berechnung aller 7 Maßarten nach DIN 18101, ÖNORM & SIA",
+      "Sofortige Toleranz-Ampel (Grün / Gelb / Rot) direkt beim Messen",
+      "Fertiges Aufmaß-PDF & automatischer Abgleich von Lieferantenangeboten"
+    ],
     image: "assets/design-detail.webp",
     imageAlt: "DoorMeasure Pro: Digitale Türaufmaß-App für Handwerk und Montage",
 
     metrics: [
       {
-        icon: "",
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
         value: "-85 %",
         label: "Büroaufwand",
         desc: "Kein Abtippen handschriftlicher Zettel nach Feierabend"
       },
       {
-        icon: "",
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
         value: "0 %",
         label: "Bestellfehler",
-        desc: "Automatische Toleranzprüfung nach DIN 18101 und DIN 4172"
+        desc: "Automatische Toleranzprüfung nach DIN 18101 & 4172"
       },
       {
-        icon: "",
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>`,
         value: "100 %",
-        label: "Offline nutzbar",
-        desc: "Funktioniert auf der Baustelle auch ohne Mobilfunknetz"
+        label: "Offline-Betrieb",
+        desc: "Läuft im Rohbau & Keller komplett ohne Mobilfunknetz"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Bisheriger Baustellen-Alltag",
+        title: "Vorher: Lose Baustellenzettel",
         badge: "Ohne App",
         points: [
-          "Unleserliche Handnotizen, fehlende Wandstärken oder vergessene Anschlagrichtungen auf Baustellenblättern.",
-          "Mühsames Abtippen und manuelles Nachrechnen von Normmaßen und Fußbodenaufbau im Büro.",
-          "Falsch abgeleitete Zargenmaße führen zu Bauverzögerungen und Reklamationskosten."
+          "Unleserliche Handnotizen oder vergessene Wandstärken vor Ort.",
+          "Stundenlanges Abtippen und manuelles Nachrechnen im Büro.",
+          "Teure Fehlbestellungen durch falsch abgeleitete Zargenmaße."
         ]
       },
       after: {
-        title: "Mit der App",
-        badge: "Direkt erfasst",
+        title: "Nachher: Direkt fertig auf der Baustelle",
+        badge: "Mit DoorMeasure Pro",
         points: [
-          "Die App leitet Schritt für Schritt durch jedes Maß, damit kein Pflichtwert vergessen wird.",
-          "Sofortige Ampelprüfung nach DIN 18101, ÖNORM B 5330 und SIA 343.",
-          "Fertiges Aufmaßblatt als PDF und automatischer Abgleich eingehender Lieferantenangebote."
+          "Geführte Maske stellt sicher, dass kein Pflichtmaß fehlt.",
+          "Ampel zeigt sofort, ob Standardzarge passt oder Sondermaß nötig ist.",
+          "1-Klick-PDF für Kunden & automatischer Check der Lieferanten-PDF."
         ]
       }
     },
 
     featureCards: [
       {
-        icon: "",
-        title: "Norm-Berechnung",
-        desc: "Berechnet alle 7 Maßarten nach DIN 18101, DIN 4172, ÖNORM B 5330 und SIA 343 samt Baurichtmaß und Zargenfalz direkt vor Ort."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`,
+        title: "Automatische Norm-Logik",
+        desc: "Berechnet alle 7 Maßarten nach DIN 18101, DIN 4172, ÖNORM B 5330 und SIA 343 samt Fußbodenaufbau live."
       },
       {
-        icon: "",
-        title: "Toleranz-Ampel",
-        desc: "Bewertung von Maueröffnungen, Zargentiefen und Schieflagen. Meldet unzulässige Abweichungen sofort."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="17" r="1.5"/></svg>`,
+        title: "Visuelle Toleranz-Ampel",
+        desc: "Prüft Maueröffnungen, Zargentiefen und Schieflagen in Echtzeit und warnt sofort bei Abweichungen."
       },
       {
-        icon: "",
-        title: "PDF-Aufmaßprotokoll",
-        desc: "Erstellt saubere DIN-A4-Aufmaßblätter mit Grundriss-Skizze, Raumzuordnung und digitaler Unterschrift vor Ort."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+        title: "Fertiges DIN-A4-Protokoll",
+        desc: "Erstellt vor Ort saubere Aufmaßblätter mit Raumzuordnung und digitaler Unterschrift als PDF."
       },
       {
-        icon: "",
-        title: "Lieferanten-Abgleich",
-        desc: "Liest Angebote von Holz- und Zargenlieferanten per PDF aus und gleicht Maße sowie Positionen mit dem Aufmaß ab."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        title: "PDF-Lieferanten-Abgleich",
+        desc: "Liest Angebote von Zargen- und Türlieferanten ein und deckt Maß- oder Mengenfehler automatisch auf."
       }
-    ],
-
-    previewSpecs: [
-      { label: "Offline-Nutzung", value: "100 % lokal (PWA und APK)" },
-      { label: "Normprofile", value: "DIN 18101, ÖNORM, SIA" },
-      { label: "Zeitersparnis", value: "Kein Abtippen im Büro" }
-    ],
-
-    problem:
-      "Auf der Baustelle wurden Türmaße, Wandstärken und Sonderwünsche bisher auf losen Zetteln notiert. Im Büro kostete das Abtippen, Nachrechnen von Normmaßen und Prüfen von Lieferantenangeboten Zeit und barg Risiken für Bestellfehler.",
-    solution:
-      "Eine offline nutzbare Mobile- und Web-App führt Schritt für Schritt durch das Aufmaß vor Ort. Sie berechnet live alle 7 Maßarten samt Toleranz-Ampel, berücksichtigt den Fußbodenaufbau und erstellt per Klick fertige Anfrage-PDFs.",
-    highlights: [
-      "Offline auf der Baustelle nutzbar mit lokaler Gerätedatenbank",
-      "Automatische Norm-Logik für DIN 18101, DIN 4172, ÖNORM B 5330 und SIA 343",
-      "Toleranz-Ampel in Grün, Gelb und Rot für Maueröffnungen und Zargentiefen",
-      "Export fertiger DIN-A4-Aufmaßprotokolle mit Kundenunterschrift",
-      "PDF-Angebotsabgleich gegen Rechen- und Maßfehler"
     ]
   },
   {
     id: "taskpulse-ai",
-    category: "Produktivität und Aufgaben",
-    platformBadge: "Web und Smartphone-App",
-    icon: "",
-    title: "TaskPulse AI: Aufgaben- und Workflow-App",
-    subtitle: "Plattformübergreifendes Aufgaben-, Sprach- und Vorlagensystem mit GPS-Erinnerung",
+    category: "Mobiler Workflow & Sprache",
+    platformBadge: "Web & Smartphone-App",
+    title: "TaskPulse AI",
+    tagline: "Sprachnotizen, GPS-Einsatzorte & feste Berichtsvorlagen für unterwegs",
+    subtitle: "Unterwegs einsprechen statt abends tippen: Verwandelt Sprachmemos in Aufgaben und öffnet Checklisten automatisch am Einsatzort.",
     shortText:
-      "Aufgaben- und Projekt-App für Web und Smartphone mit Team- und Privatbereichen, Aufgabenübersicht, automatischer Sprachtranskription und standortbezogenen Notizen.",
+      "Nimmt Sprachnotizen im Auto oder auf der Baustelle auf, zerlegt sie in klare Aufgaben und blendet passende Checklisten per GPS direkt bei Ankunft beim Kunden ein.",
+    cardBullets: [
+      "Sprachaufnahme wird automatisch in Aufgaben mit Frist zerlegt",
+      "GPS-Erinnerung öffnet die richtige Kundenliste bei Ankunft vor Ort",
+      "1-Klick-Textbausteine für Tagesberichte, Kunden-Updates & Material"
+    ],
     image: "assets/ai-development.webp",
-    imageAlt: "TaskPulse AI: Aufgaben- und Workflow-App für Smartphone und Desktop",
+    imageAlt: "TaskPulse AI: Sprach- und Workflow-App für Einsatzteams",
 
     metrics: [
       {
-        icon: "",
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
         value: "1 Klick",
-        label: "Sprachnotiz",
-        desc: "Sprachaufnahme wird per KI in strukturierte Aufgaben zerlegt"
+        label: "Voice-to-Task",
+        desc: "Sprachaufnahme wird direkt zur strukturierten Aufgabe"
       },
       {
-        icon: "",
-        value: "100 %",
-        label: "Standortbezogen",
-        desc: "Aufgaben erscheinen automatisch bei Ankunft am Einsatzort"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        value: "GPS",
+        label: "Orts-Automatik",
+        desc: "Checkliste erscheint automatisch bei Ankunft am Zielort"
       },
       {
-        icon: "",
-        value: "Schnell",
-        label: "Vorlagen",
-        desc: "Wiederkehrende Texte und Berichte direkt ausführen"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        value: "3 Sek.",
+        label: "Bericht fertig",
+        desc: "Wiederkehrende Kundenmails & Protokolle per Vorlage"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Bisheriger Projekt-Alltag",
+        title: "Vorher: Verlorene Infos im Chat",
         badge: "Ohne App",
         points: [
-          "Programme mit etlichen Optionen, die unterwegs niemand versteht oder braucht und die sich nicht ausblenden lassen.",
-          "Wichtige Kundenabsprachen von unterwegs versickern ungehört in Chat-Verläufen.",
-          "Gleiche Notizen müssen jedes Mal neu formuliert und zusammengestellt werden."
+          "Sprachnachrichten von unterwegs gehen im Messenger unter.",
+          "Vor Ort beim Kunden fehlt der Zettel mit den offenen Restpunkten.",
+          "Tagesberichte und Materialanfragen werden jedes Mal neu getippt."
         ]
       },
       after: {
-        title: "Mit der App",
-        badge: "Strukturiert",
+        title: "Nachher: Sofort erfasst & griffbereit",
+        badge: "Mit TaskPulse AI",
         points: [
-          "Team-Bereiche und persönliche Aufgaben in einer übersichtlichen Oberfläche.",
-          "Gesprochene Notizen werden in Aufgaben mit Fälligkeit und Priorität verwandelt.",
-          "Vordefinierte Vorlagen für Kundenberichte oder Materialanfragen mit einem Klick ausführen."
+          "Gesprochene Sätze landen als fertige Aufgabe im richtigen Projekt.",
+          "Smartphone zeigt beim Aussteigen automatisch die offene Kundenliste.",
+          "Fertige Berichte und E-Mails entstehen per Klick aus den Aufgaben."
         ]
       }
     },
 
     featureCards: [
       {
-        icon: "",
-        title: "Aufgabenübersichten",
-        desc: "Klare Übersicht über alle Projektphasen ohne verschachtelte Menüs oder lange Ladezeiten."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>`,
+        title: "Übersichtliches Status-Board",
+        desc: "Alle Einsätze in drei klaren Spalten (Eingang, In Arbeit, Erledigt) ohne verschachtelte Untermenüs."
       },
       {
-        icon: "",
-        title: "Sprache zu Text",
-        desc: "Unterwegs Notizen einsprechen und strukturierte Checklisten mit Prioritäten erhalten."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>`,
+        title: "Live-Sprachtranskription",
+        desc: "Kurz ins Mikrofon sprechen: Die App erkennt Kunde, Aufgabe und Frist automatisch aus deiner Stimme."
       },
       {
-        icon: "",
-        title: "Standorterkennung",
-        desc: "Erinnert an kundenspezifische Aufgaben, sobald das Smartphone den Einsatzort erreicht."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        title: "GPS-Standorterkennung",
+        desc: "Verknüpft Aufgaben mit Einsatzorten und erinnert dich automatisch, sobald du vor Ort eintriffst."
       },
       {
-        icon: "",
-        title: "Vorlagen-Zentrale",
-        desc: "Eigene Vorlagen für Kundenberichte, Materialanfragen und Protokolle direkt per Klick ausführen."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+        title: "1-Klick-Vorlagenstudio",
+        desc: "Erzeugt aus erledigten Punkten sofort versandfertige Bautagesberichte, Kunden-Updates oder Bestellungen."
       }
-    ],
-
-    previewSpecs: [
-      { label: "Plattformen", value: "Web-App und Smartphone" },
-      { label: "Funktionen", value: "Sprachtranskription und Standort" },
-      { label: "Vorlagen", value: "Feste Textbausteine" }
-    ],
-
-    problem:
-      "Standard-Aufgaben-Apps sind oft überfrachtet oder verlangen teure Abonnements. Gleichzeitig landen Sprachnotizen von unterwegs unstrukturiert im Chat und wiederkehrende Texte müssen mühsam zusammenkopiert werden.",
-    solution:
-      "Eine funktionale Anwendung für Web und Smartphone: Geteilte Team-Bereiche treffen auf Aufgabenübersichten, automatische Sprachtranskription und standortbezogene Notizen.",
-    highlights: [
-      "Geteilte Team-Bereiche und private Listen mit kompakter Aufgabenansicht",
-      "Direkte Sprachaufnahme mit automatischer Umwandlung in strukturierte Aufgaben",
-      "Standortbezogene Erinnerungen bei Ankunft am Einsatzort",
-      "Integrierte Vorlagen per Knopfdruck ausführen",
-      "Nutzbar im Desktop-Browser und als Smartphone-App"
     ]
   },
   {
     id: "regiolead-radar",
-    category: "Vertrieb und Recherche",
-    platformBadge: "Desktop, Web und Mobile-Sync",
-    icon: "",
-    title: "RegioLead Radar: Regionales Akquise- und Recherche-Tool",
-    subtitle: "Automatisierte B2B-Unternehmensrecherche, technische Auswertung und Adress-Sync",
+    category: "Vertrieb & B2B-Akquise",
+    platformBadge: "Desktop, Web & QR-Handy-Sync",
+    title: "RegioLead Radar",
+    tagline: "Automatische Umkreis-Recherche, Technik-Audit & Außendienst-Sync",
+    subtitle: "Findet passende Geschäftskunden im Zielradius, prüft deren Website-Zustand vorab und überträgt Touren per QR-Code aufs Handy.",
     shortText:
-      "Recherche- und Analyse-Programm, das regionale Firmendaten strukturiert erfasst, filtert und auswertet, um passende Geschäftskunden ohne stundenlange Handarbeit zu finden.",
+      "Durchsucht deinen Wunsch-Umkreis automatisch nach Zielbranchen, bewertet bestehenden digitalen Nachholbedarf und übergibt fertige Kontaktlisten ans Smartphone.",
+    cardBullets: [
+      "Gezielter Umkreis-Scan nach Branche, Ort & Radius (z. B. 25 km)",
+      "Automatischer 12-Punkte-Vorabcheck (Mobilansicht, Ladezeit, Kontakt)",
+      "Direkter QR-Code-Sync aufs Smartphone für den Außendienst ohne Cloud"
+    ],
     image: "assets/laptop-dashboard.webp",
-    imageAlt: "RegioLead Radar: Regionales Recherche- und Analyse-Tool",
+    imageAlt: "RegioLead Radar: Regionales B2B-Recherche- und Analyse-Tool",
 
     metrics: [
       {
-        icon: "",
-        value: "4x",
-        label: "Recherche-Geschwindigkeit",
-        desc: "Relevante Firmen im Zielumkreis in Minuten statt Tagen finden"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
+        value: "4×",
+        label: "Schnellere Suche",
+        desc: "Zielbetriebe im Umkreis in Minuten statt Tagen erfassen"
       },
       {
-        icon: "",
-        value: "12 Punkte",
-        label: "Vorab-Prüfung",
-        desc: "Prüft Mobiloptimierung, Ladezeit, Impressum und SSL vorab"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+        value: "12 Checks",
+        label: "Technik-Audit",
+        desc: "Prüft Mobiloptimierung, Ladezeit, SSL & Ansprechpartner"
       },
       {
-        icon: "",
-        value: "Lokal",
-        label: "Datenschutz",
-        desc: "Lokaler QR-Sync auf das Smartphone ohne Bindung an Cloud-Anbieter"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+        value: "QR-Sync",
+        label: "Direkt aufs Handy",
+        desc: "Lokale Übertragung ohne teures CRM-Cloud-Abo"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Bisheriger Akquise-Alltag",
+        title: "Vorher: Stundenlange Einzelsuche",
         badge: "Manuell",
         points: [
-          "Manuelles Durchforsten von Branchenverzeichnissen und Karten nach Neukunden.",
-          "Manuelle Prüfung einzelner Webseiten auf Alter, Technik und Ansprechpartner.",
-          "Mehrfache Ansprachen und veraltete Kontaktlisten belasten den Vertrieb."
+          "Mühsames Zusammensuchen von Firmen über Karten und Verzeichnisse.",
+          "Jede Website muss einzeln geöffnet und auf Schwachstellen geprüft werden.",
+          "Veraltete Excel-Listen mit doppelten Einträgen im Außendienst."
         ]
       },
       after: {
-        title: "Mit der Software",
-        badge: "Automatisiert",
+        title: "Nachher: Gefilterte Top-Kontakte",
+        badge: "Mit RegioLead Radar",
         points: [
-          "Findet strukturierte Unternehmensdaten passgenau nach Branche und Radius.",
-          "Zeigt, wo technischer Nachholbedarf besteht, zum Beispiel bei fehlender Mobiloptimierung.",
-          "Gefilterte Adressen per QR-Code direkt auf das Smartphone des Außendiensts übertragen."
+          "Komplette Branchenliste im Wunsch-Radius auf Knopfdruck strukturiert.",
+          "Sortiert nach konkretem Gesprächsanlass (z. B. fehlende Mobilansicht).",
+          "Per QR-Scan sofort als Anruf- und Routenliste auf dem Smartphone."
         ]
       }
     },
 
     featureCards: [
       {
-        icon: "",
-        title: "Umkreis-Filter",
-        desc: "Sucht gezielt nach Postleitzahl, Branche und Umkreis im gewünschten Radius, zum Beispiel 25 km um Tübingen."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+        title: "Regionaler Umkreis-Filter",
+        desc: "Erfüllt Suchaufträge exakt nach Postleitzahl, Gewerk und Kilometer-Radius rund um deinen Standort."
       },
       {
-        icon: "",
-        title: "Webseiten-Bewertung",
-        desc: "Bewertet Websites automatisch auf Ladezeit, Responsivität und technische Basis für eine fundierte Ansprache."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+        title: "Automatische Potenzial-Bewertung",
+        desc: "Analysiert Webauftritte im Hintergrund auf Technik, Alter und mobile Darstellung für gezielte Gespräche."
       },
       {
-        icon: "",
-        title: "Kontaktdaten",
-        desc: "Erfasst Inhaber, Geschäftsführer, Mailadressen und Telefonnummern ohne zeitraubende Klickarbeit."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        title: "Dublettenfreie Entscheider-Daten",
+        desc: "Bündelt Inhaber, Durchwahl und E-Mail übersichtlich an einem Ort und verhindert doppelte Ansprachen."
       },
       {
-        icon: "",
-        title: "Smartphone-Sync",
-        desc: "Synchronisiert Adresslisten per QR-Code direkt auf das Smartphone für den Außendienst."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+        title: "Lokaler QR-Smartphone-Sync",
+        desc: "Überträgt ausgewählte Kontakte direkt per Kamera-Scan aufs Handy für Telefonate und Navigation unterwegs."
+      }
+    ]
+  },
+  {
+    id: "wedoist",
+    category: "Das Beste aus 2 Welten",
+    platformBadge: "PC Web-App & Native Android-App",
+    isFeaturedConcept: true,
+    title: "WeDoIst",
+    tagline: "Bewährte Profi-Programmelemente kombiniert mit 100 % freier Konfigurierbarkeit",
+    subtitle: "Das Beste aus zwei Welten: Über Jahre gereifte Bedienkonzepte bekannter Aufgaben-Klassiker, erweitert um genau deine eigenen Wunsch-Module.",
+    shortText:
+      "Verbindet die vertraute Schnelligkeit etablierter Aufgabenplaner (Quick-Add, Liste & Kanban, Offline-Datenbank) mit vollkommen frei anpassbaren Zusatzmodulen ohne Abo-Grenzen.",
+    cardBullets: [
+      "Welt 1 (Bewährt): Blitzschnelle Spracheingabe (#Projekt !p1), Liste & Kanban",
+      "Welt 2 (Frei anpassbar): Eigene Module wie Privat-Tresor, KI-Board & GPS-Trigger",
+      "Volle Datenhoheit: Offline-First auf PC & Smartphone ohne Lizenzkosten pro Kopf"
+    ],
+    image: "assets/project-overview.webp",
+    imageAlt: "WeDoIst: Bewährte Programmelemente frei konfigurierbar kombiniert",
+
+    metrics: [
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+        value: "2 Welten",
+        label: "Kern + Wunschmodule",
+        desc: "Erprobte Standard-Bedienung trifft auf freien Modul-Baukasten"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
+        value: "100 %",
+        label: "Frei konfigurierbar",
+        desc: "Jeder Schalter, Filter und Workflow exakt nach deinem Bedarf"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        value: "0 ms",
+        label: "Offline-First & Privat",
+        desc: "Lokale Highspeed-Datenbank mit Echtzeit-Sync & Privat-Ordnern"
       }
     ],
 
-    previewSpecs: [
-      { label: "Recherche", value: "Automatisch nach Branche und Radius" },
-      { label: "Datenqualität", value: "Strukturiert und dublettenfrei" },
-      { label: "Außendienst", value: "Direkter Smartphone-Sync" }
-    ],
+    beforeAfter: {
+      before: {
+        title: "Das Dilemma bei Standard-Apps",
+        badge: "Starr & Teuer",
+        points: [
+          "Bekannte To-Do-Apps bedienen sich gut, lassen sich aber nicht an eigene Abläufe anpassen.",
+          "Hunderte ungenutzte Menüpunkte lassen sich nicht abschalten, während das eine wichtige Spezial-Feature fehlt.",
+          "Teure Pro-Abos pro Nutzer, sobald man Team-Ordner, Filter oder eigene Ansichten braucht."
+        ]
+      },
+      after: {
+        title: "Das WeDoIst-Prinzip (2 Welten)",
+        badge: "Bewährt + Frei",
+        points: [
+          "Sofort vertraut: Bewährte Elemente wie Quick-Add (#Projekt @Ort !p1) und Liste/Kanban sitzen vom ersten Klick an.",
+          "Beliebig erweiterbar: Eigene Module wie strikt private Tresor-Ordner, KI-Prompt-Übergabe oder GPS-Erinnerung frei zuschaltbar.",
+          "Kein Ballast: Nur die Schalter und Funktionen sind sichtbar, die du im Alltag wirklich nutzt."
+        ]
+      }
+    },
 
-    problem:
-      "Passende regionale Geschäftskunden manuell im Netz zu suchen, bestehende Webauftritte zu prüfen und Kontaktdaten in Excel-Listen zu pflegen, dauert Tage und führt schnell zu Dubletten.",
-    solution:
-      "Ein spezialisiertes Recherche- und Analyse-System erfasst regionale Unternehmensdaten automatisiert, prüft technische Kennzahlen im Hintergrund, filtert nach Zielkriterien und stellt alle Adressen am PC sowie per QR-Sync auf dem Smartphone bereit.",
-    highlights: [
-      "Automatisierte Erfassung und Strukturierung regionaler Unternehmensdaten",
-      "Technische Vorab-Analyse und Bewertung nach individuellen Kriterien",
-      "Übersichtliches Dashboard mit Status-Workflow und Dublettenprüfung",
-      "Kurze Notizen direkt am Kundendatensatz",
-      "Smartphone-Sync per QR-Code im lokalen Netzwerk"
+    featureCards: [
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        title: "Bewährter Quick-Add-Sprachparser",
+        desc: "Tippe 'Morgen 14 Uhr Angebot prüfen #Montage @VorOrt !p1 +Team': Datum, Ordner, Priorität und Person werden sofort erkannt."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        title: "Geteilte & strikt private Bereiche",
+        desc: "Gemeinsame Team- oder Familienprojekte und komplett abgeschirmte Privat-Ordner sauber getrennt in einer einzigen Anwendung."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>`,
+        title: "Frei zuschaltbare Spezial-Module",
+        desc: "Ob KI-Command-Center für Sprach-Prompts, GPS-Orts-Benachrichtigung oder wählbare Foto-Komprimierung (200 KB vs. Original)."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+        title: "Liste, Kanban & Offline-Sync",
+        desc: "Jedes Projekt frei zwischen Liste und Drag-and-Drop-Board umschaltbar. Offline-First-Speicher synchronisiert live im Hintergrund."
+      }
     ]
+  },
+  {
+    id: "wedoist-popup",
+    category: "V2 · 2 Welten",
+    platformBadge: "Web & Android",
+    isMinimalOriginalCard: true,
+    title: "WeDoIst",
+    tagline: "Bewährter Kern + frei zuschaltbare Module.",
+    subtitle: "Bewährter Kern + frei zuschaltbare Wunsch-Module",
+    originalGraphic: "assets/wedoist-icon.png",
+    originalGraphicAlt: "WeDoIst Original-App-Icon",
+    demoUrl: "demos/wedoist-popup/dist/index.html",
+
+    beforeAfter: {
+      before: {
+        title: "Starrheit bei Standard-Apps",
+        badge: "Entweder / Oder",
+        points: [
+          "Etablierte Tools bedienen sich gut, lassen aber keine eigenen Spezial-Module zu.",
+          "Ungenutzte Menüs bleiben dauerhaft im Weg oder kosten teure Team-Abos."
+        ]
+      },
+      after: {
+        title: "WeDoIst (Das Beste aus 2 Welten)",
+        badge: "Bewährt + Frei",
+        points: [
+          "Vertrauter Kern (Quick-Add, Liste, Offline-Tempo) ohne Einarbeitungszeit.",
+          "Wunsch-Module wie Privat-Tresor, KI-Center, GPS-Trigger und Foto-Sparer frei kombinierbar."
+        ]
+      }
+    }
   }
 ];

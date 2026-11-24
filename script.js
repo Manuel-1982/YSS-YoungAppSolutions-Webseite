@@ -23,43 +23,30 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /* ------------------------------------------------------------------------
-     2. Mobiles Menü
+     2. Mobiles Menü (1:1 analog zu Young Net Solutions)
      ------------------------------------------------------------------------ */
-  const toggleBtn = document.querySelector(".mobile-toggle");
-  const mobileNav = document.querySelector(".mobile-nav");
+  const menuBtn = document.querySelector(".mobile-menu-btn");
+  const navLinks = document.querySelector(".nav-links");
 
-  if (toggleBtn && mobileNav) {
-    const iconMenu = `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>`;
-    const iconClose = `
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-      </svg>`;
-
-    const setMenuState = (isOpen) => {
-      mobileNav.classList.toggle("is-open", isOpen);
-      toggleBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
-      toggleBtn.setAttribute("aria-label", isOpen ? "Menü schließen" : "Menü öffnen");
-      toggleBtn.innerHTML = isOpen ? iconClose : iconMenu;
+  if (menuBtn && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove("is-open");
+      menuBtn.setAttribute("aria-expanded", "false");
     };
 
-    toggleBtn.addEventListener("click", () => {
-      setMenuState(!mobileNav.classList.contains("is-open"));
+    menuBtn.addEventListener("click", () => {
+      const expanded = navLinks.classList.toggle("is-open");
+      menuBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
     });
 
-    mobileNav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuState(false));
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && mobileNav.classList.contains("is-open")) {
-        setMenuState(false);
-        toggleBtn.focus();
+      if (e.key === "Escape" && navLinks.classList.contains("is-open")) {
+        closeMenu();
+        menuBtn.focus();
       }
     });
   }
@@ -613,29 +600,229 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalCloseBtn = document.getElementById("modal-close-btn");
   const modalContentHost = document.getElementById("modal-content-host");
 
+  function renderCardVisual(projId) {
+    if (projId === "doormeasure-pro") {
+      return `
+        <div class="card-stage card-stage--door">
+          <div class="card-stage__topbar">
+            <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
+            <span class="card-stage__win-title">DoorMeasure Pro · DIN 18101</span>
+            <span class="card-stage__pill card-stage__pill--green"><span class="mockup-live-dot"></span> Offline</span>
+          </div>
+          <div class="card-stage__content card-stage__content--split">
+            <div class="mini-door-blueprint">
+              <svg viewBox="0 0 140 105" class="mini-door-svg" aria-hidden="true">
+                <rect x="18" y="14" width="104" height="84" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="3,2"/>
+                <rect x="28" y="20" width="84" height="78" fill="#1E3A8A" fill-opacity="0.45" stroke="#38BDF8" stroke-width="2" rx="2"/>
+                <circle cx="40" cy="58" r="2.5" fill="#F8FAFC"/>
+                <line x1="28" y1="10" x2="112" y2="10" stroke="#38BDF8" stroke-width="1.5"/>
+                <rect x="47" y="3" width="46" height="13" rx="3" fill="#091522" stroke="#38BDF8" stroke-width="1"/>
+                <text x="70" y="12" fill="#38BDF8" font-size="7.5" font-weight="800" text-anchor="middle">885 mm</text>
+              </svg>
+            </div>
+            <div class="mini-door-stats">
+              <div class="mini-ampel-row">
+                <span class="mini-ampel-dot mini-ampel-dot--red"></span>
+                <span class="mini-ampel-dot mini-ampel-dot--yellow"></span>
+                <span class="mini-ampel-dot mini-ampel-dot--green is-on"></span>
+                <span class="mini-ampel-label">Norm-Toleranz OK</span>
+              </div>
+              <div class="mini-stat-line"><span>Zargenfalz:</span><strong>841 × 1983</strong></div>
+              <div class="mini-stat-line"><span>Wandstärke:</span><strong>145 mm</strong></div>
+              <div class="mini-pdf-badge">✓ DIN-A4 PDF &amp; Abgleich bereit</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (projId === "taskpulse-ai") {
+      return `
+        <div class="card-stage card-stage--voice">
+          <div class="card-stage__topbar">
+            <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
+            <span class="card-stage__win-title">TaskPulse AI · Voice &amp; GPS</span>
+            <span class="card-stage__pill card-stage__pill--blue">Live-Audio</span>
+          </div>
+          <div class="card-stage__content card-stage__content--voice">
+            <div class="mini-voice-wave">
+              <div class="mini-wave-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="mini-voice-quote">„Zarge Raum 3 auf 165 mm ändern, bis Freitag“</div>
+            </div>
+            <div class="mini-voice-arrow" aria-hidden="true">↓ Automatisch strukturiert</div>
+            <div class="mini-task-generated">
+              <div class="mini-task-check">✓</div>
+              <div class="mini-task-body">
+                <strong>Zargentiefe Raum 3 (165 mm)</strong>
+                <span>Frist: Freitag · GPS: Baustelle Süd aktiv</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (projId === "regiolead-radar") {
+      return `
+        <div class="card-stage card-stage--radar">
+          <div class="card-stage__topbar">
+            <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
+            <span class="card-stage__win-title">RegioLead Radar · 25 km Scan</span>
+            <span class="card-stage__pill card-stage__pill--green">34 Treffer</span>
+          </div>
+          <div class="card-stage__content card-stage__content--split">
+            <div class="mini-radar-disc" aria-hidden="true">
+              <div class="mini-radar-ring mini-radar-ring--1"></div>
+              <div class="mini-radar-ring mini-radar-ring--2"></div>
+              <div class="mini-radar-beam"></div>
+              <span class="mini-radar-dot" style="top:28%;left:64%;"></span>
+              <span class="mini-radar-dot" style="top:65%;left:32%;"></span>
+              <span class="mini-radar-dot" style="top:72%;left:68%;"></span>
+            </div>
+            <div class="mini-lead-list">
+              <div class="mini-lead-item">
+                <div>
+                  <strong>Schreinerei Weber</strong>
+                  <span>4,2 km · Mobil nicht optimiert</span>
+                </div>
+                <span class="mini-lead-score">94 %</span>
+              </div>
+              <div class="mini-lead-item">
+                <div>
+                  <strong>Holzbau Maier</strong>
+                  <span>6,8 km · Ladezeit 4,8 s</span>
+                </div>
+                <span class="mini-lead-score">89 %</span>
+              </div>
+              <div class="mini-qr-strip">QR-Sync aufs Smartphone bereit</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Default / 4th Tool: WeDoIst (Das Beste aus 2 Welten)
+    return `
+      <div class="card-stage card-stage--wedoist">
+        <div class="card-stage__topbar">
+          <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
+          <span class="card-stage__win-title">WeDoIst · Bewährter Kern + Wunsch-Module</span>
+          <span class="card-stage__pill card-stage__pill--indigo">2 Welten</span>
+        </div>
+        <div class="card-stage__content card-stage__content--wedoist">
+          <div class="mini-worlds-grid">
+            <div class="mini-world-box mini-world-box--core">
+              <span class="mini-world-tag">Welt 1: Bewährter Kern</span>
+              <div class="mini-quickadd-pill">
+                <code>#Montage</code> <code>@VorOrt</code> <code>!p1</code>
+              </div>
+              <div class="mini-core-checks">
+                <span>✓ Quick-Add Parser</span>
+                <span>✓ Liste &amp; Kanban</span>
+                <span>✓ 0 ms Offline-DB</span>
+              </div>
+            </div>
+            <div class="mini-world-plus" aria-hidden="true">+</div>
+            <div class="mini-world-box mini-world-box--custom">
+              <span class="mini-world-tag mini-world-tag--accent">Welt 2: Frei anpassbar</span>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> Privat- &amp; Team-Tresor</div>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> KI-Prompt-Board</div>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> GPS-Orts-Trigger</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   if (projectsGrid && projectsData.length) {
     projectsGrid.innerHTML = "";
 
     projectsData.forEach((proj) => {
       const article = document.createElement("article");
-      article.className = "project-card";
       article.id = `projekt-${proj.id}`;
 
+      // 5. Tool (Minimalistische Originalgrafik-Karte mit drastisch reduziertem Text)
+      if (proj.isMinimalOriginalCard) {
+        article.className = "project-card project-card--minimal-original";
+        article.innerHTML = `
+          <div class="project-card__original-stage" data-open-project="${proj.id}" role="button" tabindex="0" aria-label="${proj.title} Pop-up-Demo öffnen">
+            <img src="${proj.originalGraphic}" alt="${proj.originalGraphicAlt || proj.title}" class="project-card__original-img" width="164" height="164" loading="lazy" />
+            <div class="project-card__stage-hover">
+              <span>Interaktives Faltblatt öffnen →</span>
+            </div>
+          </div>
+          <div class="project-card__body project-card__body--minimal">
+            <div class="project-card__badge-row">
+              <span class="project-category-tag project-category-tag--coral">${proj.category}</span>
+              <span class="project-platform-tag">${proj.platformBadge || ""}</span>
+            </div>
+            <h3 class="project-card__title">${proj.title}</h3>
+            <p class="project-card__tagline project-card__tagline--minimal">${proj.tagline}</p>
+            <button type="button" class="btn btn--primary btn--sm btn--full project-card__cta" data-open-project="${proj.id}">
+              Interaktives Faltblatt öffnen →
+            </button>
+          </div>
+        `;
+        projectsGrid.appendChild(article);
+        return;
+      }
+
+      article.className = proj.isFeaturedConcept
+        ? "project-card project-card--featured"
+        : "project-card";
+
+      const kpiStripHtml = (proj.metrics || [])
+        .map(
+          (m) => `
+          <div class="project-card__kpi">
+            <strong class="project-card__kpi-val">${m.value}</strong>
+            <span class="project-card__kpi-label">${m.label}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const bulletsHtml = (proj.cardBullets || [])
+        .map(
+          (b) => `
+          <li class="project-card__bullet">
+            <span class="project-card__bullet-icon" aria-hidden="true">✓</span>
+            <span>${b}</span>
+          </li>
+        `
+        )
+        .join("");
+
       article.innerHTML = `
-        <div class="project-card__media">
-          <img src="${proj.image}" alt="${proj.imageAlt}" width="600" height="330" loading="lazy" />
+        <div class="project-card__stage" data-open-project="${proj.id}" role="button" tabindex="0" aria-label="${proj.title} Live-Cockpit öffnen">
+          ${renderCardVisual(proj.id)}
+          <div class="project-card__stage-hover">
+            <span>Interaktives Live-Cockpit öffnen →</span>
+          </div>
         </div>
         <div class="project-card__body">
           <div class="project-card__badge-row">
-            <span class="project-category-tag">
+            <span class="project-category-tag ${proj.isFeaturedConcept ? "project-category-tag--featured" : ""}">
               <span>${proj.category}</span>
             </span>
             <span class="project-platform-tag">${proj.platformBadge || ""}</span>
           </div>
           <h3 class="project-card__title">${proj.title}</h3>
-          <p class="project-card__text">${proj.shortText}</p>
-          <button type="button" class="project-card__btn" data-open-project="${proj.id}">
-            Details ansehen →
+          <p class="project-card__tagline">${proj.tagline || proj.subtitle}</p>
+
+          <div class="project-card__kpis">
+            ${kpiStripHtml}
+          </div>
+
+          <ul class="project-card__bullets">
+            ${bulletsHtml}
+          </ul>
+
+          <button type="button" class="btn ${proj.isFeaturedConcept ? "btn--primary" : "btn--navy"} btn--sm btn--full project-card__cta" data-open-project="${proj.id}">
+            Live-Cockpit &amp; Funktionen testen →
           </button>
         </div>
       `;
@@ -1174,6 +1361,286 @@ Projektleitung</div>
     `;
   }
 
+  function renderWeDoIstShowcase() {
+    return `
+      <div class="modal-showcase" id="wedoist-showcase">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span class="mockup-dot mockup-dot--red"></span>
+            <span class="mockup-dot mockup-dot--yellow"></span>
+            <span class="mockup-dot mockup-dot--green"></span>
+          </div>
+          <span class="mockup-title">WeDoIst · Das Beste aus 2 Welten (Bewährter Kern + Freie Module)</span>
+          <span class="mockup-live-pill"><span class="mockup-live-dot"></span> Interaktiv</span>
+        </div>
+
+        <div class="showcase-tabs" role="tablist">
+          <button type="button" class="showcase-tab is-active" data-tab-target="wd-tab-builder">
+            1. Das 2-Welten-Prinzip (Live-Konfigurator)
+          </button>
+          <button type="button" class="showcase-tab" data-tab-target="wd-tab-parser">
+            2. Smart Quick-Add (Sprach-Parser)
+          </button>
+          <button type="button" class="showcase-tab" data-tab-target="wd-tab-views">
+            3. Liste vs. Kanban &amp; Offline-Sync
+          </button>
+        </div>
+
+        <div class="showcase-body">
+          <!-- TAB 1: 2-WELTEN-KONFIGURATOR -->
+          <div class="showcase-view is-active" id="wd-tab-builder">
+            <div class="wd-builder-grid">
+              <!-- Links: Welt 1 + Welt 2 Schalter -->
+              <div class="wd-controls-col">
+                <div class="wd-world-card wd-world-card--core">
+                  <div class="wd-world-header">
+                    <span class="wd-world-badge wd-world-badge--core">Welt 1 · Bewährtes Fundament</span>
+                    <span class="wd-world-lock">Immer aktiv</span>
+                  </div>
+                  <p class="wd-world-desc">
+                    Vertraute Profi-Elemente, die sich über Jahre bewährt haben und keine Einarbeitung brauchen:
+                  </p>
+                  <div class="wd-core-pills">
+                    <span>✓ Quick-Add (#Projekt !p1)</span>
+                    <span>✓ Liste &amp; Kanban</span>
+                    <span>✓ 0 ms Offline-DB</span>
+                    <span>✓ Serienaufgaben</span>
+                  </div>
+                </div>
+
+                <div class="wd-world-card wd-world-card--custom">
+                  <div class="wd-world-header">
+                    <span class="wd-world-badge wd-world-badge--custom">Welt 2 · Frei konfigurierbare Module</span>
+                    <span class="wd-world-hint">Klicken zum Zu-/Abschalten</span>
+                  </div>
+                  <div class="wd-toggle-list">
+                    <button type="button" class="wd-mod-btn is-on" data-wd-mod="privacy" aria-pressed="true">
+                      <span class="wd-mod-switch"></span>
+                      <div class="wd-mod-info">
+                        <strong>Privat-Tresor &amp; Team-Trennung</strong>
+                        <span>Geteilte Ordner + strikt abgeschirmte Privat-Projekte</span>
+                      </div>
+                    </button>
+
+                    <button type="button" class="wd-mod-btn is-on" data-wd-mod="ai" aria-pressed="true">
+                      <span class="wd-mod-switch"></span>
+                      <div class="wd-mod-info">
+                        <strong>KI-Command-Center</strong>
+                        <span>Sprach-Aufgaben mit 1 Klick als Arbeitsauftrag kopieren</span>
+                      </div>
+                    </button>
+
+                    <button type="button" class="wd-mod-btn is-on" data-wd-mod="gps" aria-pressed="true">
+                      <span class="wd-mod-switch"></span>
+                      <div class="wd-mod-info">
+                        <strong>GPS-Orts-Erinnerung (Geofencing)</strong>
+                        <span>Aufgaben ploppen bei Ankunft am Einsatzort oder Markt auf</span>
+                      </div>
+                    </button>
+
+                    <button type="button" class="wd-mod-btn is-on" data-wd-mod="photo" aria-pressed="true">
+                      <span class="wd-mod-switch"></span>
+                      <div class="wd-mod-info">
+                        <strong>Wählbare Foto-Komprimierung</strong>
+                        <span>Beim Bildupload frei wählen: ~200 KB Spartarif oder Original</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rechts: Reagierende Live-App-Oberfläche -->
+              <div class="wd-preview-col">
+                <div class="wd-app-frame">
+                  <div class="wd-app-topbar">
+                    <div>
+                      <strong style="color:#F8FAFC;font-size:0.86rem;">WeDoIst Workspace</strong>
+                      <span style="display:block;font-size:0.72rem;color:#94A3B8;">Oberfläche passt sich live deiner Modulwahl an</span>
+                    </div>
+                    <span id="wd-active-mod-count" class="wd-active-pill">Kern + 4 Wunsch-Module</span>
+                  </div>
+
+                  <!-- Fester Kern -->
+                  <div class="wd-live-block wd-live-block--core">
+                    <div class="wd-live-block__head">
+                      <span>BEWÄHRTER KERN · SCHNELLEINGABE &amp; ANSICHT</span>
+                      <span style="color:#38BDF8;">Standard</span>
+                    </div>
+                    <div class="wd-live-quickbar">
+                      <span>+ Morgen 14 Uhr Angebot prüfen</span>
+                      <span class="wd-token wd-token--blue">#Montage</span>
+                      <span class="wd-token wd-token--red">!p1</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamisches Modul 1: Privat vs. Geteilt -->
+                  <div class="wd-live-block" id="wd-panel-privacy">
+                    <div class="wd-live-block__head">
+                      <span>MODUL · SICHTBARKEIT &amp; PRIVAT-TRESOR</span>
+                      <span style="color:#4ADE80;">Aktiv</span>
+                    </div>
+                    <div class="wd-folder-row">
+                      <span class="wd-folder-chip wd-folder-chip--shared">Team: Baustelle &amp; Einkauf (Geteilt)</span>
+                      <span class="wd-folder-chip wd-folder-chip--private">Privat: Steuer &amp; Ideen (Gesperrt)</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamisches Modul 2: KI-Command-Center -->
+                  <div class="wd-live-block" id="wd-panel-ai">
+                    <div class="wd-live-block__head">
+                      <span>MODUL · KI-COMMAND-CENTER</span>
+                      <span style="color:#A5B4FC;">1-Klick Export</span>
+                    </div>
+                    <div class="wd-ai-row">
+                      <span>Aufgabe: „Login-Maske &amp; PDF-Export anpassen“</span>
+                      <span class="wd-ai-copy-badge">Prompt kopierbereit</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamisches Modul 3: GPS-Geofencing -->
+                  <div class="wd-live-block" id="wd-panel-gps">
+                    <div class="wd-live-block__head">
+                      <span>MODUL · GPS-GEOFENCING (150m RADIUS)</span>
+                      <span style="color:#38BDF8;">Standort aktiv</span>
+                    </div>
+                    <div class="wd-gps-row">
+                      <span>Bei Ankunft „Baustelle Süd“ oder „Baumarkt“ ➔ Push-Liste öffnen</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamisches Modul 4: Foto-Komprimierung -->
+                  <div class="wd-live-block" id="wd-panel-photo">
+                    <div class="wd-live-block__head">
+                      <span>MODUL · FOTO-ANHANG MIT SPAR-SCHALTER</span>
+                      <span style="color:#FBBF24;">~200 KB statt 8 MB</span>
+                    </div>
+                    <div class="wd-photo-row">
+                      <span>[✓] Bild beim Upload komprimieren (spart 95 % Speicherplatz)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: SMART QUICK-ADD PARSER -->
+          <div class="showcase-view" id="wd-tab-parser">
+            <div class="wd-parser-box">
+              <div class="wd-parser-intro">
+                <div>
+                  <h5 style="color:#F8FAFC;font-size:0.95rem;margin-bottom:0.2rem;">Bewährte Schnelleingabe: Ein Satz statt fünf Klicks</h5>
+                  <p style="color:#94A3B8;font-size:0.8rem;margin:0;">
+                    Wähle ein Beispiel oder tippe eigenen Text mit <code>#Projekt</code>, <code>@Ort</code>, <code>!p1</code>, <code>+Name</code> oder <code>~ready</code>:
+                  </p>
+                </div>
+              </div>
+
+              <div class="preset-chip-row" style="margin:0.85rem 0;">
+                <button type="button" class="preset-chip is-active" data-wd-sample="montage">
+                  Beispiel 1: Baustelle &amp; Team
+                </button>
+                <button type="button" class="preset-chip" data-wd-sample="privat">
+                  Beispiel 2: Privater Tresor-Ordner
+                </button>
+                <button type="button" class="preset-chip" data-wd-sample="ki">
+                  Beispiel 3: KI-Arbeitsauftrag
+                </button>
+              </div>
+
+              <div class="wd-input-bar">
+                <input
+                  type="text"
+                  id="wd-quickadd-input"
+                  class="wd-quickadd-field"
+                  value="Morgen 14 Uhr Aufmaß prüfen #Montage @Baustelle !p1 +Manuel"
+                  aria-label="Quick-Add Eingabe testen"
+                />
+              </div>
+
+              <div class="wd-parsed-grid">
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Erkannte Aufgabe</span>
+                  <strong id="wd-out-title" class="wd-parsed-val">Aufmaß prüfen</strong>
+                </div>
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Datum &amp; Uhrzeit</span>
+                  <strong id="wd-out-date" class="wd-parsed-val" style="color:#38BDF8;">Morgen, 14:00 Uhr</strong>
+                </div>
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Projekt (#)</span>
+                  <strong id="wd-out-proj" class="wd-parsed-val" style="color:#A5B4FC;">#Montage (Geteilt)</strong>
+                </div>
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Kontext / Ort (@)</span>
+                  <strong id="wd-out-label" class="wd-parsed-val" style="color:#4ADE80;">@Baustelle (GPS)</strong>
+                </div>
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Priorität (!)</span>
+                  <strong id="wd-out-prio" class="wd-parsed-val" style="color:#F87171;">P1 · Hoch (Rot)</strong>
+                </div>
+                <div class="wd-parsed-card">
+                  <span class="wd-parsed-label">Zuweisung / Status</span>
+                  <strong id="wd-out-assign" class="wd-parsed-val" style="color:#FBBF24;">+Manuel</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: LISTE VS. KANBAN & OFFLINE-SYNC -->
+          <div class="showcase-view" id="wd-tab-views">
+            <div class="wd-views-box">
+              <div class="wd-views-toolbar">
+                <div>
+                  <strong style="color:#F8FAFC;font-size:0.88rem;">Projekt: Kundenaufträge &amp; Montage</strong>
+                  <span style="display:block;font-size:0.75rem;color:#94A3B8;">Jedes Projekt lässt sich per Klick zwischen Liste und Kanban-Board umschalten</span>
+                </div>
+                <div class="wd-view-switcher">
+                  <button type="button" class="preset-chip is-active" data-wd-view="list">Listenansicht</button>
+                  <button type="button" class="preset-chip" data-wd-view="board">Kanban-Board</button>
+                </div>
+              </div>
+
+              <div id="wd-view-stage" class="wd-view-stage">
+                <div class="wd-list-mockup">
+                  <div class="wd-list-row">
+                    <span class="wd-prio-circle wd-prio-circle--p1">✓</span>
+                    <div class="wd-list-main">
+                      <strong>Zargenmaße Raum 102 vor Ort abnehmen</strong>
+                      <span>Fällig: Heute 14:00 · #Montage · @Baustelle Süd</span>
+                    </div>
+                    <span class="kanban-tag kanban-tag--amber">P1 Hoch</span>
+                  </div>
+                  <div class="wd-list-row">
+                    <span class="wd-prio-circle wd-prio-circle--p2">✓</span>
+                    <div class="wd-list-main">
+                      <strong>Lieferanten-PDF mit Aufmaß abgleichen</strong>
+                      <span>Fällig: Morgen · #Büro · 1 Anhang (komprimiert 185 KB)</span>
+                    </div>
+                    <span class="kanban-tag kanban-tag--blue">P2 Mittel</span>
+                  </div>
+                  <div class="wd-list-row">
+                    <span class="wd-prio-circle wd-prio-circle--p3">✓</span>
+                    <div class="wd-list-main">
+                      <strong>Steuerbelege Q4 ablegen</strong>
+                      <span>Fällig: Freitag · #Privat (Nur für dich sichtbar)</span>
+                    </div>
+                    <span class="kanban-tag kanban-tag--green">Privat-Tresor</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="wd-sync-footer">
+                <span>✓ Lokale Offline-Datenbank (0 ms Wartezeit)</span>
+                <span>✓ Echtzeit-Synchronisation zwischen PC &amp; Smartphone</span>
+                <span>✓ Keine monatlichen Lizenzkosten pro Mitarbeiter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function bindShowcaseEvents(host, projectId) {
     // 1. Tab-Wechsel im Mockup
     const showcase = host.querySelector(".modal-showcase");
@@ -1347,6 +1814,195 @@ Projektleitung</div>
       });
     }
 
+    // 3b. WeDoIst Spezifische Interaktionen (2-Welten-Konfigurator, Quick-Add Parser, Liste/Kanban)
+    if (projectId === "wedoist") {
+      // Tab 1: Live-Modul-Konfigurator
+      const modBtns = host.querySelectorAll("[data-wd-mod]");
+      const countBadge = host.querySelector("#wd-active-mod-count");
+      const panelMap = {
+        privacy: host.querySelector("#wd-panel-privacy"),
+        ai: host.querySelector("#wd-panel-ai"),
+        gps: host.querySelector("#wd-panel-gps"),
+        photo: host.querySelector("#wd-panel-photo")
+      };
+
+      const updateModCount = () => {
+        const activeCount = Array.from(modBtns).filter((b) => b.classList.contains("is-on")).length;
+        if (countBadge) {
+          countBadge.textContent =
+            activeCount === 0
+              ? "Reiner Kern (0 Zusatzmodule)"
+              : `Kern + ${activeCount} Wunsch-Modul${activeCount === 1 ? "" : "e"}`;
+        }
+      };
+
+      modBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modKey = btn.getAttribute("data-wd-mod");
+          const isNowOn = !btn.classList.contains("is-on");
+          btn.classList.toggle("is-on", isNowOn);
+          btn.setAttribute("aria-pressed", isNowOn ? "true" : "false");
+
+          const panel = panelMap[modKey];
+          if (panel) {
+            panel.classList.toggle("is-disabled-mod", !isNowOn);
+          }
+          updateModCount();
+        });
+      });
+
+      // Tab 2: Live Quick-Add Sprach-Parser
+      const quickInput = host.querySelector("#wd-quickadd-input");
+      const sampleBtns = host.querySelectorAll("[data-wd-sample]");
+      const outTitle = host.querySelector("#wd-out-title");
+      const outDate = host.querySelector("#wd-out-date");
+      const outProj = host.querySelector("#wd-out-proj");
+      const outLabel = host.querySelector("#wd-out-label");
+      const outPrio = host.querySelector("#wd-out-prio");
+      const outAssign = host.querySelector("#wd-out-assign");
+
+      const samples = {
+        montage: "Morgen 14 Uhr Aufmaß prüfen #Montage @Baustelle !p1 +Manuel",
+        privat: "Freitag 9 Uhr Steuerbelege scannen #Privat @Büro !p2",
+        ki: "Login-Maske und PDF-Bericht erweitern #KundenApp ~ready !p1"
+      };
+
+      const parseQuickAddLine = (raw) => {
+        let rest = raw || "";
+
+        const projMatch = rest.match(/#([A-Za-zÄÖÜäöüß0-9_-]+)/);
+        const proj = projMatch ? `#${projMatch[1]}` : "#Eingang";
+        const isPriv = proj.toLowerCase().includes("privat");
+        rest = rest.replace(/#[A-Za-zÄÖÜäöüß0-9_-]+/g, "");
+
+        const labelMatch = rest.match(/@([A-Za-zÄÖÜäöüß0-9_-]+)/);
+        const label = labelMatch ? `@${labelMatch[1]}` : "Kein Ort/Label";
+        rest = rest.replace(/@[A-Za-zÄÖÜäöüß0-9_-]+/g, "");
+
+        const prioMatch = rest.match(/!p([1-4])/i);
+        const prioNum = prioMatch ? prioMatch[1] : "4";
+        const prioLabels = {
+          "1": "P1 · Hoch (Rot)",
+          "2": "P2 · Wichtig (Gelb)",
+          "3": "P3 · Normal (Blau)",
+          "4": "P4 · Standard"
+        };
+        rest = rest.replace(/!p[1-4]/gi, "");
+
+        const assignMatch = rest.match(/\+([A-Za-zÄÖÜäöüß0-9_-]+)/);
+        const aiMatch = rest.match(/~([A-Za-z0-9_-]+)/);
+        let assignText = "Eigenes To-Do";
+        if (assignMatch) assignText = `+${assignMatch[1]} (Zugewiesen)`;
+        else if (aiMatch) assignText = `~${aiMatch[1]} (KI-Prompt bereit)`;
+        rest = rest.replace(/\+[A-Za-zÄÖÜäöüß0-9_-]+/g, "").replace(/~[A-Za-z0-9_-]+/g, "");
+
+        const dateRegex = /\b(morgen|heute|freitag|montag|dienstag|mittwoch|donnerstag|samstag|sonntag)(?:\s+\d{1,2}(?::\d{2})?\s*uhr)?/i;
+        const dateMatch = rest.match(dateRegex);
+        const dateStr = dateMatch ? dateMatch[0].replace(/^\w/, (c) => c.toUpperCase()) : "Ohne feste Frist";
+        rest = rest.replace(dateRegex, "");
+
+        const cleanTitle = rest.replace(/\s+/g, " ").trim() || "Neue Aufgabe";
+
+        if (outTitle) outTitle.textContent = cleanTitle;
+        if (outDate) outDate.textContent = dateStr;
+        if (outProj) outProj.textContent = isPriv ? `${proj} (Privat-Tresor)` : `${proj} (Geteilt)`;
+        if (outLabel) outLabel.textContent = label;
+        if (outPrio) outPrio.textContent = prioLabels[prioNum] || "P4 · Standard";
+        if (outAssign) outAssign.textContent = assignText;
+      };
+
+      if (quickInput) {
+        quickInput.addEventListener("input", () => {
+          parseQuickAddLine(quickInput.value);
+        });
+      }
+
+      sampleBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          sampleBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const key = btn.getAttribute("data-wd-sample");
+          if (quickInput && samples[key]) {
+            quickInput.value = samples[key];
+            parseQuickAddLine(samples[key]);
+          }
+        });
+      });
+
+      // Tab 3: Liste vs. Kanban Umschalter
+      const viewBtns = host.querySelectorAll("[data-wd-view]");
+      const viewStage = host.querySelector("#wd-view-stage");
+      viewBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          viewBtns.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const mode = btn.getAttribute("data-wd-view");
+          if (!viewStage) return;
+
+          if (mode === "board") {
+            viewStage.innerHTML = `
+              <div class="kanban-mockup-grid">
+                <div class="kanban-col">
+                  <div class="kanban-col__head"><span>Zu erledigen</span><span>2</span></div>
+                  <div class="kanban-card">
+                    <div>Zargenmaße Raum 102 vor Ort abnehmen</div>
+                    <span class="kanban-tag kanban-tag--amber">P1 · #Montage</span>
+                  </div>
+                  <div class="kanban-card">
+                    <div>Steuerbelege Q4 ablegen</div>
+                    <span class="kanban-tag kanban-tag--green">Privat-Tresor</span>
+                  </div>
+                </div>
+                <div class="kanban-col">
+                  <div class="kanban-col__head"><span>In Arbeit</span><span>1</span></div>
+                  <div class="kanban-card">
+                    <div>Lieferanten-PDF mit Aufmaß abgleichen</div>
+                    <span class="kanban-tag kanban-tag--blue">185 KB Foto-Anhang</span>
+                  </div>
+                </div>
+                <div class="kanban-col">
+                  <div class="kanban-col__head"><span>Erledigt</span><span>2</span></div>
+                  <div class="kanban-card">
+                    <div>Kunden-Angebot Weber versendet</div>
+                    <span class="kanban-tag kanban-tag--green">✓ Synchronisiert</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          } else {
+            viewStage.innerHTML = `
+              <div class="wd-list-mockup">
+                <div class="wd-list-row">
+                  <span class="wd-prio-circle wd-prio-circle--p1">✓</span>
+                  <div class="wd-list-main">
+                    <strong>Zargenmaße Raum 102 vor Ort abnehmen</strong>
+                    <span>Fällig: Heute 14:00 · #Montage · @Baustelle Süd</span>
+                  </div>
+                  <span class="kanban-tag kanban-tag--amber">P1 Hoch</span>
+                </div>
+                <div class="wd-list-row">
+                  <span class="wd-prio-circle wd-prio-circle--p2">✓</span>
+                  <div class="wd-list-main">
+                    <strong>Lieferanten-PDF mit Aufmaß abgleichen</strong>
+                    <span>Fällig: Morgen · #Büro · 1 Anhang (komprimiert 185 KB)</span>
+                  </div>
+                  <span class="kanban-tag kanban-tag--blue">P2 Mittel</span>
+                </div>
+                <div class="wd-list-row">
+                  <span class="wd-prio-circle wd-prio-circle--p3">✓</span>
+                  <div class="wd-list-main">
+                    <strong>Steuerbelege Q4 ablegen</strong>
+                    <span>Fällig: Freitag · #Privat (Nur für dich sichtbar)</span>
+                  </div>
+                  <span class="kanban-tag kanban-tag--green">Privat-Tresor</span>
+                </div>
+              </div>
+            `;
+          }
+        });
+      });
+    }
+
     // 4. CTA Button (Verlinkung zum Kontaktformular)
     const inquireBtn = host.querySelector(".js-modal-inquire-trigger");
     if (inquireBtn) {
@@ -1384,6 +2040,85 @@ Projektleitung</div>
     const proj = projectsData.find((p) => p.id === projectId);
     if (!proj || !modal || !modalContentHost) return;
 
+    // 5. Tool (WeDoIst Pop-up-Faltblatt): Minimaler Header oben, sofort voller Fokus auf die interaktive Demo, Details erst unten
+    if (proj.id === "wedoist-popup") {
+      const beforePoints = (proj.beforeAfter?.before?.points || [])
+        .map(
+          (pt) => `
+          <li class="compare-item">
+            <span class="compare-item-icon" aria-hidden="true">✕</span>
+            <span>${pt}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      const afterPoints = (proj.beforeAfter?.after?.points || [])
+        .map(
+          (pt) => `
+          <li class="compare-item">
+            <span class="compare-item-icon" aria-hidden="true">✓</span>
+            <span>${pt}</span>
+          </li>
+        `
+        )
+        .join("");
+
+      modalContentHost.innerHTML = `
+        <div class="modal-header-compact">
+          <img src="${proj.originalGraphic}" alt="${proj.originalGraphicAlt || proj.title}" class="modal-compact-icon" width="42" height="42" />
+          <div class="modal-compact-titles">
+            <h3 id="modal-project-title" class="modal-project-title modal-project-title--compact">${proj.title}</h3>
+            <p class="modal-project-subtitle modal-project-subtitle--compact">${proj.subtitle}</p>
+          </div>
+        </div>
+
+        <div class="modal-popup-iframe-wrap">
+          <iframe
+            src="${proj.demoUrl}"
+            title="WeDoIst Interaktives Pop-up-Faltblatt"
+            class="modal-popup-iframe"
+            loading="eager"
+          ></iframe>
+        </div>
+
+        <div class="modal-compare-grid modal-compare-grid--below">
+          <div class="compare-card compare-card--before">
+            <div class="compare-head">
+              <span class="compare-title">${proj.beforeAfter?.before?.title || ""}</span>
+              <span class="compare-badge compare-badge--before">${proj.beforeAfter?.before?.badge || ""}</span>
+            </div>
+            <ul class="compare-list">${beforePoints}</ul>
+          </div>
+          <div class="compare-card compare-card--after">
+            <div class="compare-head">
+              <span class="compare-title">${proj.beforeAfter?.after?.title || ""}</span>
+              <span class="compare-badge compare-badge--after">${proj.beforeAfter?.after?.badge || ""}</span>
+            </div>
+            <ul class="compare-list">${afterPoints}</ul>
+          </div>
+        </div>
+
+        <div class="modal-footer-cta">
+          <div class="modal-footer-text">
+            <h4>Ähnliche Anwendung für deinen Betrieb?</h4>
+            <p>Bewährte Abläufe kombiniert mit genau deinen eigenen Modulen.</p>
+          </div>
+          <button type="button" class="btn btn--primary btn--sm js-modal-inquire-trigger" data-project-title="${proj.title}">
+            Ähnliches Projekt anfragen →
+          </button>
+        </div>
+      `;
+
+      bindShowcaseEvents(modalContentHost, proj.id);
+
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      if (modalCloseBtn) modalCloseBtn.focus();
+      return;
+    }
+
     // Dynamischer Aufbau des gesamten Modalinhalts
     let showcaseHtml = "";
     if (proj.id === "doormeasure-pro") {
@@ -1392,6 +2127,8 @@ Projektleitung</div>
       showcaseHtml = renderTaskPulseShowcase();
     } else if (proj.id === "regiolead-radar") {
       showcaseHtml = renderRegioLeadShowcase();
+    } else if (proj.id === "wedoist") {
+      showcaseHtml = renderWeDoIstShowcase();
     }
 
     const metricsHtml = (proj.metrics || [])
@@ -1399,7 +2136,7 @@ Projektleitung</div>
         (m) => `
         <div class="modal-metric-card">
           <div class="modal-metric-top">
-            <span class="modal-metric-icon" aria-hidden="true">${m.icon}</span>
+            <span class="modal-metric-icon" aria-hidden="true">${m.iconSvg || m.icon || ""}</span>
             <span class="modal-metric-value">${m.value}</span>
           </div>
           <div class="modal-metric-label">${m.label}</div>
@@ -1435,7 +2172,7 @@ Projektleitung</div>
       .map(
         (f) => `
         <div class="modal-feature-card">
-          <div class="modal-feature-icon" aria-hidden="true">${f.icon}</div>
+          <div class="modal-feature-icon" aria-hidden="true">${f.iconSvg || f.icon || ""}</div>
           <div class="modal-feature-body">
             <h5>${f.title}</h5>
             <p>${f.desc}</p>

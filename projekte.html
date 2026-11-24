@@ -46,38 +46,36 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-logo" aria-label="Young App Solutions Startseite">
-        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="145" height="58" />
+        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="165" height="66" />
       </a>
 
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="index.html" class="nav-link">Startseite</a>
-        <a href="projekte.html" class="nav-link nav-link--highlight is-active" aria-current="page">Projekte</a>
-        <a href="index.html#preise" class="nav-link">Preise</a>
-        <a href="index.html#ueber-mich" class="nav-link">Über mich</a>
-        <a href="index.html#kontakt" class="nav-link">Kontakt</a>
-        <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--roof" title="Zur Dachmarke Young Solutions">Young Solutions</a>
+        <!-- Hauptseiten (kräftig & grafisch abgesetzt) -->
+        <div class="nav-group-pages" role="group" aria-label="Hauptseiten">
+          <a href="index.html" class="nav-link--page">Startseite</a>
+          <a href="projekte.html" class="nav-link--page is-active" aria-current="page">Projekte</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <!-- Sprungmarken auf dieser Seite (dezent mit ↓ Pfeil) -->
+        <div class="nav-group-sections" role="group" aria-label="Abschnitte auf dieser Seite">
+          <a href="#ki-demo" class="nav-link--section">Sprachdemo</a>
+          <a href="#projekte" class="nav-link--section">Anwendungen</a>
+          <a href="index.html#kontakt" class="nav-link--section">Kontakt</a>
+        </div>
       </nav>
 
-      <button class="mobile-toggle" aria-label="Menü öffnen" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile Navigation -->
-    <div class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="index.html">Startseite</a>
-      <a href="projekte.html">Projekte</a>
-      <a href="index.html#preise">Preise</a>
-      <a href="index.html#ueber-mich">Über mich</a>
-      <a href="index.html#kontakt">Kontakt</a>
-      <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer">Dachmarke: Young Solutions</a>
-      <a href="https://www.young-net-solutions.de" target="_blank" rel="noopener noreferrer">Webdesign: Young Net Solutions</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+      <div class="nav-actions">
+        <button class="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html#ueber-mich" class="nav-about-right">Über mich</a>
+      </div>
     </div>
   </header>
 
@@ -311,11 +309,11 @@ Freundliche Grüße</div>
         <div class="section-header">
           <span class="eyebrow">
             <span class="eyebrow__node" aria-hidden="true"></span>
-            Referenzen und Werkzeuge
+            4 interaktive Praxis-Showcases
           </span>
-          <h2 class="h2-title">Bestehende Anwendungen</h2>
+          <h2 class="h2-title">Bestehende Anwendungen direkt ausprobieren</h2>
           <p class="lead">
-            Die folgenden Programme stammen aus Kundenaufträgen, Eigenentwicklungen und fertigen Softwarelösungen. Sie zeigen typische Funktionen für Handwerk, Montage und Vertrieb.
+            Keine graue Theorie: Klicke bei einer der vier Anwendungen auf das Live-Cockpit und teste Aufmaß-Ampel, Sprach-Workflow, Umkreis-Radar oder den freien Modul-Baukasten von WeDoIst direkt im Browser.
           </p>
         </div>
 

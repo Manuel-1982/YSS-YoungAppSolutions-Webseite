@@ -14,29 +14,32 @@
   <header class="site-header">
     <div class="container nav-bar">
       <a href="index.html" class="brand-logo" aria-label="Young App Solutions Startseite">
-        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="145" height="58" />
+        <img src="assets/logo.svg" alt="Young App Solutions Logo" width="165" height="66" />
       </a>
       <nav class="nav-links" aria-label="Hauptnavigation">
-        <a href="index.html" class="nav-link">Zurück zur Startseite</a>
-        <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--roof">Young Solutions ↗</a>
-        <a href="impressum.html" class="nav-link">Impressum</a>
-        <a href="datenschutz.html" class="nav-link">Datenschutz</a>
+        <div class="nav-group-pages" role="group" aria-label="Hauptseiten">
+          <a href="index.html" class="nav-link--page">Startseite</a>
+          <a href="projekte.html" class="nav-link--page">Projekte</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-group-sections" role="group" aria-label="Rechtliche Seiten">
+          <a href="impressum.html" class="nav-link--section">Impressum</a>
+          <a href="datenschutz.html" class="nav-link--section">Datenschutz</a>
+        </div>
       </nav>
 
-      <button class="mobile-toggle" aria-label="Menü öffnen" aria-expanded="false">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <div class="mobile-nav" aria-label="Mobile Navigation">
-      <a href="index.html">Startseite</a>
-      <a href="https://www.young-solutions.de" target="_blank" rel="noopener noreferrer">Young Solutions ↗</a>
-      <a href="impressum.html">Impressum</a>
-      <a href="datenschutz.html">Datenschutz</a>
+      <div class="nav-actions">
+        <button class="mobile-menu-btn" aria-label="Menü öffnen" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="index.html#ueber-mich" class="nav-about-right">Über mich</a>
+      </div>
     </div>
   </header>
 
