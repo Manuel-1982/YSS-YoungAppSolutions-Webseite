@@ -600,36 +600,77 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalCloseBtn = document.getElementById("modal-close-btn");
   const modalContentHost = document.getElementById("modal-content-host");
 
+  let activeModalCleanup = null;
+
   function renderCardVisual(projId) {
     if (projId === "doormeasure-pro") {
       return `
-        <div class="card-stage card-stage--door">
+        <div class="card-stage card-stage--door card-stage--door3d">
           <div class="card-stage__topbar">
             <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
-            <span class="card-stage__win-title">DoorMeasure Pro · DIN 18101</span>
-            <span class="card-stage__pill card-stage__pill--green"><span class="mockup-live-dot"></span> Offline</span>
+            <span class="card-stage__win-title">DoorMeasure Pro · 3D-CAD</span>
+            <span class="card-stage__pill card-stage__pill--green"><span class="mockup-live-dot"></span> DIN 18101</span>
           </div>
-          <div class="card-stage__content card-stage__content--split">
-            <div class="mini-door-blueprint">
-              <svg viewBox="0 0 140 105" class="mini-door-svg" aria-hidden="true">
-                <rect x="18" y="14" width="104" height="84" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="3,2"/>
-                <rect x="28" y="20" width="84" height="78" fill="#1E3A8A" fill-opacity="0.45" stroke="#38BDF8" stroke-width="2" rx="2"/>
-                <circle cx="40" cy="58" r="2.5" fill="#F8FAFC"/>
-                <line x1="28" y1="10" x2="112" y2="10" stroke="#38BDF8" stroke-width="1.5"/>
-                <rect x="47" y="3" width="46" height="13" rx="3" fill="#091522" stroke="#38BDF8" stroke-width="1"/>
-                <text x="70" y="12" fill="#38BDF8" font-size="7.5" font-weight="800" text-anchor="middle">885 mm</text>
-              </svg>
-            </div>
-            <div class="mini-door-stats">
-              <div class="mini-ampel-row">
-                <span class="mini-ampel-dot mini-ampel-dot--red"></span>
-                <span class="mini-ampel-dot mini-ampel-dot--yellow"></span>
-                <span class="mini-ampel-dot mini-ampel-dot--green is-on"></span>
-                <span class="mini-ampel-label">Norm-Toleranz OK</span>
+          <div class="card-stage__content card-stage__content--door3d">
+            <div class="mini-door3d-scene" aria-hidden="true">
+              <div class="mini-door3d-floor"></div>
+              <div class="mini-door3d-rig">
+                <!-- Ebene 1: Rohbau-Mauerwerk -->
+                <svg class="mini-door3d-layer mini-door3d-layer--wall" viewBox="0 0 140 116">
+                  <defs>
+                    <pattern id="miniWallPat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                      <line x1="0" y1="0" x2="0" y2="6" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <polygon points="10,12 130,12 130,24 10,24" fill="url(#miniWallPat)" stroke="#2A5885" stroke-width="1.2"/>
+                  <polygon points="10,24 34,24 34,102 10,102" fill="url(#miniWallPat)" stroke="#2A5885" stroke-width="1.2"/>
+                  <polygon points="106,24 130,24 130,102 106,102" fill="url(#miniWallPat)" stroke="#2A5885" stroke-width="1.2"/>
+                  <line x1="34" y1="24" x2="34" y2="102" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+                  <line x1="106" y1="24" x2="106" y2="102" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+                </svg>
+
+                <!-- Ebene 2: Umfassungszarge -->
+                <svg class="mini-door3d-layer mini-door3d-layer--frame" viewBox="0 0 140 116">
+                  <path d="M34,24 H106 V102 H97 V33 H43 V102 H34 Z" fill="rgba(22, 58, 102, 0.82)" stroke="#38BDF8" stroke-width="1.5"/>
+                  <line x1="34" y1="24" x2="43" y2="33" stroke="#7DD3FC" stroke-width="1"/>
+                  <line x1="106" y1="24" x2="97" y2="33" stroke="#7DD3FC" stroke-width="1"/>
+                  <line x1="18" y1="62" x2="34" y2="62" stroke="#FBBF24" stroke-width="1.3"/>
+                  <circle cx="34" cy="62" r="2" fill="#FBBF24"/>
+                </svg>
+
+                <!-- Ebene 3: Halbtransparentes Türblatt -->
+                <svg class="mini-door3d-layer mini-door3d-layer--leaf" viewBox="0 0 140 116">
+                  <rect x="42" y="32" width="56" height="69" rx="1.5" fill="rgba(79, 70, 229, 0.34)" stroke="#A5B4FC" stroke-width="1.4"/>
+                  <rect x="48" y="39" width="44" height="55" rx="1" fill="none" stroke="#C7D2FE" stroke-opacity="0.32" stroke-width="0.9"/>
+                  <circle cx="89" cy="67" r="2.2" fill="#F8FAFC"/>
+                  <line x1="89" y1="67" x2="82" y2="67" stroke="#F8FAFC" stroke-width="1.8" stroke-linecap="round"/>
+                  <line x1="40" y1="44" x2="46" y2="44" stroke="#38BDF8" stroke-width="1.6"/>
+                  <line x1="40" y1="86" x2="46" y2="86" stroke="#38BDF8" stroke-width="1.6"/>
+                </svg>
+
+                <!-- Ebene 4: Grüne OKFF-Laserlinie & Messpunkte -->
+                <svg class="mini-door3d-layer mini-door3d-layer--laser" viewBox="0 0 140 116">
+                  <line x1="4" y1="102" x2="136" y2="102" stroke="#34D399" stroke-width="2" stroke-linecap="round" class="mini-door3d-okff"/>
+                  <line x1="34" y1="28" x2="106" y2="28" stroke="#34D399" stroke-width="1.1" stroke-dasharray="3,2"/>
+                  <circle cx="106" cy="28" r="2.8" fill="#34D399"/>
+                  <rect x="50" y="13" width="40" height="11" rx="2.5" fill="#06121F" stroke="#34D399" stroke-width="0.9"/>
+                  <text x="70" y="21" fill="#34D399" font-size="6.8" font-weight="800" text-anchor="middle">885 mm</text>
+                </svg>
               </div>
-              <div class="mini-stat-line"><span>Zargenfalz:</span><strong>841 × 1983</strong></div>
-              <div class="mini-stat-line"><span>Wandstärke:</span><strong>145 mm</strong></div>
-              <div class="mini-pdf-badge">✓ DIN-A4 PDF &amp; Abgleich bereit</div>
+            </div>
+
+            <div class="mini-door3d-hud">
+              <div class="mini-door3d-ampel" aria-label="Toleranz-Ampel Grün">
+                <div class="mini-door3d-leds">
+                  <span class="mini-ampel-dot mini-ampel-dot--red"></span>
+                  <span class="mini-ampel-dot mini-ampel-dot--yellow"></span>
+                  <span class="mini-ampel-dot mini-ampel-dot--green is-on"></span>
+                </div>
+                <span class="mini-door3d-status">✓ OPTIMAL</span>
+              </div>
+              <div class="mini-stat-line"><span>Zargenfalz</span><strong>841 × 1983</strong></div>
+              <div class="mini-stat-line"><span>Wandstärke</span><strong>145 mm</strong></div>
+              <div class="mini-pdf-badge">3D-Laser &amp; PDF bereit</div>
             </div>
           </div>
         </div>
@@ -772,7 +813,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       article.className = proj.isFeaturedConcept
         ? "project-card project-card--featured"
-        : "project-card";
+        : proj.id === "doormeasure-pro"
+          ? "project-card project-card--door3d"
+          : "project-card";
 
       const kpiStripHtml = (proj.metrics || [])
         .map(
@@ -833,129 +876,651 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderDoorMeasureShowcase() {
     return `
-      <div class="modal-showcase" id="door-showcase">
+      <div class="modal-showcase modal-showcase--door3d" id="door-showcase">
         <div class="mockup-header">
           <div class="mockup-dots">
             <span class="mockup-dot mockup-dot--red"></span>
             <span class="mockup-dot mockup-dot--yellow"></span>
             <span class="mockup-dot mockup-dot--green"></span>
           </div>
-          <span class="mockup-title">DoorMeasure Pro · Live-Aufmaß &amp; DIN-Berechnung</span>
-          <span class="mockup-live-pill"><span class="mockup-live-dot"></span> Live-Vorschau</span>
+          <span class="mockup-title">DoorMeasure Pro · 3D-CAD &amp; Praxis-Workflow</span>
+          <span class="mockup-live-pill"><span class="mockup-live-dot"></span> 3D-Live</span>
         </div>
 
-        <div class="showcase-tabs" role="tablist">
-          <button type="button" class="showcase-tab is-active" data-tab-target="dm-tab-aufmass">
-            1. Vor-Ort-Aufmaß und Bemaßung
-          </button>
-          <button type="button" class="showcase-tab" data-tab-target="dm-tab-ampel">
-            2. Live-Toleranzampel
-          </button>
-          <button type="button" class="showcase-tab" data-tab-target="dm-tab-pdf">
-            3. PDF-Export und Angebotsprüfung
-          </button>
+        <!-- DOMINANTE 3-SCHRITTE-WORKFLOW-BÜHNE MIT HANDWERKER-STRICHMÄNNCHEN -->
+        <div class="dm-workflow-header" id="dm-workflow-header" data-step="1" data-tone="green">
+          <div class="dm-story-stage" id="dm-story-stage" aria-hidden="true">
+            <svg viewBox="0 0 820 124" class="dm-story-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="dmStoryRoad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                  <stop offset="50%" stop-color="#818CF8" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#34D399" stop-opacity="0.28"/>
+                </linearGradient>
+                <linearGradient id="dmHeadlight" x1="0" y1="0.5" x2="1" y2="0.5">
+                  <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+                </linearGradient>
+                <filter id="dmStoryGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="820" height="124">
+                  <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- Feines Blueprint-Grundraster & Fortschritts-Straße -->
+              <line x1="20" y1="104" x2="800" y2="104" stroke="url(#dmStoryRoad)" stroke-width="2"/>
+              <line x1="170" y1="108" x2="555" y2="108" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="10,8"/>
+
+              <!-- Zonen-Labels im Hintergrund -->
+              <text x="108" y="16" fill="#64748B" font-size="8.5" font-weight="800" letter-spacing="0.12em" text-anchor="middle">BAUSTELLE · KUNDE</text>
+              <text x="366" y="16" fill="#475569" font-size="8" font-weight="700" letter-spacing="0.1em" text-anchor="middle">ANFAHRT / SYNC</text>
+              <text x="668" y="16" fill="#64748B" font-size="8.5" font-weight="800" letter-spacing="0.12em" text-anchor="middle">BÜRO · SCHREIBTISCH</text>
+
+              <!-- STATION 1: Kunden-Türöffnung links -->
+              <g class="dm-story-site-door">
+                <rect x="44" y="26" width="54" height="78" fill="rgba(14, 38, 66, 0.72)" stroke="#27507A" stroke-width="1.3"/>
+                <rect x="52" y="34" width="38" height="70" fill="#061220" stroke="#38BDF8" stroke-width="1.4"/>
+                <line x1="40" y1="104" x2="106" y2="104" stroke="#34D399" stroke-width="2" filter="url(#dmStoryGlow)"/>
+                <!-- Blinkende Laser-Messpunkte an der Tür -->
+                <circle cx="52" cy="40" r="2.6" class="dm-story-meas-dot dm-story-meas-dot--1"/>
+                <circle cx="90" cy="40" r="2.6" class="dm-story-meas-dot dm-story-meas-dot--2"/>
+                <circle cx="90" cy="100" r="2.6" class="dm-story-meas-dot dm-story-meas-dot--3"/>
+              </g>
+
+              <!-- HANDWERKER-STRICHMÄNNCHEN AUF DER BAUSTELLE (aktiv in Schritt 1) -->
+              <g class="dm-story-worker-site" id="dm-story-worker-site">
+                <!-- Animierter Laserstrahl vom Handy zur Tür -->
+                <line x1="126" y1="59" x2="53" y2="40" class="dm-story-laser-ray dm-story-laser-ray--1" filter="url(#dmStoryGlow)"/>
+                <line x1="126" y1="59" x2="90" y2="40" class="dm-story-laser-ray dm-story-laser-ray--2"/>
+                <line x1="126" y1="59" x2="90" y2="99" class="dm-story-laser-ray dm-story-laser-ray--3"/>
+                <!-- Kopf + Handwerker-Mütze -->
+                <circle cx="152" cy="44" r="6.5" fill="#071525" stroke="#E2E8F0" stroke-width="2"/>
+                <path d="M144,41 Q152,35 160,41 Z" fill="#38BDF8"/>
+                <line x1="141" y1="41" x2="152" y2="41" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
+                <!-- Körper + Werkzeuggürtel -->
+                <line x1="152" y1="50.5" x2="152" y2="78" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="147" y1="70" x2="157" y2="70" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Arme + Smartphone/Laser -->
+                <polyline points="152,58 139,62 129,59" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="152,58 161,68 157,74" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="124" y="54" width="6" height="10" rx="1.2" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.2"/>
+                <!-- Beine -->
+                <polyline points="152,78 145,91 143,103" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="152,78 159,91 161,103" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- ANIMIERTER HANDWERKER-TRANSPORTER (fährt zwischen Baustelle & Büro) -->
+              <g class="dm-story-van" id="dm-story-van">
+                <!-- Lichtkegel -->
+                <polygon points="88,82 142,72 142,102 88,94" fill="url(#dmHeadlight)" class="dm-van-beam"/>
+                <!-- Tempo-Linien -->
+                <line x1="-22" y1="74" x2="-4" y2="74" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.4" stroke-linecap="round"/>
+                <line x1="-28" y1="84" x2="-8" y2="84" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+                <!-- Dachgepäckträger / Leiter -->
+                <line x1="6" y1="58" x2="54" y2="58" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="14" y1="58" x2="14" y2="62" stroke="#94A3B8" stroke-width="1.3"/>
+                <line x1="46" y1="58" x2="46" y2="62" stroke="#94A3B8" stroke-width="1.3"/>
+                <!-- Transporter-Karosserie -->
+                <path d="M4,63 H60 L74,74 H88 Q92,74 92,79 V94 H4 Z" fill="#0E243B" stroke="#38BDF8" stroke-width="1.7" stroke-linejoin="round"/>
+                <!-- Seitenstreifen -->
+                <line x1="10" y1="84" x2="56" y2="84" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Fahrerhaus-Fenster + Strichmännchen am Steuer -->
+                <path d="M61,67 H71 L79,75 H61 Z" fill="#061220" stroke="#7DD3FC" stroke-width="1.1"/>
+                <circle cx="67" cy="71.5" r="2.6" fill="#E2E8F0"/>
+                <!-- Scheinwerfer -->
+                <rect x="88" y="81" width="4" height="5" rx="1" fill="#FDE68A"/>
+                <!-- Drehende Räder -->
+                <g class="dm-van-wheel" transform="translate(22, 95)">
+                  <circle r="8.5" fill="#06101B" stroke="#E2E8F0" stroke-width="2"/>
+                  <g class="dm-van-wheel-spokes">
+                    <line x1="-5" y1="0" x2="5" y2="0" stroke="#38BDF8" stroke-width="1.4"/>
+                    <line x1="0" y1="-5" x2="0" y2="5" stroke="#38BDF8" stroke-width="1.4"/>
+                  </g>
+                </g>
+                <g class="dm-van-wheel" transform="translate(72, 95)">
+                  <circle r="8.5" fill="#06101B" stroke="#E2E8F0" stroke-width="2"/>
+                  <g class="dm-van-wheel-spokes">
+                    <line x1="-5" y1="0" x2="5" y2="0" stroke="#38BDF8" stroke-width="1.4"/>
+                    <line x1="0" y1="-5" x2="0" y2="5" stroke="#38BDF8" stroke-width="1.4"/>
+                  </g>
+                </g>
+              </g>
+
+              <!-- STATION 2 & 3: Büro & Schreibtisch rechts -->
+              <g class="dm-story-office">
+                <!-- Dezenter Büro-Rahmen -->
+                <rect x="580" y="26" width="184" height="78" rx="4" fill="rgba(12, 30, 52, 0.55)" stroke="#1E3E64" stroke-width="1.2"/>
+                <!-- Schreibtisch -->
+                <line x1="628" y1="74" x2="736" y2="74" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round"/>
+                <line x1="636" y1="74" x2="636" y2="104" stroke="#2A5885" stroke-width="2"/>
+                <line x1="726" y1="74" x2="726" y2="104" stroke="#2A5885" stroke-width="2"/>
+                <!-- Monitor auf dem Schreibtisch -->
+                <rect x="646" y="46" width="38" height="23" rx="2.5" fill="#071525" stroke="#38BDF8" stroke-width="1.4"/>
+                <line x1="665" y1="69" x2="665" y2="74" stroke="#38BDF8" stroke-width="2"/>
+                <line x1="658" y1="74" x2="672" y2="74" stroke="#38BDF8" stroke-width="2"/>
+                <!-- Mini-CAD-Linien im Monitor -->
+                <rect x="652" y="51" width="10" height="13" fill="none" stroke="#818CF8" stroke-width="1"/>
+                <line x1="666" y1="53" x2="679" y2="53" stroke="#34D399" stroke-width="1.2"/>
+                <line x1="666" y1="57" x2="676" y2="57" stroke="#38BDF8" stroke-width="1"/>
+                <line x1="666" y1="61" x2="678" y2="61" stroke="#38BDF8" stroke-width="1"/>
+                <!-- Bürostuhl -->
+                <path d="M598,58 V82 H618" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+                <line x1="608" y1="82" x2="608" y2="103" stroke="#475569" stroke-width="2"/>
+                <line x1="600" y1="103" x2="616" y2="103" stroke="#475569" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- HANDWERKER-STRICHMÄNNCHEN AM SCHREIBTISCH (aktiv in Schritt 2 & 3) -->
+              <g class="dm-story-worker-desk" id="dm-story-worker-desk">
+                <!-- Kopf + Mütze -->
+                <circle cx="614" cy="46" r="6" fill="#071525" stroke="#E2E8F0" stroke-width="2"/>
+                <path d="M607,43 Q614,37.5 621,43 Z" fill="#38BDF8"/>
+                <!-- Oberkörper sitzend -->
+                <line x1="614" y1="52" x2="611" y2="76" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Arm zur Tastatur -->
+                <polyline points="613,59 626,66 640,71" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="dm-story-desk-arm"/>
+                <!-- Beine sitzend -->
+                <polyline points="611,76 626,80 629,102" fill="none" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- SCHRITT 2 OVERLAY: Ampel & Häkchen über dem Monitor -->
+              <g class="dm-story-office-check" id="dm-story-office-check">
+                <rect x="650" y="21" width="32" height="18" rx="9" fill="#051B18" stroke="#34D399" stroke-width="1.3" filter="url(#dmStoryGlow)"/>
+                <circle cx="658" cy="30" r="2.4" fill="#34D399"/>
+                <polyline points="665,30 669,33.5 676,26.5" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- SCHRITT 3 OVERLAY: Brief/Angebot fliegt auf den Schreibtisch -> Scan -> Geprüft-Stempel -->
+              <g class="dm-story-mail" id="dm-story-mail">
+                <!-- Einfliegender Briefumschlag -->
+                <g class="dm-story-envelope">
+                  <rect x="692" y="54" width="30" height="19" rx="2.5" fill="#0F2744" stroke="#60A5FA" stroke-width="1.5"/>
+                  <polyline points="693,55 707,65 721,55" fill="none" stroke="#93C5FD" stroke-width="1.4" stroke-linejoin="round"/>
+                </g>
+                <!-- Geöffnetes Angebots-Dokument + Laser-Scan -->
+                <g class="dm-story-doc">
+                  <rect x="694" y="34" width="28" height="36" rx="2.5" fill="#081A2E" stroke="#38BDF8" stroke-width="1.3"/>
+                  <line x1="699" y1="43" x2="717" y2="43" stroke="#94A3B8" stroke-width="1.3"/>
+                  <line x1="699" y1="49" x2="715" y2="49" stroke="#94A3B8" stroke-width="1.3"/>
+                  <line x1="699" y1="55" x2="717" y2="55" stroke="#94A3B8" stroke-width="1.3"/>
+                  <line x1="699" y1="61" x2="711" y2="61" stroke="#94A3B8" stroke-width="1.3"/>
+                  <line x1="692" y1="36" x2="724" y2="36" stroke="#34D399" stroke-width="2" class="dm-story-doc-scan" filter="url(#dmStoryGlow)"/>
+                </g>
+                <!-- Grüner Geprüft-Stempel -->
+                <g class="dm-story-stamp">
+                  <rect x="690" y="19" width="54" height="17" rx="4" fill="#052119" stroke="#34D399" stroke-width="1.4" filter="url(#dmStoryGlow)"/>
+                  <text x="717" y="30.5" fill="#34D399" font-size="7.8" font-weight="900" text-anchor="middle" letter-spacing="0.04em">GEPRÜFT ✓</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Prominente 3-Schritte-Steuerleiste mit Fortschrittspfad -->
+          <div class="dm-stepper" role="tablist" aria-label="DoorMeasure Pro 3-Schritte-Ablauf">
+            <div class="dm-stepper-track" aria-hidden="true">
+              <div class="dm-stepper-progress" id="dm-stepper-progress"></div>
+            </div>
+
+            <button type="button" class="dm-step-btn is-active" role="tab" aria-selected="true" data-dm-step="1" data-tab-target="dm-tab-aufmass">
+              <span class="dm-step-num">01</span>
+              <span class="dm-step-copy">
+                <strong>Baustelle · 3D-Aufmaß</strong>
+                <small>Vor Ort messen &amp; drehen</small>
+              </span>
+            </button>
+
+            <button type="button" class="dm-step-btn" role="tab" aria-selected="false" data-dm-step="2" data-tab-target="dm-tab-ampel">
+              <span class="dm-step-num">02</span>
+              <span class="dm-step-copy">
+                <strong>Büro · Norm- &amp; Toleranzcheck</strong>
+                <small>DIN-Ampel &amp; Sondermaß</small>
+              </span>
+            </button>
+
+            <button type="button" class="dm-step-btn" role="tab" aria-selected="false" data-dm-step="3" data-tab-target="dm-tab-pdf">
+              <span class="dm-step-num">03</span>
+              <span class="dm-step-copy">
+                <strong>Schreibtisch · PDF &amp; Angebots-Post</strong>
+                <small>Protokoll &amp; Lieferanten-Scan</small>
+              </span>
+            </button>
+          </div>
         </div>
 
-        <div class="showcase-body">
-          <!-- TAB 1: AUFMASS & SCHEMATIK -->
+        <div class="showcase-body showcase-body--door3d">
+          <!-- SCHRITT 1: PROPORTIONALE 3D-CAD-BÜHNE MIT ECHTEN 3D-KÖRPERN & 360°-ORBIT -->
           <div class="showcase-view is-active" id="dm-tab-aufmass">
-            <div class="door-cockpit-grid">
-              <div class="door-svg-container">
-                <svg viewBox="0 0 360 250" class="door-svg" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <pattern id="wallPat" width="10" height="10" patternUnits="userSpaceOnUse">
-                      <path d="M0 10 L10 0 M0 0 L10 10" stroke="#1E3E64" stroke-width="0.8"/>
-                    </pattern>
-                    <marker id="dmArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38BDF8"/>
-                    </marker>
-                    <marker id="goldArrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#FBBF24"/>
-                    </marker>
-                  </defs>
+            <div class="dm3d-cockpit">
+              <div class="dm3d-stage" id="dm3d-stage" data-tone="green">
+                <div class="dm3d-ambient-glow" aria-hidden="true"></div>
+                <div class="dm3d-blueprint-bg" aria-hidden="true"></div>
 
-                  <!-- Maueröffnung -->
-                  <rect x="25" y="28" width="45" height="185" fill="url(#wallPat)" stroke="#23486F" stroke-width="1.5" rx="3"/>
-                  <rect x="290" y="28" width="45" height="185" fill="url(#wallPat)" stroke="#23486F" stroke-width="1.5" rx="3"/>
-                  <rect x="25" y="14" width="310" height="20" fill="url(#wallPat)" stroke="#23486F" stroke-width="1.5" rx="3"/>
+                <!-- Schwebende 3D-HUD-Zeile oben -->
+                <div class="dm3d-hud-top">
+                  <div class="dm3d-hud-tl">
+                    <span class="dm3d-hud-dot" aria-hidden="true"></span>
+                    <span id="dm3d-mode-badge">AUTO · DIN 18101</span>
+                  </div>
 
-                  <!-- Zarge -->
-                  <rect x="68" y="32" width="16" height="181" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"/>
-                  <rect x="276" y="32" width="16" height="181" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"/>
-                  <rect x="68" y="32" width="224" height="14" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.5"/>
+                  <div class="dm3d-hud-tr" id="dm3d-hud-ampel" role="status" aria-live="polite">
+                    <div class="dm3d-ampel-leds" aria-hidden="true">
+                      <span class="dm3d-led dm3d-led--red" id="dm3d-led-red"></span>
+                      <span class="dm3d-led dm3d-led--amber" id="dm3d-led-amber"></span>
+                      <span class="dm3d-led dm3d-led--green is-on" id="dm3d-led-green"></span>
+                      <span class="dm3d-led dm3d-led--blue" id="dm3d-led-blue"></span>
+                    </div>
+                    <div class="dm3d-ampel-copy">
+                      <strong class="dm3d-ampel-title" id="dm3d-ampel-title">✓ AUTO · DIN 18101 OPTIMAL</strong>
+                      <span class="dm3d-ampel-sub" id="dm3d-ampel-sub">DIN 18101 · +10 mm Luft</span>
+                      <button type="button" class="dm3d-autofix-btn is-hidden" id="dm3d-autofix-btn">
+                        ✦ Passende Tür automatisch wählen
+                      </button>
+                    </div>
+                  </div>
+                </div>
 
-                  <!-- Türblatt -->
-                  <rect x="82" y="44" width="196" height="169" fill="#312E81" stroke="#818CF8" stroke-width="1.5" rx="2"/>
-                  <circle cx="102" cy="130" r="4" fill="#F8FAFC"/>
-                  <rect x="102" y="128" width="18" height="4" fill="#F8FAFC" rx="2"/>
+                <!-- 3D-ORBIT-BÜHNE (frei um 360° drehbar mit linker Maustaste / Touch) -->
+                <div class="dm3d-viewport" id="dm3d-viewport">
+                  <div class="dm3d-rig" id="dm3d-rig">
+                    <!-- Perspektivisches CAD-Bodenraster im 3D-Raum (dreht mit der Baugruppe mit!) -->
+                    <div class="dm3d-floor-plane" id="dm3d-floor-plane" aria-hidden="true"></div>
 
-                  <!-- Fertigfußboden (OKFF) -->
-                  <line x1="15" y1="213" x2="345" y2="213" stroke="#34D399" stroke-width="2" stroke-dasharray="4,3"/>
-                  <text x="20" y="232" fill="#34D399" font-size="10" font-weight="700">OKFF (Fertigfußboden ±0.00)</text>
+                    <!-- EBENE 1: Echter 3D-Rohbau (Mauerwerk mit voller Wandtiefe & dynamischer Schieflage) -->
+                    <div class="dm3d-layer dm3d-layer--wall" id="dm3d-layer-wall">
+                      <span class="dm3d-layer-tag">01 ROHBAU</span>
 
-                  <!-- Bemaßung Maueröffnung Breite -->
-                  <line x1="72" y1="18" x2="288" y2="18" stroke="#38BDF8" stroke-width="1.2" marker-start="url(#dmArrow)" marker-end="url(#dmArrow)"/>
-                  <rect x="140" y="8" width="80" height="18" fill="#0D1E30" rx="3" stroke="#1E3E64"/>
-                  <text id="dm-svg-mo" x="180" y="21" fill="#38BDF8" font-size="11" font-weight="800" text-anchor="middle">885 mm</text>
+                      <!-- Sturz (3D-Quader oben) -->
+                      <div class="dm3d-solid dm3d-solid--lintel" id="dm3d-solid-lintel">
+                        <div class="dm3d-face dm3d-face--front dm3d-wall-tex"></div>
+                        <div class="dm3d-face dm3d-face--back dm3d-wall-tex"></div>
+                        <div class="dm3d-face dm3d-face--top dm3d-wall-side"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-wall-reveal"></div>
+                        <div class="dm3d-face dm3d-face--left dm3d-wall-side"></div>
+                        <div class="dm3d-face dm3d-face--right dm3d-wall-side"></div>
+                      </div>
 
-                  <!-- Wandstärke Bemaßung -->
-                  <line x1="25" y1="120" x2="70" y2="120" stroke="#FBBF24" stroke-width="1.2" marker-start="url(#goldArrow)" marker-end="url(#goldArrow)"/>
-                  <rect x="30" y="110" width="36" height="15" fill="#0D1E30" rx="2"/>
-                  <text id="dm-svg-ws" x="48" y="121" fill="#FBBF24" font-size="9" font-weight="800" text-anchor="middle">145 mm</text>
-                </svg>
-                <div style="font-size:0.75rem;color:#94A3B8;margin-top:0.4rem;display:flex;gap:1rem;justify-content:center;">
-                  <span>Blau: Maueröffnung</span>
-                  <span>Gelb: Wandstärke</span>
-                  <span>Grün: OKFF Meterriss</span>
+                      <!-- Linke Mauer (3D-Quader lotrecht) -->
+                      <div class="dm3d-solid dm3d-solid--wall-left" id="dm3d-solid-wall-left">
+                        <div class="dm3d-face dm3d-face--front dm3d-wall-tex"></div>
+                        <div class="dm3d-face dm3d-face--back dm3d-wall-tex"></div>
+                        <div class="dm3d-face dm3d-face--left dm3d-wall-side"></div>
+                        <div class="dm3d-face dm3d-face--right dm3d-wall-reveal"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-wall-side"></div>
+                      </div>
+
+                      <!-- Rechte Mauer (3D-Volumen mit dynamischer Schieflage vorne, hinten & an der Innenlaibung!) -->
+                      <div class="dm3d-solid dm3d-solid--wall-right" id="dm3d-solid-wall-right">
+                        <div class="dm3d-face dm3d-face--front dm3d-face--svg-wrap">
+                          <svg class="dm3d-poly-svg" id="dm3d-rwall-front-svg" preserveAspectRatio="none" aria-hidden="true">
+                            <defs>
+                              <pattern id="dm3dHatchF" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                                <line x1="0" y1="0" x2="0" y2="8" stroke="#38BDF8" stroke-opacity="0.24" stroke-width="1"/>
+                              </pattern>
+                            </defs>
+                            <polygon id="dm3d-rwall-wedge-f" class="dm3d-tilt-wedge" points="0,0 0,0 0,100"/>
+                            <polygon id="dm3d-rwall-poly-f" fill="#0B1F35" stroke="#2B5B8A" stroke-width="1.2"/>
+                            <polygon id="dm3d-rwall-hatch-f" fill="url(#dm3dHatchF)"/>
+                            <line id="dm3d-rwall-lot-f" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4,3"/>
+                            <line id="dm3d-rwall-edge-f" class="dm3d-jamb-edge"/>
+                          </svg>
+                        </div>
+                        <div class="dm3d-face dm3d-face--back dm3d-face--svg-wrap">
+                          <svg class="dm3d-poly-svg" id="dm3d-rwall-back-svg" preserveAspectRatio="none" aria-hidden="true">
+                            <polygon id="dm3d-rwall-wedge-b" class="dm3d-tilt-wedge" points="0,0 0,0 0,100"/>
+                            <polygon id="dm3d-rwall-poly-b" fill="#0B1F35" stroke="#2B5B8A" stroke-width="1.2"/>
+                            <polygon id="dm3d-rwall-hatch-b" fill="url(#dm3dHatchF)"/>
+                            <line id="dm3d-rwall-lot-b" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="4,3"/>
+                            <line id="dm3d-rwall-edge-b" class="dm3d-jamb-edge"/>
+                          </svg>
+                        </div>
+                        <div class="dm3d-face dm3d-face--right dm3d-wall-side"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-wall-side"></div>
+                        <!-- Dynamisch geneigte 3D-Innenlaibung (bleibt bei 360°-Drehung exakt bündig!) -->
+                        <div class="dm3d-face dm3d-face--slanted-reveal" id="dm3d-rwall-slanted-reveal"></div>
+                      </div>
+                    </div>
+
+                    <!-- EBENE 2: Echte 3D-Umfassungszarge (Futterbrett-Tiefe = reale Wandstärke + Zierbekleidung) -->
+                    <div class="dm3d-layer dm3d-layer--frame" id="dm3d-layer-frame">
+                      <span class="dm3d-layer-tag">02 ZARGE</span>
+
+                      <!-- Zargen-Schenkel links -->
+                      <div class="dm3d-solid dm3d-solid--frame-left" id="dm3d-solid-frame-left">
+                        <div class="dm3d-face dm3d-face--front dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--back dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--left dm3d-frame-side"></div>
+                        <div class="dm3d-face dm3d-face--right dm3d-frame-inner"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-frame-side"></div>
+                      </div>
+
+                      <!-- Zargen-Schenkel rechts -->
+                      <div class="dm3d-solid dm3d-solid--frame-right" id="dm3d-solid-frame-right">
+                        <div class="dm3d-face dm3d-face--front dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--back dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--left dm3d-frame-inner"></div>
+                        <div class="dm3d-face dm3d-face--right dm3d-frame-side"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-frame-side"></div>
+                      </div>
+
+                      <!-- Zargen-Kopfstück oben -->
+                      <div class="dm3d-solid dm3d-solid--frame-top" id="dm3d-solid-frame-top">
+                        <div class="dm3d-face dm3d-face--front dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--back dm3d-frame-face"></div>
+                        <div class="dm3d-face dm3d-face--top dm3d-frame-side"></div>
+                        <div class="dm3d-face dm3d-face--bottom dm3d-frame-inner"></div>
+                        <div class="dm3d-face dm3d-face--left dm3d-frame-side"></div>
+                        <div class="dm3d-face dm3d-face--right dm3d-frame-side"></div>
+                      </div>
+
+                      <!-- 3D-Tiefenmaß-Pfeil für Wandstärke auf der linken Außenseite -->
+                      <div class="dm3d-depth-callout" id="dm3d-depth-callout">
+                        <span class="dm3d-depth-line"></span>
+                        <span class="dm3d-depth-pill" id="dm3d-depth-pill">145 mm</span>
+                      </div>
+                    </div>
+
+                    <!-- EBENE 3: Echtes 3D-Türblatt (mit Stärke, Vorder- & Rückseite, Bändern & Drücker) -->
+                    <div class="dm3d-layer dm3d-layer--leaf" id="dm3d-layer-leaf">
+                      <span class="dm3d-layer-tag">03 TÜRBLATT</span>
+                      <div class="dm3d-leaf-pivot" id="dm3d-leaf-pivot">
+                        <div class="dm3d-solid dm3d-solid--leaf" id="dm3d-solid-leaf">
+                          <div class="dm3d-face dm3d-face--front dm3d-leaf-face">
+                            <span class="dm3d-leaf-recess"></span>
+                            <span class="dm3d-leaf-bbl"></span>
+                            <span class="dm3d-leaf-hinge dm3d-leaf-hinge--top"></span>
+                            <span class="dm3d-leaf-hinge dm3d-leaf-hinge--bot"></span>
+                            <span class="dm3d-leaf-handle"><span class="dm3d-handle-bar"></span></span>
+                          </div>
+                          <div class="dm3d-face dm3d-face--back dm3d-leaf-face dm3d-leaf-face--back">
+                            <span class="dm3d-leaf-recess"></span>
+                            <span class="dm3d-leaf-handle dm3d-leaf-handle--back"><span class="dm3d-handle-bar"></span></span>
+                          </div>
+                          <div class="dm3d-face dm3d-face--left dm3d-leaf-edge"></div>
+                          <div class="dm3d-face dm3d-face--right dm3d-leaf-edge"></div>
+                          <div class="dm3d-face dm3d-face--top dm3d-leaf-edge"></div>
+                          <div class="dm3d-face dm3d-face--bottom dm3d-leaf-edge"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- EBENE 4: Laser-Messgitter, Engstellen-Fadenkreuz & OKFF-Linie -->
+                    <div class="dm3d-layer dm3d-layer--laser" id="dm3d-layer-laser">
+                      <span class="dm3d-layer-tag">04 LASER</span>
+                      <svg class="dm3d-laser-svg" id="dm3d-laser-svg" viewBox="0 0 320 340" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                          <filter id="dm3dGreenGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="320" height="340">
+                            <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                            <feMerge>
+                              <feMergeNode in="blur"/>
+                              <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                          </filter>
+                          <filter id="dm3dToneGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="320" height="340">
+                            <feGaussianBlur stdDeviation="2.1" result="blur"/>
+                            <feMerge>
+                              <feMergeNode in="blur"/>
+                              <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                          </filter>
+                        </defs>
+
+                        <!-- Animierter Scan-Strahl -->
+                        <line id="dm3d-scan-beam" x1="100" y1="50" x2="220" y2="50" class="dm3d-scan-beam"/>
+
+                        <!-- Vertikale Höhen-Laserlinie -->
+                        <line id="dm3d-laser-height" x1="160" y1="45" x2="160" y2="295" class="dm3d-laser-axis" stroke-dasharray="4,3"/>
+
+                        <!-- Horizontale Breiten-Laserlinie an der oberen Engstelle -->
+                        <line id="dm3d-laser-width" x1="100" y1="54" x2="220" y2="54" class="dm3d-laser-width" filter="url(#dm3dToneGlow)"/>
+                        <circle id="dm3d-laser-left-dot" cx="100" cy="54" r="3" class="dm3d-laser-dot"/>
+
+                        <!-- Dynamisches Fadenkreuz an der Engstelle -->
+                        <g id="dm3d-pinch-target" transform="translate(220, 54)" class="dm3d-pinch-target">
+                          <circle r="10" class="dm3d-pinch-ring dm3d-pinch-ring--outer"/>
+                          <circle r="5" class="dm3d-pinch-ring"/>
+                          <line x1="-13" y1="0" x2="-6" y2="0" class="dm3d-pinch-cross"/>
+                          <line x1="6" y1="0" x2="13" y2="0" class="dm3d-pinch-cross"/>
+                          <line x1="0" y1="-13" x2="0" y2="-6" class="dm3d-pinch-cross"/>
+                          <line x1="0" y1="6" x2="0" y2="13" class="dm3d-pinch-cross"/>
+                          <circle r="2.2" class="dm3d-pinch-core"/>
+                        </g>
+
+                        <!-- Schwebender Breiten-Callout -->
+                        <g id="dm3d-width-pill-group" transform="translate(160, 22)">
+                          <rect x="-42" y="-11" width="84" height="21" rx="5" class="dm3d-callout-box"/>
+                          <text id="dm3d-svg-mo" x="0" y="3" class="dm3d-callout-text" text-anchor="middle">885 mm</text>
+                        </g>
+
+                        <!-- Schwebender Schieflage-Callout -->
+                        <g id="dm3d-tilt-badge-group" transform="translate(268, 54)" opacity="0">
+                          <rect x="-25" y="-10" width="50" height="19" rx="4" class="dm3d-tilt-pill-box"/>
+                          <text id="dm3d-svg-tilt" x="0" y="3" class="dm3d-tilt-pill-text" text-anchor="middle">∠ 0 mm</text>
+                        </g>
+
+                        <!-- Schwebender Höhen-Callout -->
+                        <g id="dm3d-height-pill-group" transform="translate(268, 170)">
+                          <rect x="-28" y="-10" width="56" height="19" rx="4" fill="#061321" fill-opacity="0.92" stroke="#38BDF8" stroke-opacity="0.58" stroke-width="0.9"/>
+                          <text id="dm3d-svg-height" x="0" y="3" fill="#BAE6FD" font-size="8.6" font-weight="800" text-anchor="middle">2005 mm</text>
+                        </g>
+
+                        <!-- Schwebender Wandstärken-Callout -->
+                        <g id="dm3d-ws-pill-group" transform="translate(52, 170)">
+                          <rect x="-26" y="-10" width="52" height="19" rx="4" fill="#071525" fill-opacity="0.94" stroke="#FBBF24" stroke-width="0.95"/>
+                          <text id="dm3d-svg-ws" x="0" y="3" fill="#FBBF24" font-size="8.6" font-weight="800" text-anchor="middle">145 mm</text>
+                        </g>
+
+                        <!-- Konstant glühende grüne OKFF-Bodenlaserlinie (±0.00) -->
+                        <line id="dm3d-okff-line" x1="16" y1="296" x2="304" y2="296" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" filter="url(#dm3dGreenGlow)"/>
+                        <circle id="dm3d-okff-dot-l" cx="18" cy="296" r="2.8" fill="#6EE7B7"/>
+                        <circle id="dm3d-okff-dot-r" cx="302" cy="296" r="2.8" fill="#6EE7B7"/>
+                        <g id="dm3d-okff-pill-group" transform="translate(64, 314)">
+                          <rect x="-44" y="-9" width="88" height="17" rx="4" fill="#061918" fill-opacity="0.92" stroke="#34D399" stroke-opacity="0.65" stroke-width="0.9"/>
+                          <text x="0" y="2.5" fill="#34D399" font-size="8.2" font-weight="800" text-anchor="middle" letter-spacing="0.04em">OKFF ±0.00</text>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Subtiler Orbit-Hinweis & Reset-Buttons -->
+                  <div class="dm3d-orbit-bar">
+                    <span class="dm3d-orbit-hint" id="dm3d-orbit-hint">⟲ Mit linker Maustaste frei drehen</span>
+                    <div class="dm3d-orbit-actions">
+                      <button type="button" class="dm3d-reset-view-btn" id="dm3d-reset-values-btn" title="Alle Eingaben auf DIN-Standard zurücksetzen">
+                        ⟲ Werte zurücksetzen
+                      </button>
+                      <button type="button" class="dm3d-reset-view-btn" id="dm3d-reset-view-btn" title="3D-Kamera und Schichten zurücksetzen">
+                        ↺ Ansicht zurücksetzen
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kompaktes Live-Daten-HUD unten (Auto vs. Manuell klar gekennzeichnet) -->
+                <div class="dm3d-telemetry" aria-label="Live Norm- und Sondermaßwerte">
+                  <div class="dm3d-tel-cell">
+                    <span class="dm3d-tel-label" id="dm3d-lbl-br">Baurichtmaß (Auto)</span>
+                    <strong class="dm3d-tel-val" id="dm3d-val-br">875 × 2000 mm</strong>
+                  </div>
+                  <div class="dm3d-tel-cell">
+                    <span class="dm3d-tel-label" id="dm3d-lbl-zf">Zargenfalz (Auto)</span>
+                    <strong class="dm3d-tel-val" id="dm3d-val-zf">841 × 1983 mm</strong>
+                  </div>
+                  <div class="dm3d-tel-cell">
+                    <span class="dm3d-tel-label" id="dm3d-lbl-tb">Türblatt (Auto)</span>
+                    <strong class="dm3d-tel-val" id="dm3d-val-tb">860 × 1985 mm</strong>
+                  </div>
+                  <div class="dm3d-tel-cell">
+                    <span class="dm3d-tel-label" id="dm3d-lbl-ws">Wandstärke (Auto)</span>
+                    <strong class="dm3d-tel-val dm3d-tel-val--amber" id="dm3d-val-ws">145 mm (-5/+15)</strong>
+                  </div>
+                  <div class="dm3d-tel-cell dm3d-tel-cell--accent">
+                    <span class="dm3d-tel-label" id="dm3d-lbl-dev">Status / Schieflage</span>
+                    <strong class="dm3d-tel-val dm3d-tel-val--tone" id="dm3d-val-dev">0 mm · Lotrecht</strong>
+                  </div>
                 </div>
               </div>
 
-              <div class="door-controls-box">
-                <div class="door-control-group">
-                  <h5>Schnellauswahl gängiger Türnormen:</h5>
-                  <div class="preset-chip-row">
-                    <button type="button" class="preset-chip is-active" data-dm-preset="standard">
-                      DIN Standard (875 × 2000)
+              <!-- Interaktive Steuerung: Presets + 2-Wege-Modus + Wandmaße + Manuelle Türwahl + Schieflage -->
+              <div class="dm3d-controls">
+                <div class="dm3d-presets" role="group" aria-label="Szenario-Voreinstellungen">
+                  <button type="button" class="dm3d-preset-btn is-active" data-dm-preset="standard">
+                    <span class="dm3d-preset-dot dm3d-preset-dot--green" aria-hidden="true"></span>
+                    <span>Neubau · DIN Standard (885 × 2005)</span>
+                  </button>
+                  <button type="button" class="dm3d-preset-btn" data-dm-preset="sondermass">
+                    <span class="dm3d-preset-dot dm3d-preset-dot--blue" aria-hidden="true"></span>
+                    <span>Altbau · Sondermaß (945 × 2060)</span>
+                  </button>
+                  <button type="button" class="dm3d-preset-btn" data-dm-preset="alarm">
+                    <span class="dm3d-preset-dot dm3d-preset-dot--red" aria-hidden="true"></span>
+                    <span>Altbau extrem schief · Alarm (18 mm)</span>
+                  </button>
+                </div>
+
+                <!-- 2-Wege-Modus-Umschalter: Auto-Berechnung vs. Türmaß manuell -->
+                <div class="dm3d-mode-bar">
+                  <div class="dm3d-mode-switch" role="tablist" aria-label="Berechnungsmodus">
+                    <button type="button" class="dm3d-mode-opt is-active" role="tab" aria-selected="true" data-dm-mode="auto">
+                      <span>✦ Auto-Berechnung</span>
+                      <small>Empfohlene Tür (DIN / Sonder)</small>
                     </button>
-                    <button type="button" class="preset-chip" data-dm-preset="altbau">
-                      Altbau-Toleranz (890 × 2010)
-                    </button>
-                    <button type="button" class="preset-chip" data-dm-preset="sonder">
-                      Sonderbreite (985 × 2125)
+                    <button type="button" class="dm3d-mode-opt" role="tab" aria-selected="false" data-dm-mode="manual">
+                      <span>⊞ Türmaß manuell</span>
+                      <small>Eigene Türgröße testen</small>
                     </button>
                   </div>
                 </div>
 
-                <div class="calc-summary-card">
-                  <div class="calc-row">
-                    <span class="calc-row__label">Baurichtmaß (DIN 18101):</span>
-                    <span class="calc-row__val" id="dm-calc-br">875 × 2000 mm</span>
+                <!-- Manuelle Türwahl (nur im Modus „Türmaß manuell“ sichtbar) -->
+                <div class="dm3d-manual-panel is-hidden" id="dm3d-manual-panel" aria-label="Gewünschte Türgröße manuell wählen">
+                  <div class="dm3d-manual-head">
+                    <span class="dm3d-manual-title">Gewünschte Türgröße (DIN-Schnellwahl oder frei)</span>
+                    <div class="dm3d-manual-chips" role="group" aria-label="DIN 18101 Türblatt-Schnellwahl">
+                      <button type="button" class="dm3d-din-chip" data-man-tbw="610">610</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbw="735">735</button>
+                      <button type="button" class="dm3d-din-chip is-active" data-man-tbw="860">860</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbw="985">985</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbw="1110">1110</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbw="1235">1235</button>
+                      <span class="dm3d-din-sep" aria-hidden="true">×</span>
+                      <button type="button" class="dm3d-din-chip is-active" data-man-tbh="1985">1985</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbh="2110">2110</button>
+                      <button type="button" class="dm3d-din-chip" data-man-tbh="2235">2235</button>
+                    </div>
                   </div>
-                  <div class="calc-row">
-                    <span class="calc-row__label">Zargenfalzmaß:</span>
-                    <span class="calc-row__val" id="dm-calc-zf">841 × 1983 mm</span>
+                  <div class="dm3d-dims-grid dm3d-dims-grid--manual">
+                    <div class="dm3d-dim-field dm3d-dim-field--manual">
+                      <label for="dm3d-man-tbw" class="dm3d-dim-label">Türblatt Breite</label>
+                      <div class="dm3d-num-control">
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manTbW" data-delta="-5" aria-label="Türblatt Breite minus 5 mm">−</button>
+                        <input type="number" id="dm3d-man-tbw" class="dm3d-num-input" min="550" max="1300" step="5" value="860"/>
+                        <span class="dm3d-num-unit">mm</span>
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manTbW" data-delta="5" aria-label="Türblatt Breite plus 5 mm">+</button>
+                      </div>
+                    </div>
+                    <div class="dm3d-dim-field dm3d-dim-field--manual">
+                      <label for="dm3d-man-tbh" class="dm3d-dim-label">Türblatt Höhe</label>
+                      <div class="dm3d-num-control">
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manTbH" data-delta="-5" aria-label="Türblatt Höhe minus 5 mm">−</button>
+                        <input type="number" id="dm3d-man-tbh" class="dm3d-num-input" min="1750" max="2300" step="5" value="1985"/>
+                        <span class="dm3d-num-unit">mm</span>
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manTbH" data-delta="5" aria-label="Türblatt Höhe plus 5 mm">+</button>
+                      </div>
+                    </div>
+                    <div class="dm3d-dim-field dm3d-dim-field--manual">
+                      <label for="dm3d-man-ws" class="dm3d-dim-label">Zargen-Wandstärke</label>
+                      <div class="dm3d-num-control">
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manWs" data-delta="-10" aria-label="Zargen-Wandstärke minus 10 mm">−</button>
+                        <input type="number" id="dm3d-man-ws" class="dm3d-num-input" min="80" max="360" step="5" value="145"/>
+                        <span class="dm3d-num-unit">mm</span>
+                        <button type="button" class="dm3d-step-nudger" data-dm-man-nudge="manWs" data-delta="10" aria-label="Zargen-Wandstärke plus 10 mm">+</button>
+                      </div>
+                    </div>
                   </div>
-                  <div class="calc-row">
-                    <span class="calc-row__label">Türblattaußenmaß:</span>
-                    <span class="calc-row__val" id="dm-calc-tb">860 × 1985 mm</span>
+                </div>
+
+                <!-- Freie Eingabe der realen Rohbau-Wandmaße (live verknüpft) -->
+                <div class="dm3d-dims-grid" role="group" aria-label="Freie Eingabe der Rohbau-Wandmaße">
+                  <div class="dm3d-dim-field">
+                    <label for="dm3d-input-width" class="dm3d-dim-label">Maueröffnung Breite</label>
+                    <div class="dm3d-num-control">
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="width" data-delta="-5" aria-label="Breite minus 5 mm">−</button>
+                      <input type="number" id="dm3d-input-width" class="dm3d-num-input" min="600" max="1300" step="5" value="885"/>
+                      <span class="dm3d-num-unit">mm</span>
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="width" data-delta="5" aria-label="Breite plus 5 mm">+</button>
+                    </div>
                   </div>
-                  <div class="calc-row">
-                    <span class="calc-row__label">Bandbezugslinie:</span>
-                    <span class="calc-row__val" id="dm-calc-bb">241 mm / 1161 mm</span>
+
+                  <div class="dm3d-dim-field">
+                    <label for="dm3d-input-height" class="dm3d-dim-label">Maueröffnung Höhe</label>
+                    <div class="dm3d-num-control">
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="height" data-delta="-5" aria-label="Höhe minus 5 mm">−</button>
+                      <input type="number" id="dm3d-input-height" class="dm3d-num-input" min="1800" max="2300" step="5" value="2005"/>
+                      <span class="dm3d-num-unit">mm</span>
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="height" data-delta="5" aria-label="Höhe plus 5 mm">+</button>
+                    </div>
                   </div>
-                  <div class="calc-row" style="margin-top:0.35rem;padding-top:0.45rem;border-top:1px solid #1E3E64;">
-                    <span class="calc-row__label">Toleranzprüfung:</span>
-                    <span class="calc-row__val" id="dm-calc-status" style="color:#34D399;">✓ Optimal (+10 mm)</span>
+
+                  <div class="dm3d-dim-field">
+                    <label for="dm3d-input-wall" class="dm3d-dim-label">Wandstärke</label>
+                    <div class="dm3d-num-control">
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="wall" data-delta="-10" aria-label="Wandstärke minus 10 mm">−</button>
+                      <input type="number" id="dm3d-input-wall" class="dm3d-num-input" min="80" max="360" step="5" value="145"/>
+                      <span class="dm3d-num-unit">mm</span>
+                      <button type="button" class="dm3d-step-nudger" data-dm-nudge="wall" data-delta="10" aria-label="Wandstärke plus 10 mm">+</button>
+                    </div>
                   </div>
+                </div>
+
+                <div class="dm3d-interactive-row">
+                  <div class="dm3d-slider-panel">
+                    <div class="dm3d-slider-head">
+                      <label for="dm3d-tilt-slider" class="dm3d-slider-label">Schieflage der Rohbauwand</label>
+                      <output for="dm3d-tilt-slider" id="dm3d-tilt-readout" class="dm3d-slider-output">0 mm</output>
+                    </div>
+                    <input
+                      type="range"
+                      id="dm3d-tilt-slider"
+                      class="dm3d-slider"
+                      min="0"
+                      max="24"
+                      step="1"
+                      value="0"
+                    />
+                    <div class="dm3d-slider-scale" aria-hidden="true">
+                      <span>0 mm · Lot</span>
+                      <span>8 mm · Knapp</span>
+                      <span>15 mm · Alarm</span>
+                      <span>24 mm</span>
+                    </div>
+                  </div>
+
+                  <button type="button" id="dm3d-explode-btn" class="dm3d-explode-btn" aria-pressed="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                      <polyline points="2 12 12 17 22 12"/>
+                      <polyline points="2 17 12 22 22 17"/>
+                    </svg>
+                    <span id="dm3d-explode-label">3D-Schichten aufklappen</span>
+                  </button>
+                </div>
+
+                <div class="dm-step-footer">
+                  <button type="button" class="dm-next-step-btn" data-dm-goto="2">
+                    <span>Weiter zu Schritt 2: Ins Büro fahren &amp; Norm prüfen</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- TAB 2: LIVE TOLERANZ-AMPEL -->
+          <!-- SCHRITT 2: BÜRO · NORM- & TOLERANZCHECK -->
           <div class="showcase-view" id="dm-tab-ampel">
             <div class="ampel-showcase-box">
-              <div class="ampel-housing">
+              <div class="ampel-housing" id="dm-ampel-housing">
                 <div class="ampel-light ampel-light--red" id="dm-ampel-red"></div>
                 <div class="ampel-light ampel-light--yellow" id="dm-ampel-yellow"></div>
                 <div class="ampel-light ampel-light--green is-on" id="dm-ampel-green"></div>
@@ -963,9 +1528,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
               <div class="ampel-info-panel">
                 <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-                  <button type="button" class="preset-chip is-active" data-ampel-test="green">Standard (+10 mm)</button>
-                  <button type="button" class="preset-chip" data-ampel-test="yellow">Grenzbereich (+22 mm)</button>
-                  <button type="button" class="preset-chip" data-ampel-test="red">Unzulässig (+45 mm)</button>
+                  <button type="button" class="preset-chip is-active" data-ampel-test="live">Aktuelles Aufmaß übernehmen</button>
+                  <button type="button" class="preset-chip" data-ampel-test="green">DIN Optimal (885 × 2005)</button>
+                  <button type="button" class="preset-chip" data-ampel-test="blue">Sondermaß (945 × 2060)</button>
+                  <button type="button" class="preset-chip" data-ampel-test="yellow">Toleranz knapp (8 mm)</button>
+                  <button type="button" class="preset-chip" data-ampel-test="red">Wand zu schief (18 mm)</button>
                 </div>
 
                 <div id="dm-ampel-badge" class="ampel-status-badge ampel-status-badge--green">
@@ -973,24 +1540,32 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
 
                 <p id="dm-ampel-text" style="font-size:0.86rem;color:#CBD5E1;line-height:1.5;margin:0;">
-                  Die gemessene Maueröffnung (885 mm) liegt optimal im zulässigen Toleranzfenster nach DIN 18101 (+0 bis +15 mm). Die Standard-Umfassungszarge kann ohne Stemmarbeiten montiert werden.
+                  Die gemessene Maueröffnung (885 × 2005 mm) liegt optimal im zulässigen Toleranzfenster nach DIN 18101. Die Standard-Umfassungszarge kann ohne Stemmarbeiten montiert werden.
                 </p>
 
-                <ul class="ampel-check-list">
+                <ul class="ampel-check-list" id="dm-ampel-checklist">
                   <li class="ampel-check-item">
                     <span class="ampel-check-icon">✓</span>
-                    <span>Wandstärke 145 mm durch Standard-Zargenverstellbereich (140–160 mm) voll abgedeckt.</span>
+                    <span id="dm-ampel-li-1">Zargen-Wandstärke 145 mm (-5/+15) voll abgedeckt.</span>
                   </li>
                   <li class="ampel-check-item">
                     <span class="ampel-check-icon">✓</span>
-                    <span>Meterriss &amp; Fußbodenaufbau (+15 mm Fliese/Estrich) automatisch kompensiert.</span>
+                    <span id="dm-ampel-li-2">Baurichtmaß 875 × 2000 mm · Zargenfalz 841 × 1983 mm · Türblatt 860 × 1985 mm.</span>
                   </li>
                 </ul>
               </div>
             </div>
+
+            <div class="dm-step-footer dm-step-footer--split">
+              <button type="button" class="dm-prev-step-btn" data-dm-goto="1">← Zurück zur Baustelle</button>
+              <button type="button" class="dm-next-step-btn" data-dm-goto="3">
+                <span>Weiter zu Schritt 3: PDF &amp; Angebots-Post prüfen</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
 
-          <!-- TAB 3: PDF EXPORT & ABGLEICH -->
+          <!-- SCHRITT 3: SCHREIBTISCH · PDF-EXPORT & ANGEBOTS-POST -->
           <div class="showcase-view" id="dm-tab-pdf">
             <div class="pdf-showcase-box">
               <div class="pdf-preview-sheet">
@@ -999,36 +1574,36 @@ document.addEventListener("DOMContentLoaded", () => {
                     <div class="pdf-sheet-title">AUFMASS-PROTOKOLL &amp; BESTELLUNG</div>
                     <div style="font-size:0.68rem;color:#64748B;">Projekt: Sanierung Büroetage · Datum: Heute</div>
                   </div>
-                  <div class="pdf-stamp">✓ DIN 18101 GEPRÜFT</div>
+                  <div class="pdf-stamp" id="dm-pdf-stamp">✓ DIN 18101 GEPRÜFT</div>
                 </div>
 
                 <table class="pdf-table">
                   <thead>
                     <tr>
                       <th>Raum</th>
-                      <th>Baurichtmaß</th>
+                      <th>Bestellmaß</th>
                       <th>Wandstärke</th>
-                      <th>DIN</th>
+                      <th>Typ</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
-                      <td>EG Büro 01</td>
-                      <td>875 × 2000 mm</td>
-                      <td>145 mm</td>
-                      <td>L</td>
+                      <td><strong>Aktuelles Aufmaß</strong></td>
+                      <td id="dm-pdf-live-br">875 × 2000 mm</td>
+                      <td id="dm-pdf-live-ws">145 mm</td>
+                      <td id="dm-pdf-live-type">DIN</td>
                     </tr>
                     <tr>
                       <td>OG Konferenz</td>
-                      <td>985 × 2125 mm</td>
+                      <td>1000 × 2125 mm</td>
                       <td>205 mm</td>
-                      <td>R</td>
+                      <td>DIN</td>
                     </tr>
                     <tr>
                       <td>Teeküche</td>
                       <td>875 × 2000 mm</td>
                       <td>125 mm</td>
-                      <td>L</td>
+                      <td>DIN</td>
                     </tr>
                   </tbody>
                 </table>
@@ -1042,14 +1617,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 <div class="ai-match-card">
                   <h5>Automatischer PDF-Lieferantenabgleich</h5>
                   <p style="font-size:0.78rem;color:#CBD5E1;line-height:1.45;margin:0 0 0.5rem 0;">
-                    Eingehendes Lieferantenangebot der Holzwerk GmbH als PDF eingelesen und mit dem Baustellenaufmaß verglichen:
+                    Eingehendes Lieferantenangebot der Holzwerk GmbH eingelesen und automatisch mit dem Baustellenaufmaß verglichen:
                   </p>
                   <div style="background:#091522;padding:0.6rem 0.75rem;border-radius:4px;font-size:0.78rem;">
-                    <div style="color:#4ADE80;font-weight:700;">✓ 12 Zargen &amp; Türblätter abgeglichen</div>
-                    <div style="color:#94A3B8;margin-top:0.15rem;">0 Maßabweichungen · Alle DIN-Richtungen korrekt</div>
+                    <div style="color:#4ADE80;font-weight:700;" id="dm-pdf-match-head">✓ 12 Zargen &amp; Türblätter abgeglichen</div>
+                    <div style="color:#94A3B8;margin-top:0.15rem;" id="dm-pdf-match-sub">0 Maßabweichungen · Alle DIN-Richtungen &amp; Wandstärken korrekt</div>
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="dm-step-footer dm-step-footer--split">
+              <button type="button" class="dm-prev-step-btn" data-dm-goto="2">← Zurück zu Schritt 2</button>
+              <button type="button" class="dm-next-step-btn" data-dm-goto="1">
+                <span>Zurück zu Schritt 1: Neues Maß auf der Baustelle</span>
+                <span aria-hidden="true">↺</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1659,111 +2242,1261 @@ Projektleitung</div>
       });
     }
 
-    // 2. DoorMeasure Spezifische Interaktionen
+    // 2. DoorMeasure Pro: Proportionale 3D-Körper, DIN/Sondermaß-Automatik, 360°-Orbit & 3-Schritte-Story
     if (projectId === "doormeasure-pro") {
+      const workflowHeader = host.querySelector("#dm-workflow-header");
+      const stepperProgress = host.querySelector("#dm-stepper-progress");
+      const stepBtns = host.querySelectorAll("[data-dm-step]");
+      const gotoBtns = host.querySelectorAll("[data-dm-goto]");
+      const dmViews = host.querySelectorAll("#door-showcase .showcase-view");
+
+      const stage = host.querySelector("#dm3d-stage");
+      const viewport = host.querySelector("#dm3d-viewport");
+      const rig = host.querySelector("#dm3d-rig");
+      const floorPlane = host.querySelector("#dm3d-floor-plane");
+      const orbitHint = host.querySelector("#dm3d-orbit-hint");
+      const resetValuesBtn = host.querySelector("#dm3d-reset-values-btn");
+      const resetViewBtn = host.querySelector("#dm3d-reset-view-btn");
+      const autofixBtn = host.querySelector("#dm3d-autofix-btn");
+
       const presets = host.querySelectorAll("[data-dm-preset]");
-      const svgMo = host.querySelector("#dm-svg-mo");
-      const svgWs = host.querySelector("#dm-svg-ws");
-      const calcBr = host.querySelector("#dm-calc-br");
-      const calcZf = host.querySelector("#dm-calc-zf");
-      const calcTb = host.querySelector("#dm-calc-tb");
-      const calcBb = host.querySelector("#dm-calc-bb");
-      const calcStatus = host.querySelector("#dm-calc-status");
+      const modeBtns = host.querySelectorAll("[data-dm-mode]");
+      const manualPanel = host.querySelector("#dm3d-manual-panel");
+      const dinWChips = host.querySelectorAll("[data-man-tbw]");
+      const dinHChips = host.querySelectorAll("[data-man-tbh]");
+      const inputManTbW = host.querySelector("#dm3d-man-tbw");
+      const inputManTbH = host.querySelector("#dm3d-man-tbh");
+      const inputManWs = host.querySelector("#dm3d-man-ws");
+      const manNudgers = host.querySelectorAll("[data-dm-man-nudge]");
 
-      presets.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          presets.forEach((b) => b.classList.remove("is-active"));
-          btn.classList.add("is-active");
-          const type = btn.getAttribute("data-dm-preset");
+      const inputWidth = host.querySelector("#dm3d-input-width");
+      const inputHeight = host.querySelector("#dm3d-input-height");
+      const inputWall = host.querySelector("#dm3d-input-wall");
+      const nudgers = host.querySelectorAll("[data-dm-nudge]");
+      const tiltSlider = host.querySelector("#dm3d-tilt-slider");
+      const tiltReadout = host.querySelector("#dm3d-tilt-readout");
+      const explodeBtn = host.querySelector("#dm3d-explode-btn");
+      const explodeLabel = host.querySelector("#dm3d-explode-label");
 
-          if (type === "standard") {
-            if (svgMo) svgMo.textContent = "885 mm";
-            if (svgWs) svgWs.textContent = "145 mm";
-            if (calcBr) calcBr.textContent = "875 × 2000 mm";
-            if (calcZf) calcZf.textContent = "841 × 1983 mm";
-            if (calcTb) calcTb.textContent = "860 × 1985 mm";
-            if (calcBb) calcBb.textContent = "241 mm / 1161 mm";
-            if (calcStatus) {
-              calcStatus.textContent = "✓ Optimal (+10 mm)";
-              calcStatus.style.color = "#34D399";
-            }
-          } else if (type === "altbau") {
-            if (svgMo) svgMo.textContent = "890 mm";
-            if (svgWs) svgWs.textContent = "165 mm";
-            if (calcBr) calcBr.textContent = "875 × 2000 mm (Grenzmaß)";
-            if (calcZf) calcZf.textContent = "841 × 1983 mm";
-            if (calcTb) calcTb.textContent = "860 × 1985 mm";
-            if (calcBb) calcBb.textContent = "241 mm / 1161 mm";
-            if (calcStatus) {
-              calcStatus.textContent = "✓ Altbau-Toleranz eingehalten (+15 mm)";
-              calcStatus.style.color = "#34D399";
-            }
-          } else if (type === "sonder") {
-            if (svgMo) svgMo.textContent = "1005 mm";
-            if (svgWs) svgWs.textContent = "205 mm";
-            if (calcBr) calcBr.textContent = "985 × 2125 mm";
-            if (calcZf) calcZf.textContent = "951 × 2108 mm";
-            if (calcTb) calcTb.textContent = "970 × 2110 mm";
-            if (calcBb) calcBb.textContent = "241 mm / 1286 mm";
-            if (calcStatus) {
-              calcStatus.textContent = "✓ Sonderbreite konsistent abgeleitet";
-              calcStatus.style.color = "#34D399";
-            }
-          }
-        });
-      });
+      // 3D-Volumenkörper-Knoten
+      const layerFrame = host.querySelector("#dm3d-layer-frame");
+      const solidLintel = host.querySelector("#dm3d-solid-lintel");
+      const solidWallLeft = host.querySelector("#dm3d-solid-wall-left");
+      const solidWallRight = host.querySelector("#dm3d-solid-wall-right");
+      const rwallFrontSvg = host.querySelector("#dm3d-rwall-front-svg");
+      const rwallBackSvg = host.querySelector("#dm3d-rwall-back-svg");
+      const rwallPolyF = host.querySelector("#dm3d-rwall-poly-f");
+      const rwallHatchF = host.querySelector("#dm3d-rwall-hatch-f");
+      const rwallWedgeF = host.querySelector("#dm3d-rwall-wedge-f");
+      const rwallLotF = host.querySelector("#dm3d-rwall-lot-f");
+      const rwallEdgeF = host.querySelector("#dm3d-rwall-edge-f");
+      const rwallPolyB = host.querySelector("#dm3d-rwall-poly-b");
+      const rwallHatchB = host.querySelector("#dm3d-rwall-hatch-b");
+      const rwallWedgeB = host.querySelector("#dm3d-rwall-wedge-b");
+      const rwallLotB = host.querySelector("#dm3d-rwall-lot-b");
+      const rwallEdgeB = host.querySelector("#dm3d-rwall-edge-b");
+      const rwallSlantedReveal = host.querySelector("#dm3d-rwall-slanted-reveal");
 
-      // Ampel Interaktion
+      const solidFrameLeft = host.querySelector("#dm3d-solid-frame-left");
+      const solidFrameRight = host.querySelector("#dm3d-solid-frame-right");
+      const solidFrameTop = host.querySelector("#dm3d-solid-frame-top");
+      const depthCallout = host.querySelector("#dm3d-depth-callout");
+      const depthPill = host.querySelector("#dm3d-depth-pill");
+
+      const leafPivot = host.querySelector("#dm3d-leaf-pivot");
+      const solidLeaf = host.querySelector("#dm3d-solid-leaf");
+
+      // Laser-SVG-Knoten
+      const laserSvg = host.querySelector("#dm3d-laser-svg");
+      const scanBeam = host.querySelector("#dm3d-scan-beam");
+      const laserHeight = host.querySelector("#dm3d-laser-height");
+      const laserWidth = host.querySelector("#dm3d-laser-width");
+      const laserLeftDot = host.querySelector("#dm3d-laser-left-dot");
+      const pinchTarget = host.querySelector("#dm3d-pinch-target");
+      const widthPillGroup = host.querySelector("#dm3d-width-pill-group");
+      const tiltBadgeGroup = host.querySelector("#dm3d-tilt-badge-group");
+      const heightPillGroup = host.querySelector("#dm3d-height-pill-group");
+      const wsPillGroup = host.querySelector("#dm3d-ws-pill-group");
+      const okffLine = host.querySelector("#dm3d-okff-line");
+      const okffDotL = host.querySelector("#dm3d-okff-dot-l");
+      const okffDotR = host.querySelector("#dm3d-okff-dot-r");
+      const okffPillGroup = host.querySelector("#dm3d-okff-pill-group");
+      const svgMo = host.querySelector("#dm3d-svg-mo");
+      const svgWs = host.querySelector("#dm3d-svg-ws");
+      const svgHeight = host.querySelector("#dm3d-svg-height");
+      const svgTilt = host.querySelector("#dm3d-svg-tilt");
+
+      // Floating 3D-Ampel & Telemetrie-HUD
+      const modeBadge = host.querySelector("#dm3d-mode-badge");
+      const ledRed = host.querySelector("#dm3d-led-red");
+      const ledAmber = host.querySelector("#dm3d-led-amber");
+      const ledGreen = host.querySelector("#dm3d-led-green");
+      const ledBlue = host.querySelector("#dm3d-led-blue");
+      const ampelTitle = host.querySelector("#dm3d-ampel-title");
+      const ampelSub = host.querySelector("#dm3d-ampel-sub");
+      const lblBr = host.querySelector("#dm3d-lbl-br");
+      const lblZf = host.querySelector("#dm3d-lbl-zf");
+      const lblTb = host.querySelector("#dm3d-lbl-tb");
+      const lblWs = host.querySelector("#dm3d-lbl-ws");
+      const valBr = host.querySelector("#dm3d-val-br");
+      const valZf = host.querySelector("#dm3d-val-zf");
+      const valTb = host.querySelector("#dm3d-val-tb");
+      const valWs = host.querySelector("#dm3d-val-ws");
+      const valDev = host.querySelector("#dm3d-val-dev");
+
+      // Tab 2 & Tab 3 Live-Sync-Knoten
+      const ampelHousing = host.querySelector("#dm-ampel-housing");
       const ampelButtons = host.querySelectorAll("[data-ampel-test]");
       const redLight = host.querySelector("#dm-ampel-red");
       const yellowLight = host.querySelector("#dm-ampel-yellow");
       const greenLight = host.querySelector("#dm-ampel-green");
       const ampelBadge = host.querySelector("#dm-ampel-badge");
       const ampelText = host.querySelector("#dm-ampel-text");
+      const ampelLi1 = host.querySelector("#dm-ampel-li-1");
+      const ampelLi2 = host.querySelector("#dm-ampel-li-2");
+      const pdfStamp = host.querySelector("#dm-pdf-stamp");
+      const pdfLiveBr = host.querySelector("#dm-pdf-live-br");
+      const pdfLiveWs = host.querySelector("#dm-pdf-live-ws");
+      const pdfLiveType = host.querySelector("#dm-pdf-live-type");
+      const pdfMatchHead = host.querySelector("#dm-pdf-match-head");
+      const pdfMatchSub = host.querySelector("#dm-pdf-match-sub");
 
+      // Neue 3 Quick-Presets passend zur 4-Farben-Semantik (Grün / Blau-Cyan / Rot)
+      const DM_PRESETS = {
+        standard: { mode: "auto", width: 885, height: 2005, wall: 145, tilt: 0 },
+        sondermass: { mode: "auto", width: 945, height: 2060, wall: 165, tilt: 0 },
+        alarm: { mode: "auto", width: 885, height: 2005, wall: 205, tilt: 18 }
+      };
+
+      // Exakte DIN-18101-Basistabelle (1-flügelige gefälzte Innentüren, Holzzarge, 60 mm Bekleidung)
+      const DIN_BRM_W = [625, 750, 875, 1000, 1125, 1250];
+      const DIN_BRM_H = [2000, 2125, 2250];
+      const DIN_WS_STEPS = [80, 100, 125, 145, 165, 185, 205, 225, 245, 270, 290, 310, 330];
+
+      // Fester, linearer Pixel-pro-Millimeter-Maßstab für echte 1:2,26 Tür-Proportionen
+      const SCALE_XY = 0.124; // 885x2005 mm -> 110x249 px
+      const SCALE_Z = 0.185;  // 145 mm -> 26.8 px, 300 mm -> 55.5 px
+
+      let state = {
+        mode: "auto",
+        width: 885,
+        height: 2005,
+        wall: 145,
+        tilt: 0,
+        manTbW: 860,
+        manTbH: 1985,
+        manWs: 145
+      };
+      let lastCalc = null;
+      let isExploded = false;
+
+      const clampVal = (v, min, max) => Math.max(min, Math.min(max, Math.round(v)));
+
+      const setSolidBox = (el, w, h, d, cx, cy, cz = 0) => {
+        if (!el) return;
+        el.style.setProperty("--w", `${w.toFixed(1)}px`);
+        el.style.setProperty("--h", `${h.toFixed(1)}px`);
+        el.style.setProperty("--d", `${d.toFixed(1)}px`);
+        el.style.setProperty("--cx", `${cx.toFixed(1)}px`);
+        el.style.setProperty("--cy", `${cy.toFixed(1)}px`);
+        el.style.setProperty("--cz", `${cz.toFixed(1)}px`);
+      };
+
+      // Hilfsfunktionen für exakte DIN-18101-Prüfbereiche
+      const evalWidthFit = (effB, brmB) => {
+        const diff = effB - brmB;
+        if (diff >= 5 && diff <= 25) return { kind: "optimal", diff };
+        if (diff >= 0 && diff <= 4) return { kind: "tight", diff };
+        if (diff >= 26 && diff <= 35) return { kind: "wide", diff };
+        if (diff < 0) return { kind: "collision", diff };
+        return { kind: "gap", diff };
+      };
+
+      const evalHeightFit = (mauerH, brmH) => {
+        const diff = mauerH - brmH;
+        if (diff >= 5 && diff <= 20) return { kind: "optimal", diff };
+        if (diff >= 0 && diff <= 4) return { kind: "tight", diff };
+        if (diff >= 21 && diff <= 30) return { kind: "wide", diff };
+        if (diff < 0) return { kind: "collision", diff };
+        return { kind: "gap", diff };
+      };
+
+      const matchDinWs = (wall) => {
+        if (wall < 75 || wall > 345) {
+          return { wsNorm: wall, isCustomWs: true, wsLabel: `${wall} mm (Sonder)` };
+        }
+        let best = null;
+        for (const step of DIN_WS_STEPS) {
+          if (wall >= step - 5 && wall <= step + 15) {
+            if (best === null || Math.abs(wall - step) < Math.abs(wall - best)) {
+              best = step;
+            }
+          }
+        }
+        if (best === null) {
+          return { wsNorm: wall, isCustomWs: true, wsLabel: `${wall} mm (Sonder)` };
+        }
+        return { wsNorm: best, isCustomWs: false, wsLabel: `${best} mm (-5/+15)` };
+      };
+
+      // Deterministische DIN-18101- & 2-Modi-Rechenlogik mit 4-Farben-Semantik
+      const computeDoorNorms = (st) => {
+        const effB = Math.max(400, st.width - st.tilt);
+        const mauerH = st.height;
+        const tilt = st.tilt;
+
+        // ==================== MODUS A: AUTO-BERECHNUNG ====================
+        if (st.mode === "auto") {
+          // Beste DIN-Breite im zulässigen Bereich [0..35 mm] finden (Optimal [5..25] bevorzugt)
+          let matchedW = null;
+          let fitW = null;
+          for (const brmB of DIN_BRM_W) {
+            const f = evalWidthFit(effB, brmB);
+            if (f.kind === "optimal" || f.kind === "tight" || f.kind === "wide") {
+              const score = (f.kind === "optimal" ? 0 : 100) + Math.abs(f.diff - 10);
+              const prevScore = fitW ? (fitW.kind === "optimal" ? 0 : 100) + Math.abs(fitW.diff - 10) : Infinity;
+              if (score < prevScore) {
+                matchedW = brmB;
+                fitW = f;
+              }
+            }
+          }
+
+          // Beste DIN-Höhe im zulässigen Bereich [0..30 mm] finden (Optimal [5..20] bevorzugt)
+          let matchedH = null;
+          let fitH = null;
+          for (const brmH of DIN_BRM_H) {
+            const f = evalHeightFit(mauerH, brmH);
+            if (f.kind === "optimal" || f.kind === "tight" || f.kind === "wide") {
+              const score = (f.kind === "optimal" ? 0 : 100) + Math.abs(f.diff - 5);
+              const prevScore = fitH ? (fitH.kind === "optimal" ? 0 : 100) + Math.abs(fitH.diff - 5) : Infinity;
+              if (score < prevScore) {
+                matchedH = brmH;
+                fitH = f;
+              }
+            }
+          }
+
+          const isCustomW = matchedW === null;
+          const isCustomH = matchedH === null;
+          const brW = isCustomW ? Math.floor((effB - 10) / 5) * 5 : matchedW;
+          const brH = isCustomH ? Math.floor((mauerH - 5) / 5) * 5 : matchedH;
+          const tbW = brW - 15;
+          const tbH = brH - 15;
+          const zfW = brW - 34;
+          const zfH = brH - 17;
+
+          const wsMatch = matchDinWs(st.wall);
+          const isCustomAny = isCustomW || isCustomH || wsMatch.isCustomWs;
+          const customParts = [];
+          if (isCustomW) customParts.push("Breite");
+          if (isCustomH) customParts.push("Höhe");
+          if (wsMatch.isCustomWs) customParts.push("Wandstärke");
+
+          // Fall 1 (ROT): Schieflage > 14 mm (echter bauseitiger Alarm!)
+          if (tilt > 14) {
+            return {
+              mode: "auto",
+              tone: "red",
+              fitError: "tilt",
+              isCustom: isCustomAny,
+              showAutoFix: false,
+              effB,
+              brW,
+              brH,
+              zfW,
+              zfH,
+              tbW,
+              tbH,
+              doorWs: wsMatch.wsNorm,
+              wsLabel: wsMatch.wsLabel,
+              badgeText: isCustomAny ? "AUTO · SONDERMASS" : "AUTO · DIN 18101",
+              ampelTitle: "✕ WAND ZU SCHIEF",
+              ampelSub: `Schieflage ${tilt} mm – bauseits ausgleichen`,
+              devLabel: `${tilt} mm · Nacharbeit nötig`,
+              detailText: `Die Schieflage (${tilt} mm) überschreitet 14 mm: Selbst mit Sondermaß entsteht ein zu großer Keilspalt für 60-mm-Bekleidungen. Wandlaibung vor Montage bauseits beiputzen.`
+            };
+          }
+
+          // Fall 2 (BLAU / CYAN): Sondermaß im Auto-Modus (KEIN Fehler!)
+          if (isCustomAny) {
+            const partsStr = customParts.join(" & ");
+            const tiltHint = tilt >= 6 ? ` · ${tilt} mm lotrecht ausrichten` : "";
+            return {
+              mode: "auto",
+              tone: "blue",
+              fitError: "none",
+              isCustom: true,
+              showAutoFix: false,
+              effB,
+              brW,
+              brH,
+              zfW,
+              zfH,
+              tbW,
+              tbH,
+              doorWs: wsMatch.wsNorm,
+              wsLabel: wsMatch.wsLabel,
+              badgeText: "AUTO · SONDERMASS",
+              ampelTitle: "✓ SONDERMASS (AUTO)",
+              ampelSub: `Kein Problem – exakt berechnet (${partsStr})${tiltHint}`,
+              devLabel: tilt >= 6 ? `${tilt} mm · Lotrecht richten` : `Sondermaß (${partsStr})`,
+              detailText: `Die Rohbauöffnung (${st.width} × ${mauerH} mm, Wand ${st.wall} mm) liegt abseits der Standard-DIN (${partsStr}). Kein Problem: DoorMeasure Pro berechnet automatisch das exakte Sondermaß ${brW} × ${brH} mm.`
+            };
+          }
+
+          // Fall 3 (GELB / AMBER): DIN passt, aber knapp oder Schieflage 6..14 mm
+          const isTightW = fitW.kind === "tight";
+          const isWideW = fitW.kind === "wide";
+          const isTightH = fitH.kind === "tight";
+          const isWideH = fitH.kind === "wide";
+          if (tilt >= 6 || isTightW || isWideW || isTightH || isWideH) {
+            let reason = `Schieflage ${tilt} mm – lotrecht ausrichten`;
+            if (tilt < 6) {
+              if (isTightW) reason = `Wenig Luft (+${fitW.diff} mm) – Bandtaschen prüfen`;
+              else if (isWideW) reason = `Große Fuge (+${fitW.diff} mm) – Überdeckung prüfen`;
+              else if (isTightH) reason = `Höhe eng (+${fitH.diff} mm) – OKFF prüfen`;
+              else reason = `Hohe Kopffuge (+${fitH.diff} mm) – Überdeckung prüfen`;
+            }
+            return {
+              mode: "auto",
+              tone: "amber",
+              fitError: "none",
+              isCustom: false,
+              showAutoFix: false,
+              effB,
+              brW,
+              brH,
+              zfW,
+              zfH,
+              tbW,
+              tbH,
+              doorWs: wsMatch.wsNorm,
+              wsLabel: wsMatch.wsLabel,
+              badgeText: "AUTO · DIN 18101",
+              ampelTitle: "⚠ TOLERANZ KNAPP",
+              ampelSub: reason,
+              devLabel: tilt >= 6 ? `${tilt} mm · Ausrichten` : `+${fitW.diff} mm · Knapp`,
+              detailText: `DIN-18101-Tür ${brW} × ${brH} mm ist montierbar, liegt aber im Grenzbereich (${reason}). Zarge sauber im Lot unterfüttern.`
+            };
+          }
+
+          // Fall 4 (GRÜN): DIN Optimal & Schieflage <= 5 mm
+          return {
+            mode: "auto",
+            tone: "green",
+            fitError: "none",
+            isCustom: false,
+            showAutoFix: false,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs: wsMatch.wsNorm,
+            wsLabel: wsMatch.wsLabel,
+            badgeText: "AUTO · DIN 18101",
+            ampelTitle: "✓ AUTO · DIN 18101 OPTIMAL",
+            ampelSub: `DIN 18101 · +${fitW.diff} mm Luft`,
+            devLabel: tilt === 0 ? "0 mm · Lotrecht" : `${tilt} mm · Im Lot`,
+            detailText: `Die Maueröffnung (${st.width} × ${mauerH} mm) liegt optimal im DIN-18101-Fenster für Baurichtmaß ${brW} × ${brH} mm (+${fitW.diff} mm Breite, +${fitH.diff} mm Höhe). Montage ohne Nacharbeit.`
+          };
+        }
+
+        // ==================== MODUS B: TÜRMAß MANUELL ====================
+        const tbW = st.manTbW;
+        const tbH = st.manTbH;
+        const brW = tbW + 15;
+        const brH = tbH + 15;
+        const zfW = brW - 34;
+        const zfH = brH - 17;
+        const doorWs = st.manWs;
+        const wsMin = doorWs - 5;
+        const wsMax = doorWs + 15;
+        const wsOk = st.wall >= wsMin && st.wall <= wsMax;
+
+        const fitW = evalWidthFit(effB, brW);
+        const fitH = evalHeightFit(mauerH, brH);
+        const isDinDoor = DIN_BRM_W.includes(brW) && DIN_BRM_H.includes(brH);
+
+        // Fall 1 (ROT): Schieflage > 14 mm
+        if (tilt > 14) {
+          return {
+            mode: "manual",
+            tone: "red",
+            fitError: fitW.kind === "collision" || fitH.kind === "collision" ? "collision" : "tilt",
+            isCustom: !isDinDoor,
+            showAutoFix: false,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs,
+            wsLabel: `${doorWs} mm (-5/+15)`,
+            badgeText: "MANUELL · EIGENE TÜRWAHL",
+            ampelTitle: "✕ WAND ZU SCHIEF",
+            ampelSub: `Schieflage ${tilt} mm – bauseits ausgleichen`,
+            devLabel: `${tilt} mm · Nacharbeit nötig`,
+            detailText: `Schieflage ${tilt} mm überschreitet 14 mm – die Rohbauwand muss vor dem Einbau bauseits ausgeglichen werden.`
+          };
+        }
+
+        // Fall 2 (ROT): Manuell gewählte Tür passt physisch NICHT (Kollision / zu großer Spalt / falsche Zargentiefe)
+        if (fitW.kind === "collision" || fitH.kind === "collision") {
+          const msg =
+            fitW.kind === "collision"
+              ? `Breite ${Math.abs(fitW.diff)} mm zu groß für Öffnung`
+              : `Höhe ${Math.abs(fitH.diff)} mm zu hoch für Öffnung`;
+          return {
+            mode: "manual",
+            tone: "red",
+            fitError: "collision",
+            isCustom: !isDinDoor,
+            showAutoFix: true,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs,
+            wsLabel: `${doorWs} mm (-5/+15)`,
+            badgeText: "MANUELL · EIGENE TÜRWAHL",
+            ampelTitle: "✕ PASST NICHT · KOLLISION",
+            ampelSub: msg,
+            devLabel: `Kollision · ${msg}`,
+            detailText: `Die manuell gewählte Tür (${tbW} × ${tbH} mm, BRM ${brW} × ${brH} mm) kollidiert mit dem Rohbau (${msg}).`
+          };
+        }
+
+        if (fitW.kind === "gap" || fitH.kind === "gap") {
+          const msg =
+            fitW.kind === "gap"
+              ? `Öffnung +${fitW.diff} mm breiter als BRM`
+              : `Öffnung +${fitH.diff} mm höher als BRM`;
+          return {
+            mode: "manual",
+            tone: "red",
+            fitError: "gap",
+            isCustom: !isDinDoor,
+            showAutoFix: true,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs,
+            wsLabel: `${doorWs} mm (-5/+15)`,
+            badgeText: "MANUELL · EIGENE TÜRWAHL",
+            ampelTitle: "✕ SPALT ZU GROSS · BLENDE DECKT NICHT",
+            ampelSub: msg,
+            devLabel: `Spalt zu groß · +${Math.max(fitW.diff, fitH.diff)} mm`,
+            detailText: `Die manuell gewählte Tür (${tbW} × ${tbH} mm) ist zu klein für die Maueröffnung (${msg}) – die 60-mm-Bekleidung deckt die Fuge nicht sicher ab.`
+          };
+        }
+
+        if (!wsOk) {
+          const msg =
+            st.wall < wsMin
+              ? `Zarge ${wsMin - st.wall} mm zu tief für Wand (${st.wall} mm)`
+              : `Wand ${st.wall - wsMax} mm zu dick für Zarge (${doorWs} mm)`;
+          return {
+            mode: "manual",
+            tone: "red",
+            fitError: "wall",
+            isCustom: !isDinDoor,
+            showAutoFix: true,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs,
+            wsLabel: `${doorWs} mm (-5/+15)`,
+            badgeText: "MANUELL · EIGENE TÜRWAHL",
+            ampelTitle: "✕ PASST NICHT · WANDSTÄRKE",
+            ampelSub: msg,
+            devLabel: "Zargentiefe passt nicht",
+            detailText: `Die gewählte Zargen-Wandstärke (${doorWs} mm, Verstellbereich ${wsMin}–${wsMax} mm) passt nicht zur Rohbauwand (${st.wall} mm).`
+          };
+        }
+
+        // Fall 3 (GELB): Manuelle Tür passt knapp oder Schieflage 6..14 mm
+        if (tilt >= 6 || fitW.kind !== "optimal" || fitH.kind !== "optimal") {
+          let reason = `Schieflage ${tilt} mm – lotrecht ausrichten`;
+          if (tilt < 6) {
+            if (fitW.kind === "tight") reason = `Wenig Luft (+${fitW.diff} mm) – Bandtaschen prüfen`;
+            else if (fitW.kind === "wide") reason = `Große Fuge (+${fitW.diff} mm) – Überdeckung prüfen`;
+            else if (fitH.kind === "tight") reason = `Höhe eng (+${fitH.diff} mm) – OKFF prüfen`;
+            else reason = `Hohe Kopffuge (+${fitH.diff} mm) – Überdeckung prüfen`;
+          }
+          return {
+            mode: "manual",
+            tone: "amber",
+            fitError: "none",
+            isCustom: !isDinDoor,
+            showAutoFix: false,
+            effB,
+            brW,
+            brH,
+            zfW,
+            zfH,
+            tbW,
+            tbH,
+            doorWs,
+            wsLabel: `${doorWs} mm (-5/+15)`,
+            badgeText: "MANUELL · EIGENE TÜRWAHL",
+            ampelTitle: "⚠ TOLERANZ KNAPP",
+            ampelSub: reason,
+            devLabel: tilt >= 6 ? `${tilt} mm · Ausrichten` : `+${fitW.diff} mm · Knapp`,
+            detailText: `Manuelle Türwahl (${tbW} × ${tbH} mm) liegt im Grenzbereich (${reason}).`
+          };
+        }
+
+        // Fall 4 (GRÜN): Manuelle Türwahl passt optimal!
+        return {
+          mode: "manual",
+          tone: "green",
+          fitError: "none",
+          isCustom: !isDinDoor,
+          showAutoFix: false,
+          effB,
+          brW,
+          brH,
+          zfW,
+          zfH,
+          tbW,
+          tbH,
+          doorWs,
+          wsLabel: `${doorWs} mm (-5/+15)`,
+          badgeText: "MANUELL · EIGENE TÜRWAHL",
+          ampelTitle: isDinDoor ? "✓ DIN 18101 OPTIMAL" : "✓ TÜRWAHL PASST OPTIMAL",
+          ampelSub: `Manuell · +${fitW.diff} mm Luft`,
+          devLabel: tilt === 0 ? "0 mm · Lotrecht" : `${tilt} mm · Im Lot`,
+          detailText: `Die manuell gewählte Tür (${tbW} × ${tbH} mm, BRM ${brW} × ${brH} mm) passt optimal in die Öffnung (+${fitW.diff} mm Breite, +${fitH.diff} mm Höhe).`
+        };
+      };
+
+      const renderTab2FromCalc = (calc, dims) => {
+        if (!calc) return;
+        if (ampelHousing) ampelHousing.setAttribute("data-tone", calc.tone);
+        if (redLight) redLight.classList.toggle("is-on", calc.tone === "red");
+        if (yellowLight) yellowLight.classList.toggle("is-on", calc.tone === "amber");
+        if (greenLight) greenLight.classList.toggle("is-on", calc.tone === "green" || calc.tone === "blue");
+
+        if (ampelBadge) {
+          if (calc.tone === "green") {
+            ampelBadge.className = "ampel-status-badge ampel-status-badge--green";
+            ampelBadge.innerHTML = `<span>●</span> <span>${calc.ampelTitle}</span>`;
+          } else if (calc.tone === "blue") {
+            ampelBadge.className = "ampel-status-badge ampel-status-badge--blue";
+            ampelBadge.innerHTML = `<span>✦</span> <span>${calc.ampelTitle} · KEIN PROBLEM</span>`;
+          } else if (calc.tone === "amber") {
+            ampelBadge.className = "ampel-status-badge ampel-status-badge--yellow";
+            ampelBadge.innerHTML = `<span>▲</span> <span>${calc.ampelTitle}</span>`;
+          } else {
+            ampelBadge.className = "ampel-status-badge ampel-status-badge--red";
+            ampelBadge.innerHTML = `<span>✕</span> <span>${calc.ampelTitle}</span>`;
+          }
+        }
+
+        if (ampelText) ampelText.textContent = calc.detailText;
+        if (ampelLi1) {
+          ampelLi1.textContent = `Zargen-Wandstärke ${calc.wsLabel} · Rohbauwand ${dims.wall} mm.`;
+        }
+        if (ampelLi2) {
+          ampelLi2.textContent = `${calc.isCustom ? "Sonder-BRM" : "Baurichtmaß"} ${calc.brW} × ${calc.brH} mm · Zargenfalz ${calc.zfW} × ${calc.zfH} mm · Türblatt ${calc.tbW} × ${calc.tbH} mm.`;
+        }
+      };
+
+      const applyDoor3dState = (nextState, syncInputs = true) => {
+        state = {
+          mode: nextState.mode === "manual" ? "manual" : "auto",
+          width: clampVal(nextState.width, 600, 1300),
+          height: clampVal(nextState.height, 1800, 2300),
+          wall: clampVal(nextState.wall, 80, 360),
+          tilt: clampVal(nextState.tilt, 0, 24),
+          manTbW: clampVal(nextState.manTbW ?? state.manTbW, 550, 1300),
+          manTbH: clampVal(nextState.manTbH ?? state.manTbH, 1750, 2300),
+          manWs: clampVal(nextState.manWs ?? state.manWs, 80, 360)
+        };
+
+        const calc = computeDoorNorms(state);
+        lastCalc = calc;
+
+        // Modus-UI & Manuell-Panel synchronisieren
+        modeBtns.forEach((b) => {
+          const active = b.getAttribute("data-dm-mode") === state.mode;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        if (manualPanel) {
+          manualPanel.classList.toggle("is-hidden", state.mode !== "manual");
+        }
+        dinWChips.forEach((c) => {
+          c.classList.toggle("is-active", Number(c.getAttribute("data-man-tbw")) === state.manTbW);
+        });
+        dinHChips.forEach((c) => {
+          c.classList.toggle("is-active", Number(c.getAttribute("data-man-tbh")) === state.manTbH);
+        });
+
+        // 1. Proportionale 3D-Geometrie: Maueröffnung exakt aus Wandmaßen, Tür/Zarge exakt aus gewählter Tür!
+        const openW = state.width * SCALE_XY;
+        const openH = state.height * SCALE_XY;
+        const wallD = state.wall * SCALE_Z;
+        const doorOuterW = calc.brW * SCALE_XY;
+        const doorOuterH = calc.brH * SCALE_XY;
+        const frameD = calc.doorWs * SCALE_Z + 10;
+        const maxDepth = Math.max(wallD, frameD);
+        const pillarW = 40;
+        const lintelH = 26;
+        const frameThick = 10.5;
+        const leafD = 7;
+
+        const extraL = 32;
+        const tiltPx = Math.min(openW * 0.25, state.tilt * 1.18);
+        const rBoxW = pillarW + extraL;
+
+        if (stage) {
+          stage.setAttribute("data-tone", calc.tone);
+          stage.setAttribute("data-mode", state.mode);
+          stage.classList.toggle("is-custom", calc.isCustom);
+          stage.style.setProperty("--wall-depth", `${maxDepth.toFixed(1)}px`);
+          stage.style.setProperty("--open-w", `${openW.toFixed(1)}px`);
+          stage.style.setProperty("--open-h", `${openH.toFixed(1)}px`);
+        }
+        if (workflowHeader) {
+          workflowHeader.setAttribute("data-tone", calc.tone);
+        }
+
+        // Bodenraster exakt auf OKFF (Unterkante der Maueröffnung = +openH/2)
+        if (floorPlane) {
+          floorPlane.style.setProperty("--floor-y", `${(openH / 2 + 1).toFixed(1)}px`);
+        }
+
+        // EBENE 1: Echte 3D-Mauerwerk-Quader (exakt nach Rohbau-Wandmaßen)
+        const totalWallW = openW + pillarW * 2;
+        setSolidBox(solidLintel, totalWallW, lintelH, wallD, 0, -(openH / 2 + lintelH / 2), 0);
+        setSolidBox(solidWallLeft, pillarW, openH, wallD, -(openW / 2 + pillarW / 2), 0, 0);
+        setSolidBox(solidWallRight, rBoxW, openH, wallD, openW / 2 + (pillarW - extraL) / 2, 0, 0);
+
+        const plumbX = extraL;
+        const slantedTopX = +(extraL - tiltPx).toFixed(2);
+        const bPlumbX = rBoxW - extraL;
+        const bSlantedTopX = +(bPlumbX + tiltPx).toFixed(2);
+
+        if (rwallFrontSvg) rwallFrontSvg.setAttribute("viewBox", `0 0 ${rBoxW} ${openH.toFixed(1)}`);
+        if (rwallBackSvg) rwallBackSvg.setAttribute("viewBox", `0 0 ${rBoxW} ${openH.toFixed(1)}`);
+
+        const frontPoly = `${slantedTopX},0 ${rBoxW},0 ${rBoxW},${openH.toFixed(1)} ${plumbX},${openH.toFixed(1)}`;
+        const backPoly = `0,0 ${bSlantedTopX},0 ${bPlumbX},${openH.toFixed(1)} 0,${openH.toFixed(1)}`;
+        const wedgeOp = state.tilt > 0 ? Math.min(0.92, 0.28 + state.tilt * 0.03).toFixed(2) : "0";
+
+        if (rwallPolyF) rwallPolyF.setAttribute("points", frontPoly);
+        if (rwallHatchF) rwallHatchF.setAttribute("points", frontPoly);
+        if (rwallWedgeF) {
+          rwallWedgeF.setAttribute("points", `${slantedTopX},0 ${plumbX},0 ${plumbX},${openH.toFixed(1)}`);
+          rwallWedgeF.setAttribute("opacity", wedgeOp);
+        }
+        if (rwallLotF) {
+          rwallLotF.setAttribute("x1", String(plumbX));
+          rwallLotF.setAttribute("y1", "0");
+          rwallLotF.setAttribute("x2", String(plumbX));
+          rwallLotF.setAttribute("y2", openH.toFixed(1));
+        }
+        if (rwallEdgeF) {
+          rwallEdgeF.setAttribute("x1", String(slantedTopX));
+          rwallEdgeF.setAttribute("y1", "0");
+          rwallEdgeF.setAttribute("x2", String(plumbX));
+          rwallEdgeF.setAttribute("y2", openH.toFixed(1));
+        }
+
+        if (rwallPolyB) rwallPolyB.setAttribute("points", backPoly);
+        if (rwallHatchB) rwallHatchB.setAttribute("points", backPoly);
+        if (rwallWedgeB) {
+          rwallWedgeB.setAttribute("points", `${bSlantedTopX},0 ${bPlumbX},0 ${bPlumbX},${openH.toFixed(1)}`);
+          rwallWedgeB.setAttribute("opacity", wedgeOp);
+        }
+        if (rwallLotB) {
+          rwallLotB.setAttribute("x1", String(bPlumbX));
+          rwallLotB.setAttribute("y1", "0");
+          rwallLotB.setAttribute("x2", String(bPlumbX));
+          rwallLotB.setAttribute("y2", openH.toFixed(1));
+        }
+        if (rwallEdgeB) {
+          rwallEdgeB.setAttribute("x1", String(bSlantedTopX));
+          rwallEdgeB.setAttribute("y1", "0");
+          rwallEdgeB.setAttribute("x2", String(bPlumbX));
+          rwallEdgeB.setAttribute("y2", openH.toFixed(1));
+        }
+
+        if (rwallSlantedReveal) {
+          const revealLen = Math.hypot(openH, tiltPx);
+          const angleDeg = (Math.atan2(tiltPx, openH) * 180) / Math.PI;
+          const midX = (slantedTopX + plumbX) / 2;
+          const midY = openH / 2;
+          rwallSlantedReveal.style.width = `${wallD.toFixed(1)}px`;
+          rwallSlantedReveal.style.height = `${revealLen.toFixed(1)}px`;
+          rwallSlantedReveal.style.left = `${(midX - wallD / 2).toFixed(1)}px`;
+          rwallSlantedReveal.style.top = `${(midY - revealLen / 2).toFixed(1)}px`;
+          rwallSlantedReveal.style.transform = `rotateZ(${(-angleDeg).toFixed(2)}deg) rotateY(-90deg)`;
+        }
+
+        // EBENE 2: Echte 3D-Umfassungszarge (steht exakt auf OKFF = +openH/2, skaliert nach gewählter Tür!)
+        const frameCY = openH / 2 - doorOuterH / 2;
+        setSolidBox(solidFrameLeft, frameThick, doorOuterH, frameD, -(doorOuterW / 2 - frameThick / 2), frameCY, 0);
+        setSolidBox(solidFrameRight, frameThick, doorOuterH, frameD, doorOuterW / 2 - frameThick / 2, frameCY, 0);
+        setSolidBox(solidFrameTop, doorOuterW, frameThick, frameD, 0, openH / 2 - doorOuterH + frameThick / 2, 0);
+
+        const isCollision = calc.fitError === "collision" || calc.fitError === "wall" || calc.fitError === "tilt";
+        const isGapError = calc.fitError === "gap";
+        if (layerFrame) {
+          layerFrame.classList.toggle("is-collision", isCollision);
+          layerFrame.classList.toggle("is-gap-error", isGapError);
+        }
+        if (solidFrameRight) {
+          solidFrameRight.classList.toggle("is-collision", calc.tone === "red");
+        }
+
+        if (depthCallout && depthPill) {
+          depthCallout.style.setProperty("--depth-w", `${wallD.toFixed(1)}px`);
+          depthCallout.style.setProperty("--depth-x", `${(-(Math.max(openW, doorOuterW) / 2 + pillarW + 10)).toFixed(1)}px`);
+          depthPill.textContent = `${state.wall} mm`;
+        }
+
+        // EBENE 3: Echtes 3D-Türblatt (exakt nach gewählter Türblatt-Größe, bodenbündig über OKFF)
+        const leafW = Math.max(40, doorOuterW - frameThick * 2 + 2);
+        const leafH = Math.max(150, doorOuterH - frameThick - 1);
+        const leafCenterY = openH / 2 - leafH / 2 - 1;
+        if (leafPivot) {
+          leafPivot.style.setProperty("--leaf-w", `${leafW.toFixed(1)}px`);
+          leafPivot.style.setProperty("--leaf-h", `${leafH.toFixed(1)}px`);
+          leafPivot.style.setProperty("--leaf-x", `${(-leafW / 2).toFixed(1)}px`);
+          leafPivot.style.setProperty("--leaf-y", `${leafCenterY.toFixed(1)}px`);
+        }
+        setSolidBox(solidLeaf, leafW, leafH, leafD, 0, 0, 0);
+
+        // EBENE 4: Dynamisches Laser-Messgitter & Callouts
+        const refMaxW = Math.max(totalWallW, doorOuterW + 24);
+        const refMaxH = Math.max(openH, doorOuterH);
+        const svgW = Math.max(300, Math.round(refMaxW + 128));
+        const svgH = Math.max(335, Math.round(refMaxH + lintelH + 74));
+        const cx = svgW / 2;
+        const cy = svgH / 2;
+        const openLeftX = +(cx - openW / 2).toFixed(1);
+        const openRightTopX = +(cx + openW / 2 - tiltPx).toFixed(1);
+        const openTopY = +(cy - openH / 2).toFixed(1);
+        const openBotY = +(cy + openH / 2).toFixed(1);
+        const laserBarY = +(openTopY + 10).toFixed(1);
+
+        if (laserSvg) {
+          laserSvg.setAttribute("viewBox", `0 0 ${svgW} ${svgH}`);
+          laserSvg.style.width = `${svgW}px`;
+          laserSvg.style.height = `${svgH}px`;
+          const fGreen = laserSvg.querySelector("#dm3dGreenGlow");
+          const fTone = laserSvg.querySelector("#dm3dToneGlow");
+          if (fGreen) { fGreen.setAttribute("width", String(svgW)); fGreen.setAttribute("height", String(svgH)); }
+          if (fTone) { fTone.setAttribute("width", String(svgW)); fTone.setAttribute("height", String(svgH)); }
+        }
+        if (scanBeam) {
+          scanBeam.setAttribute("x1", String(openLeftX));
+          scanBeam.setAttribute("x2", String(openRightTopX));
+          scanBeam.setAttribute("y1", String(openTopY + 8));
+          scanBeam.setAttribute("y2", String(openTopY + 8));
+          scanBeam.style.setProperty("--scan-dist", `${Math.round(openH - 18)}px`);
+        }
+        if (laserHeight) {
+          laserHeight.setAttribute("x1", String(cx));
+          laserHeight.setAttribute("x2", String(cx));
+          laserHeight.setAttribute("y1", String(openTopY));
+          laserHeight.setAttribute("y2", String(openBotY));
+        }
+        if (laserWidth) {
+          laserWidth.setAttribute("x1", String(openLeftX));
+          laserWidth.setAttribute("x2", String(openRightTopX));
+          laserWidth.setAttribute("y1", String(laserBarY));
+          laserWidth.setAttribute("y2", String(laserBarY));
+        }
+        if (laserLeftDot) {
+          laserLeftDot.setAttribute("cx", String(openLeftX));
+          laserLeftDot.setAttribute("cy", String(laserBarY));
+        }
+        if (pinchTarget) {
+          pinchTarget.setAttribute("transform", `translate(${openRightTopX}, ${laserBarY})`);
+        }
+        if (widthPillGroup) {
+          const midW = +((openLeftX + openRightTopX) / 2).toFixed(1);
+          widthPillGroup.setAttribute("transform", `translate(${midW}, ${(openTopY - lintelH - 11).toFixed(1)})`);
+        }
+        if (tiltBadgeGroup && svgTilt) {
+          svgTilt.textContent = `∠ ${state.tilt} mm`;
+          tiltBadgeGroup.setAttribute("transform", `translate(${(cx + openW / 2 + pillarW + 18).toFixed(1)}, ${(openTopY + 12).toFixed(1)})`);
+          tiltBadgeGroup.setAttribute("opacity", state.tilt > 0 ? "1" : "0");
+        }
+        if (heightPillGroup) {
+          heightPillGroup.setAttribute("transform", `translate(${(cx + Math.max(openW, doorOuterW) / 2 + pillarW + 22).toFixed(1)}, ${cy.toFixed(1)})`);
+        }
+        if (wsPillGroup) {
+          wsPillGroup.setAttribute("transform", `translate(${(cx - Math.max(openW, doorOuterW) / 2 - pillarW - 20).toFixed(1)}, ${cy.toFixed(1)})`);
+        }
+        if (okffLine) {
+          okffLine.setAttribute("x1", String(Math.max(12, Math.round(cx - refMaxW / 2 - 22))));
+          okffLine.setAttribute("x2", String(Math.min(svgW - 12, Math.round(cx + refMaxW / 2 + 22))));
+          okffLine.setAttribute("y1", String(openBotY));
+          okffLine.setAttribute("y2", String(openBotY));
+        }
+        if (okffDotL) {
+          okffDotL.setAttribute("cx", String(Math.max(14, Math.round(cx - refMaxW / 2 - 20))));
+          okffDotL.setAttribute("cy", String(openBotY));
+        }
+        if (okffDotR) {
+          okffDotR.setAttribute("cx", String(Math.min(svgW - 14, Math.round(cx + refMaxW / 2 + 20))));
+          okffDotR.setAttribute("cy", String(openBotY));
+        }
+        if (okffPillGroup) {
+          okffPillGroup.setAttribute("transform", `translate(${Math.round(cx - refMaxW / 2 + 24)}, ${(openBotY + 18).toFixed(1)})`);
+        }
+
+        // 2. HUD, 4-Farben-Ampel & Telemetrie aktualisieren
+        if (svgMo) svgMo.textContent = `${calc.effB} mm`;
+        if (svgWs) svgWs.textContent = `${state.wall} mm`;
+        if (svgHeight) svgHeight.textContent = `${state.height} mm`;
+
+        if (modeBadge) modeBadge.textContent = calc.badgeText;
+        if (ledRed) ledRed.classList.toggle("is-on", calc.tone === "red");
+        if (ledAmber) ledAmber.classList.toggle("is-on", calc.tone === "amber");
+        if (ledGreen) ledGreen.classList.toggle("is-on", calc.tone === "green");
+        if (ledBlue) ledBlue.classList.toggle("is-on", calc.tone === "blue");
+        if (ampelTitle) ampelTitle.textContent = calc.ampelTitle;
+        if (ampelSub) ampelSub.textContent = calc.ampelSub;
+        if (autofixBtn) autofixBtn.classList.toggle("is-hidden", !calc.showAutoFix);
+
+        const suffix = state.mode === "auto" ? " (Auto)" : " (Manuell)";
+        if (lblBr) lblBr.textContent = (calc.isCustom ? "Sonder-BRM" : "Baurichtmaß") + suffix;
+        if (lblZf) lblZf.textContent = (calc.isCustom ? "Sonder-Falz" : "Zargenfalz") + suffix;
+        if (lblTb) lblTb.textContent = (calc.isCustom ? "Sonder-Blatt" : "Türblatt") + suffix;
+        if (lblWs) lblWs.textContent = "Wandstärke" + suffix;
+
+        if (valBr) valBr.textContent = `${calc.brW} × ${calc.brH} mm`;
+        if (valZf) valZf.textContent = `${calc.zfW} × ${calc.zfH} mm`;
+        if (valTb) valTb.textContent = `${calc.tbW} × ${calc.tbH} mm`;
+        if (valWs) valWs.textContent = calc.wsLabel;
+        if (valDev) valDev.textContent = calc.devLabel;
+
+        // Eingabefelder & Schieflage-Slider synchronisieren
+        if (syncInputs) {
+          if (inputWidth && Number(inputWidth.value) !== state.width) inputWidth.value = String(state.width);
+          if (inputHeight && Number(inputHeight.value) !== state.height) inputHeight.value = String(state.height);
+          if (inputWall && Number(inputWall.value) !== state.wall) inputWall.value = String(state.wall);
+          if (inputManTbW && Number(inputManTbW.value) !== state.manTbW) inputManTbW.value = String(state.manTbW);
+          if (inputManTbH && Number(inputManTbH.value) !== state.manTbH) inputManTbH.value = String(state.manTbH);
+          if (inputManWs && Number(inputManWs.value) !== state.manWs) inputManWs.value = String(state.manWs);
+        }
+        if (tiltSlider) {
+          if (Number(tiltSlider.value) !== state.tilt) tiltSlider.value = String(state.tilt);
+          tiltSlider.style.setProperty("--slider-pct", `${((state.tilt / 24) * 100).toFixed(1)}%`);
+          tiltSlider.setAttribute("data-tone", calc.tone);
+        }
+        if (tiltReadout) {
+          tiltReadout.textContent = `${state.tilt} mm`;
+          tiltReadout.setAttribute("data-tone", calc.tone);
+        }
+
+        // Schritt 2 & Schritt 3 live mit den aktuellen Maßen synchronisieren
+        const activeAmpelMode = host.querySelector("[data-ampel-test].is-active")?.getAttribute("data-ampel-test") || "live";
+        if (activeAmpelMode === "live") {
+          renderTab2FromCalc(calc, state);
+        }
+        if (pdfLiveBr) pdfLiveBr.textContent = `${calc.brW} × ${calc.brH} mm`;
+        if (pdfLiveWs) pdfLiveWs.textContent = `${calc.doorWs} mm`;
+        if (pdfLiveType) pdfLiveType.textContent = calc.isCustom ? "Sonder" : "DIN";
+        if (pdfStamp) pdfStamp.textContent = calc.isCustom ? "✓ SONDERMASS GEPRÜFT" : "✓ DIN 18101 GEPRÜFT";
+        if (pdfMatchHead) {
+          pdfMatchHead.textContent = calc.isCustom
+            ? `✓ Sondermaß ${calc.brW} × ${calc.brH} mm im Angebot bestätigt`
+            : `✓ 12 Zargen & Türblätter abgeglichen`;
+        }
+        if (pdfMatchSub) {
+          pdfMatchSub.textContent = `Wandstärke ${calc.wsLabel} · 0 Maßabweichungen · Alle DIN-Richtungen korrekt`;
+        }
+      };
+
+      const clearPresetHighlight = () => {
+        presets.forEach((b) => b.classList.remove("is-active"));
+      };
+
+      // Szenario-Presets (immer Auto-Modus + füllen Wandmaße & Schieflage aus)
+      presets.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          presets.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          const key = btn.getAttribute("data-dm-preset");
+          const p = DM_PRESETS[key] || DM_PRESETS.standard;
+          applyDoor3dState({ ...state, ...p }, true);
+        });
+      });
+
+      // 2-Wege-Modus-Umschalter: Auto-Berechnung vs. Türmaß manuell
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextMode = btn.getAttribute("data-dm-mode");
+          if (nextMode === state.mode) return;
+          clearPresetHighlight();
+          if (nextMode === "manual" && lastCalc) {
+            // Beim Wechsel in den Manuell-Modus aktuell berechnete Tür als Startwert übernehmen
+            applyDoor3dState(
+              {
+                ...state,
+                mode: "manual",
+                manTbW: lastCalc.tbW,
+                manTbH: lastCalc.tbH,
+                manWs: lastCalc.doorWs
+              },
+              true
+            );
+          } else {
+            applyDoor3dState({ ...state, mode: "auto" }, true);
+          }
+        });
+      });
+
+      // 1-Klick-Button im roten Manuell-HUD: „Passende Tür automatisch wählen“
+      if (autofixBtn) {
+        autofixBtn.addEventListener("click", () => {
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, mode: "auto" }, true);
+        });
+      }
+
+      // DIN-Schnellwahl-Chips im Manuell-Modus
+      dinWChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, mode: "manual", manTbW: Number(chip.getAttribute("data-man-tbw")) }, true);
+        });
+      });
+      dinHChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, mode: "manual", manTbH: Number(chip.getAttribute("data-man-tbh")) }, true);
+        });
+      });
+
+      // Freie Wandmaß- & Manuell-Türmaß-Eingabefelder
+      const bindDimInput = (el, key, min, max, forceManual = false) => {
+        if (!el) return;
+        const onChange = (commitClamp) => {
+          const parsed = Number(el.value);
+          if (!Number.isFinite(parsed)) return;
+          if (!commitClamp && (parsed < min || parsed > max)) return;
+          clearPresetHighlight();
+          applyDoor3dState(
+            {
+              ...state,
+              mode: forceManual ? "manual" : state.mode,
+              [key]: clampVal(parsed, min, max)
+            },
+            commitClamp
+          );
+        };
+        el.addEventListener("input", () => onChange(false));
+        el.addEventListener("change", () => onChange(true));
+      };
+      bindDimInput(inputWidth, "width", 600, 1300);
+      bindDimInput(inputHeight, "height", 1800, 2300);
+      bindDimInput(inputWall, "wall", 80, 360);
+      bindDimInput(inputManTbW, "manTbW", 550, 1300, true);
+      bindDimInput(inputManTbH, "manTbH", 1750, 2300, true);
+      bindDimInput(inputManWs, "manWs", 80, 360, true);
+
+      nudgers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const field = btn.getAttribute("data-dm-nudge");
+          const delta = Number(btn.getAttribute("data-delta") || "0");
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, [field]: (state[field] || 0) + delta }, true);
+        });
+      });
+
+      manNudgers.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const field = btn.getAttribute("data-dm-man-nudge");
+          const delta = Number(btn.getAttribute("data-delta") || "0");
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, mode: "manual", [field]: (state[field] || 0) + delta }, true);
+        });
+      });
+
+      // Schieflage-Slider (0 bis 24 mm)
+      if (tiltSlider) {
+        tiltSlider.addEventListener("input", () => {
+          clearPresetHighlight();
+          applyDoor3dState({ ...state, tilt: Number(tiltSlider.value) }, false);
+        });
+      }
+
+      // Explosions-Ansicht Toggle & Reset-Hilfsfunktion
+      const DEFAULT_ORBIT_Y = -20;
+      const DEFAULT_ORBIT_X = 8;
+      let targetOrbitY = DEFAULT_ORBIT_Y;
+      let targetOrbitX = DEFAULT_ORBIT_X;
+      let smoothOrbitY = DEFAULT_ORBIT_Y;
+      let smoothOrbitX = DEFAULT_ORBIT_X;
+
+      const setExplodedState = (exploded) => {
+        isExploded = Boolean(exploded);
+        stage?.classList.toggle("is-exploded", isExploded);
+        explodeBtn?.classList.toggle("is-active", isExploded);
+        explodeBtn?.setAttribute("aria-pressed", isExploded ? "true" : "false");
+        if (explodeLabel) {
+          explodeLabel.textContent = isExploded
+            ? "Einbau-Ansicht schließen"
+            : "3D-Schichten aufklappen";
+        }
+      };
+
+      if (explodeBtn && stage) {
+        explodeBtn.addEventListener("click", () => {
+          setExplodedState(!isExploded);
+          const normY = (((targetOrbitY + 180) % 360) + 360) % 360 - 180;
+          if (isExploded && Math.abs(normY) < 12) {
+            targetOrbitY -= 26;
+          }
+        });
+      }
+
+      // Button „Ansicht zurücksetzen“: setzt ausschließlich Kamera + Explosions-Status zurück
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          targetOrbitY = DEFAULT_ORBIT_Y;
+          targetOrbitX = DEFAULT_ORBIT_X;
+          setExplodedState(false);
+        });
+      }
+
+      // Button „Werte zurücksetzen“: setzt alle Eingaben auf DIN-Standard (Auto, 885x2005, 145mm, 0mm)
+      if (resetValuesBtn) {
+        resetValuesBtn.addEventListener("click", () => {
+          presets.forEach((b) => {
+            b.classList.toggle("is-active", b.getAttribute("data-dm-preset") === "standard");
+          });
+          applyDoor3dState(
+            {
+              mode: "auto",
+              width: 885,
+              height: 2005,
+              wall: 145,
+              tilt: 0,
+              manTbW: 860,
+              manTbH: 1985,
+              manWs: 145
+            },
+            true
+          );
+        });
+      }
+
+      // Echte 360°-Orbit-Steuerung (linke Maustaste ziehen & Touch-Drag)
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let startOrbitY = DEFAULT_ORBIT_Y;
+      let startOrbitX = DEFAULT_ORBIT_X;
+      let activePointerId = null;
+      let rafId = 0;
+
+      const onPointerDown = (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target && e.target.closest("button")) return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startOrbitY = targetOrbitY;
+        startOrbitX = targetOrbitX;
+        viewport?.classList.add("is-dragging");
+        orbitHint?.classList.add("is-faded");
+        try {
+          viewport?.setPointerCapture(e.pointerId);
+        } catch {}
+      };
+
+      const onPointerMove = (e) => {
+        if (!stage) return;
+        const rect = stage.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          stage.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+          stage.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+        }
+
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        targetOrbitY = startOrbitY + dx * 0.48;
+        targetOrbitX = Math.max(-55, Math.min(55, startOrbitX - dy * 0.38));
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        isDragging = false;
+        activePointerId = null;
+        viewport?.classList.remove("is-dragging");
+        try {
+          viewport?.releasePointerCapture(e.pointerId);
+        } catch {}
+      };
+
+      if (viewport) {
+        viewport.addEventListener("pointerdown", onPointerDown);
+        viewport.addEventListener("pointermove", onPointerMove);
+        viewport.addEventListener("pointerup", onPointerUp);
+        viewport.addEventListener("pointercancel", onPointerUp);
+      }
+
+      const tickOrbit = () => {
+        if (!rig || !document.body.contains(stage)) return;
+        const ease = prefersReducedMotion ? 1 : 0.16;
+        smoothOrbitY += (targetOrbitY - smoothOrbitY) * ease;
+        smoothOrbitX += (targetOrbitX - smoothOrbitX) * ease;
+        rig.style.setProperty("--orbit-x", `${smoothOrbitX.toFixed(2)}deg`);
+        rig.style.setProperty("--orbit-y", `${smoothOrbitY.toFixed(2)}deg`);
+        rafId = requestAnimationFrame(tickOrbit);
+      };
+      rafId = requestAnimationFrame(tickOrbit);
+
+      // 3-SCHRITTE-WORKFLOW & ANIMIERTE HANDWERKER-STRICHMÄNNCHEN-STORY
+      let currentStep = 1;
+      let travelTimer = null;
+
+      const switchDoorStep = (targetStep) => {
+        const nextStep = Number(targetStep);
+        if (![1, 2, 3].includes(nextStep)) return;
+        const prevStep = currentStep;
+        currentStep = nextStep;
+
+        if (travelTimer) {
+          clearTimeout(travelTimer);
+          travelTimer = null;
+        }
+
+        // Stepper-Buttons & Fortschrittspfad aktualisieren
+        stepBtns.forEach((btn) => {
+          const s = Number(btn.getAttribute("data-dm-step"));
+          const active = s === nextStep;
+          btn.classList.toggle("is-active", active);
+          btn.classList.toggle("is-done", s < nextStep);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        if (stepperProgress) {
+          const pct = nextStep === 1 ? 16 : nextStep === 2 ? 56 : 100;
+          stepperProgress.style.width = `${pct}%`;
+        }
+
+        // Zugehörige Ansicht umschalten
+        const targetId =
+          nextStep === 1 ? "dm-tab-aufmass" : nextStep === 2 ? "dm-tab-ampel" : "dm-tab-pdf";
+        dmViews.forEach((v) => v.classList.toggle("is-active", v.id === targetId));
+
+        if (!workflowHeader) return;
+
+        // Story-Übergangsanimation (Transporter fährt Baustelle <-> Büro!)
+        const needsDriveToOffice = prevStep === 1 && (nextStep === 2 || nextStep === 3);
+        const needsDriveToSite = (prevStep === 2 || prevStep === 3) && nextStep === 1;
+
+        workflowHeader.classList.remove("is-driving-to-office", "is-driving-to-site", "is-mail-playing");
+
+        if (!prefersReducedMotion && needsDriveToOffice) {
+          workflowHeader.setAttribute("data-step", String(nextStep));
+          workflowHeader.classList.add("is-driving-to-office");
+          travelTimer = setTimeout(() => {
+            workflowHeader.classList.remove("is-driving-to-office");
+            if (nextStep === 3) {
+              // Post-Flug direkt nach Ankunft im Büro abspielen
+              void workflowHeader.offsetWidth;
+              workflowHeader.classList.add("is-mail-playing");
+            }
+          }, 1050);
+        } else if (!prefersReducedMotion && needsDriveToSite) {
+          workflowHeader.setAttribute("data-step", "1");
+          workflowHeader.classList.add("is-driving-to-site");
+          travelTimer = setTimeout(() => {
+            workflowHeader.classList.remove("is-driving-to-site");
+          }, 1050);
+        } else {
+          workflowHeader.setAttribute("data-step", String(nextStep));
+          if (nextStep === 3 && !prefersReducedMotion) {
+            void workflowHeader.offsetWidth;
+            workflowHeader.classList.add("is-mail-playing");
+          }
+        }
+      };
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchDoorStep(btn.getAttribute("data-dm-step"));
+        });
+      });
+
+      gotoBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchDoorStep(btn.getAttribute("data-dm-goto"));
+          workflowHeader?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      activeModalCleanup = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (travelTimer) clearTimeout(travelTimer);
+        if (viewport) {
+          viewport.removeEventListener("pointerdown", onPointerDown);
+          viewport.removeEventListener("pointermove", onPointerMove);
+          viewport.removeEventListener("pointerup", onPointerUp);
+          viewport.removeEventListener("pointercancel", onPointerUp);
+        }
+      };
+
+      // Tab 2: Ampel-Szenario-Chips (inkl. Live-Übernahme aus Schritt 1 + alle 4 Zustände)
       ampelButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           ampelButtons.forEach((b) => b.classList.remove("is-active"));
           btn.classList.add("is-active");
           const mode = btn.getAttribute("data-ampel-test");
 
-          if (redLight) redLight.classList.remove("is-on");
-          if (yellowLight) yellowLight.classList.remove("is-on");
-          if (greenLight) greenLight.classList.remove("is-on");
-
-          if (mode === "green") {
-            if (greenLight) greenLight.classList.add("is-on");
-            if (ampelBadge) {
-              ampelBadge.className = "ampel-status-badge ampel-status-badge--green";
-              ampelBadge.innerHTML = "<span>●</span> <span>DIN 18101 KONFORM · FREIGABE ERTEILT</span>";
-            }
-            if (ampelText) {
-              ampelText.textContent =
-                "Die gemessene Maueröffnung (885 mm) liegt optimal im zulässigen Toleranzfenster nach DIN 18101 (+0 bis +15 mm). Die Standard-Umfassungszarge kann ohne Stemmarbeiten montiert werden.";
-            }
+          if (mode === "live") {
+            renderTab2FromCalc(lastCalc, state);
+          } else if (mode === "green") {
+            const p = { ...state, ...DM_PRESETS.standard };
+            renderTab2FromCalc(computeDoorNorms(p), p);
+          } else if (mode === "blue") {
+            const p = { ...state, ...DM_PRESETS.sondermass };
+            renderTab2FromCalc(computeDoorNorms(p), p);
           } else if (mode === "yellow") {
-            if (yellowLight) yellowLight.classList.add("is-on");
-            if (ampelBadge) {
-              ampelBadge.className = "ampel-status-badge ampel-status-badge--yellow";
-              ampelBadge.innerHTML = "<span>▲</span> <span>GRENZBEREICH · ERHÖHTER FUGENABSTAND</span>";
-            }
-            if (ampelText) {
-              ampelText.textContent =
-                "Maueröffnung 897 mm liegt am oberen Grenzwert (+22 mm). Zarge kann noch montiert werden, benötigt jedoch vergrößertes Dichtungsband zur Schall- und Wärmedämmung.";
-            }
+            const p = { ...state, mode: "auto", width: 890, height: 2010, wall: 165, tilt: 8 };
+            renderTab2FromCalc(computeDoorNorms(p), p);
           } else if (mode === "red") {
-            if (redLight) redLight.classList.add("is-on");
-            if (ampelBadge) {
-              ampelBadge.className = "ampel-status-badge ampel-status-badge--red";
-              ampelBadge.innerHTML = "<span>✕</span> <span>UNZULÄSSIGE ABWEICHUNG · SONDERMASS NÖTIG</span>";
-            }
-            if (ampelText) {
-              ampelText.textContent =
-                "Achtung: Maueröffnung 920 mm überschreitet Standard DIN 18101 um +45 mm! Standardzarge deckt die Wandöffnung nicht ab – Mauerwerk beiputzen oder Sonderzarge bestellen.";
-            }
+            const p = { ...state, ...DM_PRESETS.alarm };
+            renderTab2FromCalc(computeDoorNorms(p), p);
           }
         });
       });
+
+      // Initialen Zustand setzen (Auto-Modus, DIN Standard 885x2005, 145mm, 0mm)
+      applyDoor3dState({ ...state, ...DM_PRESETS.standard }, true);
+      if (stepperProgress) stepperProgress.style.width = "16%";
     }
 
     // 3. TaskPulse Interaktionen
@@ -2040,6 +3773,11 @@ Projektleitung</div>
     const proj = projectsData.find((p) => p.id === projectId);
     if (!proj || !modal || !modalContentHost) return;
 
+    if (typeof activeModalCleanup === "function") {
+      activeModalCleanup();
+      activeModalCleanup = null;
+    }
+
     // 5. Tool (WeDoIst Pop-up-Faltblatt): Minimaler Header oben, sofort voller Fokus auf die interaktive Demo, Details erst unten
     if (proj.id === "wedoist-popup") {
       const beforePoints = (proj.beforeAfter?.before?.points || [])
@@ -2182,6 +3920,8 @@ Projektleitung</div>
       )
       .join("");
 
+    const isDoorHeroFirst = proj.id === "doormeasure-pro";
+
     modalContentHost.innerHTML = `
       <!-- Header -->
       <div class="modal-header-block">
@@ -2195,16 +3935,26 @@ Projektleitung</div>
           <span class="project-platform-tag">${proj.platformBadge || ""}</span>
         </div>
         <h3 id="modal-project-title" class="modal-project-title">${proj.title}</h3>
-        <p class="modal-project-subtitle">${proj.subtitle}</p>
+        ${isDoorHeroFirst ? "" : `<p class="modal-project-subtitle">${proj.subtitle}</p>`}
       </div>
 
-      <!-- Impact-Kennzahlen (Sofort ins Auge springend) -->
+      ${
+        isDoorHeroFirst
+          ? `<!-- 3D-CAD Hero-Cockpit direkt oben -->
+      ${showcaseHtml}
+
+      <!-- Impact-Kennzahlen im Detailbereich darunter -->
+      <div class="modal-metrics-grid modal-metrics-grid--below">
+        ${metricsHtml}
+      </div>`
+          : `<!-- Impact-Kennzahlen (Sofort ins Auge springend) -->
       <div class="modal-metrics-grid">
         ${metricsHtml}
       </div>
 
       <!-- Interaktives Software-Showcase (Mit Animationen & Live-Mockup) -->
-      ${showcaseHtml}
+      ${showcaseHtml}`
+      }
 
       <!-- Vorher vs. Nachher (Visueller Kontrast statt Textwand) -->
       <div class="modal-compare-grid">
@@ -2260,6 +4010,10 @@ Projektleitung</div>
   }
 
   function closeProjectModal() {
+    if (typeof activeModalCleanup === "function") {
+      activeModalCleanup();
+      activeModalCleanup = null;
+    }
     if (!modal) return;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");

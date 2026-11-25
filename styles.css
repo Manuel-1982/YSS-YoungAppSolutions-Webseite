@@ -1378,37 +1378,143 @@ h1, h2, h3, h4 {
   align-items: center;
 }
 
-/* Mini Stage 1: DoorMeasure */
-.mini-door-blueprint {
-  background: #0D1E30;
-  border: 1px solid #1E3E64;
-  border-radius: 8px;
-  padding: 0.4rem;
+/* Mini Stage 1: DoorMeasure Pro 3D-Isometrie */
+.project-card--door3d .project-card__stage-hover {
+  background: linear-gradient(180deg, rgba(6, 17, 28, 0.04) 0%, rgba(6, 17, 28, 0.56) 100%);
+  backdrop-filter: none;
+  align-items: flex-end;
+  padding-bottom: 0.8rem;
+}
+
+.card-stage--door3d {
+  background:
+    radial-gradient(circle at 20% 22%, rgba(52, 211, 153, 0.14) 0%, transparent 52%),
+    radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+    linear-gradient(160deg, #071320 0%, #0b1c2e 100%);
+}
+
+.card-stage__content--door3d {
+  display: grid;
+  grid-template-columns: 158px 1fr;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.65rem 1.05rem;
+  position: relative;
+}
+
+.mini-door3d-scene {
+  position: relative;
+  height: 146px;
+  perspective: 540px;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
-.mini-door-svg {
-  width: 112px;
-  height: 86px;
+.mini-door3d-floor {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 150px;
+  height: 68px;
+  transform: translateX(-50%) rotateX(74deg);
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 28%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 28%, transparent 74%);
+  pointer-events: none;
 }
 
-.mini-door-stats {
+.mini-door3d-rig {
+  position: relative;
+  width: 140px;
+  height: 116px;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-13deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-door3d-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mini-door3d-layer--wall {
+  transform: translateZ(-14px);
+}
+
+.mini-door3d-layer--frame {
+  transform: translateZ(0px);
+  filter: drop-shadow(0 6px 10px rgba(2, 8, 16, 0.55));
+}
+
+.mini-door3d-layer--leaf {
+  transform-origin: 30% 54%;
+  transform: translateZ(14px) rotateY(-4deg);
+  filter: drop-shadow(0 8px 14px rgba(5, 10, 24, 0.5));
+}
+
+.mini-door3d-layer--laser {
+  transform: translateZ(24px);
+  filter: drop-shadow(0 0 6px rgba(52, 211, 153, 0.65));
+}
+
+.project-card--door3d:hover .mini-door3d-rig {
+  transform: rotateX(11deg) rotateY(-24deg) translateY(-2px);
+}
+
+.project-card--door3d:hover .mini-door3d-layer--wall {
+  transform: translateZ(-24px);
+}
+
+.project-card--door3d:hover .mini-door3d-layer--frame {
+  transform: translateZ(-2px);
+}
+
+.project-card--door3d:hover .mini-door3d-layer--leaf {
+  transform: translateZ(22px) rotateY(-14deg);
+}
+
+.project-card--door3d:hover .mini-door3d-layer--laser {
+  transform: translateZ(38px);
+}
+
+.mini-door3d-hud {
   display: flex;
   flex-direction: column;
-  gap: 0.38rem;
+  gap: 0.4rem;
   font-size: 0.76rem;
 }
 
-.mini-ampel-row {
+.mini-door3d-ampel {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  background: #0D1E30;
-  border: 1px solid #1E3E64;
-  padding: 0.28rem 0.55rem;
-  border-radius: 6px;
+  gap: 0.45rem;
+  background: rgba(8, 23, 38, 0.9);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
   width: fit-content;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35), 0 0 14px rgba(16, 185, 129, 0.16);
+}
+
+.mini-door3d-leds {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-door3d-status {
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #34D399;
 }
 
 .mini-ampel-dot {
@@ -2281,8 +2387,1726 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   DoorMeasure Pro Spezifische Mockup-Elemente
+   DoorMeasure Pro: Dominante 3-Schritte-Story, Echte 3D-Volumenkörper & 360°-Orbit
    ========================================================================== */
+.modal-showcase--door3d {
+  margin: 1rem 0 1.8rem;
+  border-color: #1c3b5e;
+  box-shadow: 0 22px 48px -12px rgba(5, 16, 28, 0.56);
+}
+
+.modal-showcase--door3d .mockup-live-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- 1. ANIMIERTE 3-SCHRITTE-WORKFLOW-BÜHNE MIT HANDWERKER-STRICHMÄNNCHEN --- */
+.dm-workflow-header {
+  --wf-tone: #34D399;
+  background: linear-gradient(180deg, #06101b 0%, #091829 100%);
+  border-bottom: 1px solid #1A3554;
+  padding: 0.75rem 1.05rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.dm-workflow-header[data-tone="amber"] { --wf-tone: #FBBF24; }
+.dm-workflow-header[data-tone="blue"] { --wf-tone: #38BDF8; }
+.dm-workflow-header[data-tone="red"] { --wf-tone: #F87171; }
+
+.dm-story-stage {
+  position: relative;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  background:
+    radial-gradient(circle at 14% 55%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 84% 50%, rgba(79, 70, 229, 0.16) 0%, transparent 42%),
+    #050e19;
+  overflow: hidden;
+  padding: 0.15rem 0.35rem;
+}
+
+.dm-story-svg {
+  width: 100%;
+  height: 98px;
+  display: block;
+}
+
+/* Schritt 1: Laser-Messung auf der Baustelle */
+.dm-story-worker-site {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.28s ease, transform 0.35s ease;
+}
+
+.dm-workflow-header[data-step="1"]:not(.is-driving-to-site):not(.is-driving-to-office) .dm-story-worker-site {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dm-story-laser-ray {
+  stroke: var(--wf-tone);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.dm-story-laser-ray--1 { animation: dmStoryRayPulse 1.8s ease-in-out infinite; }
+.dm-story-laser-ray--2 { stroke-opacity: 0.45; stroke-dasharray: 4, 3; animation: dmStoryRayPulse 1.8s ease-in-out 0.35s infinite; }
+.dm-story-laser-ray--3 { stroke-opacity: 0.45; stroke-dasharray: 4, 3; animation: dmStoryRayPulse 1.8s ease-in-out 0.7s infinite; }
+
+@keyframes dmStoryRayPulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.95; }
+}
+
+.dm-story-meas-dot {
+  fill: var(--wf-tone);
+  opacity: 0;
+}
+
+.dm-workflow-header[data-step="1"]:not(.is-driving-to-site) .dm-story-meas-dot--1 { animation: dmStoryDotBlink 1.8s ease-in-out infinite; }
+.dm-workflow-header[data-step="1"]:not(.is-driving-to-site) .dm-story-meas-dot--2 { animation: dmStoryDotBlink 1.8s ease-in-out 0.35s infinite; }
+.dm-workflow-header[data-step="1"]:not(.is-driving-to-site) .dm-story-meas-dot--3 { animation: dmStoryDotBlink 1.8s ease-in-out 0.7s infinite; }
+
+@keyframes dmStoryDotBlink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* Handwerker-Transporter Übergang (Baustelle <-> Büro) */
+.dm-story-van {
+  opacity: 0;
+  transform: translateX(150px);
+}
+
+.dm-van-wheel-spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dm-workflow-header.is-driving-to-office .dm-story-van {
+  opacity: 1;
+  animation: dmVanToOffice 1.05s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.dm-workflow-header.is-driving-to-site .dm-story-van {
+  opacity: 1;
+  animation: dmVanToSite 1.05s cubic-bezier(0.32, 0.05, 0.25, 1) forwards;
+}
+
+.dm-workflow-header.is-driving-to-office .dm-van-wheel-spokes,
+.dm-workflow-header.is-driving-to-site .dm-van-wheel-spokes {
+  animation: dmWheelSpin 0.28s linear infinite;
+}
+
+@keyframes dmVanToOffice {
+  0% { transform: translateX(135px); opacity: 0; }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { transform: translateX(462px); opacity: 0; }
+}
+
+@keyframes dmVanToSite {
+  0% { transform: translateX(555px) scaleX(-1); opacity: 0; }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { transform: translateX(225px) scaleX(-1); opacity: 0; }
+}
+
+@keyframes dmWheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Handwerker am Schreibtisch (aktiv in Schritt 2 & 3) */
+.dm-story-worker-desk {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.3s ease, transform 0.35s ease;
+}
+
+.dm-workflow-header[data-step="2"]:not(.is-driving-to-office) .dm-story-worker-desk,
+.dm-workflow-header[data-step="3"]:not(.is-driving-to-office) .dm-story-worker-desk {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.dm-workflow-header[data-step="2"]:not(.is-driving-to-office) .dm-story-desk-arm {
+  animation: dmDeskTyping 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+@keyframes dmDeskTyping {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+
+/* Schritt 2 Overlay: Norm-Check über dem Monitor */
+.dm-story-office-check {
+  opacity: 0;
+  transform: translateY(6px) scale(0.9);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm-workflow-header[data-step="2"]:not(.is-driving-to-office) .dm-story-office-check {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Schritt 3 Overlay: Post fliegt ein -> Dokument öffnet -> Scan -> Geprüft-Stempel */
+.dm-story-mail {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dm-workflow-header[data-step="3"]:not(.is-driving-to-office) .dm-story-mail {
+  opacity: 1;
+}
+
+.dm-story-envelope,
+.dm-story-doc,
+.dm-story-stamp {
+  opacity: 0;
+}
+
+/* Statischer Endzustand in Schritt 3 (auch für reduced-motion) */
+.dm-workflow-header[data-step="3"]:not(.is-driving-to-office):not(.is-mail-playing) .dm-story-doc,
+.dm-workflow-header[data-step="3"]:not(.is-driving-to-office):not(.is-mail-playing) .dm-story-stamp {
+  opacity: 1;
+}
+
+/* Animierte Post-Sequenz in Schritt 3 */
+.dm-workflow-header.is-mail-playing .dm-story-envelope {
+  animation: dmEnvelopeFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dm-workflow-header.is-mail-playing .dm-story-doc {
+  animation: dmDocAppear 0.4s ease 0.62s forwards;
+}
+
+.dm-workflow-header.is-mail-playing .dm-story-doc-scan {
+  animation: dmDocScan 0.72s ease-in-out 0.82s forwards;
+}
+
+.dm-workflow-header.is-mail-playing .dm-story-stamp {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dmStampPop 0.42s cubic-bezier(0.18, 1.35, 0.36, 1) 1.42s forwards;
+}
+
+@keyframes dmEnvelopeFly {
+  0% { transform: translate(96px, -24px) rotate(14deg) scale(0.85); opacity: 0; }
+  25% { opacity: 1; }
+  72% { transform: translate(0px, 0px) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(0px, 6px) scale(0.88); opacity: 0; }
+}
+
+@keyframes dmDocAppear {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dmDocScan {
+  0% { transform: translateY(0px); opacity: 1; }
+  50% { transform: translateY(31px); opacity: 1; }
+  100% { transform: translateY(0px); opacity: 0.25; }
+}
+
+@keyframes dmStampPop {
+  0% { opacity: 0; transform: scale(1.65) rotate(-8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* Dominante 3-Schritte-Stepper-Leiste */
+.dm-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.dm-stepper-track {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 50%;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.16);
+  transform: translateY(-50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.dm-stepper-progress {
+  height: 100%;
+  width: 16%;
+  background: linear-gradient(90deg, #38BDF8 0%, #6366F1 55%, #34D399 100%);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.65);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm-step-btn {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: 11px;
+  background: #0B1B2D;
+  border: 1.5px solid #1E3E64;
+  color: #94A3B8;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm-step-btn:hover {
+  border-color: #38BDF8;
+  background: #102640;
+  color: #E2E8F0;
+  transform: translateY(-1px);
+}
+
+.dm-step-btn.is-done {
+  border-color: rgba(52, 211, 153, 0.42);
+  color: #CBD5E1;
+}
+
+.dm-step-btn.is-active {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.28) 0%, rgba(16, 40, 68, 0.96) 100%);
+  border-color: #818CF8;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.38), 0 10px 24px rgba(5, 14, 28, 0.55);
+}
+
+.dm-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #7DD3FC;
+  font-size: 0.76rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.24s ease;
+}
+
+.dm-step-btn.is-done .dm-step-num {
+  background: rgba(52, 211, 153, 0.16);
+  border-color: rgba(52, 211, 153, 0.5);
+  color: #34D399;
+}
+
+.dm-step-btn.is-active .dm-step-num {
+  background: var(--yas-accent);
+  border-color: #A5B4FC;
+  color: #FFFFFF;
+  box-shadow: 0 0 14px rgba(79, 70, 229, 0.65);
+}
+
+.dm-step-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  min-width: 0;
+}
+
+.dm-step-copy strong {
+  font-size: 0.77rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: inherit;
+}
+
+.dm-step-copy small {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #7C94AE;
+  line-height: 1.2;
+}
+
+.dm-step-btn.is-active .dm-step-copy small {
+  color: #C7D2FE;
+}
+
+/* Weiter / Zurück-Footer unterhalb jedes Schritts */
+.dm-step-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.2rem;
+}
+
+.dm-step-footer--split {
+  justify-content: space-between;
+  margin-top: 1.15rem;
+}
+
+.dm-next-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.66rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid #818CF8;
+  background: linear-gradient(135deg, #4F46E5 0%, #3730A3 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.38);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm-next-step-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.52);
+  background: linear-gradient(135deg, #5B53F0 0%, #4338CA 100%);
+}
+
+.dm-prev-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid #23486F;
+  background: #0D1E30;
+  color: #CBD5E1;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dm-prev-step-btn:hover {
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+/* --- 2. PROPORTIONALE 3D-CAD-BÜHNE MIT ECHTEN 3D-KÖRPERN & 360°-ORBIT --- */
+.showcase-body--door3d {
+  padding: 1.05rem;
+}
+
+.dm3d-cockpit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dm3d-stage {
+  --dm-tone: #34D399;
+  --dm-tone-rgb: 52, 211, 153;
+  --dm-tone-bg: rgba(16, 185, 129, 0.14);
+  --mx: 22%;
+  --my: 18%;
+  --wall-depth: 27px;
+  --z-wall: 0px;
+  --z-frame: 0px;
+  --z-leaf: calc(var(--wall-depth) * 0.5 - 1px);
+  --z-laser: calc(var(--wall-depth) * 0.5 + 26px);
+  --leaf-open: -4deg;
+
+  position: relative;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  background: linear-gradient(165deg, #06101c 0%, #091829 52%, #071321 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 444px;
+  box-shadow:
+    inset 0 1px 0 rgba(125, 211, 252, 0.14),
+    inset 0 -30px 60px rgba(3, 9, 17, 0.72),
+    0 14px 36px rgba(2, 8, 16, 0.55);
+  transition: border-color 0.35s ease;
+}
+
+.dm3d-stage[data-tone="amber"] {
+  --dm-tone: #FBBF24;
+  --dm-tone-rgb: 251, 191, 36;
+  --dm-tone-bg: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+}
+
+/* Souveränes Technik-Cyan / Blau-Violett für Sondermaß (KEIN roter Fehler!) */
+.dm3d-stage[data-tone="blue"] {
+  --dm-tone: #38BDF8;
+  --dm-tone-rgb: 56, 189, 248;
+  --dm-tone-bg: rgba(56, 189, 248, 0.16);
+  border-color: rgba(56, 189, 248, 0.48);
+}
+
+.dm3d-stage[data-tone="red"] {
+  --dm-tone: #F87171;
+  --dm-tone-rgb: 248, 113, 113;
+  --dm-tone-bg: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.48);
+}
+
+/* Im Explosions-Modus fahren alle 4 Ebenen sauber entlang der lokalen Z-Achse auseinander */
+.dm3d-stage.is-exploded {
+  --z-wall: calc(-68px - var(--wall-depth) * 0.65);
+  --z-frame: -6px;
+  --z-leaf: calc(var(--wall-depth) * 0.5 + 62px);
+  --z-laser: calc(var(--wall-depth) * 0.5 + 122px);
+  --leaf-open: -22deg;
+}
+
+.dm3d-ambient-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 80% 18%, rgba(var(--dm-tone-rgb), 0.18) 0%, transparent 50%),
+    radial-gradient(circle at var(--mx) var(--my), rgba(var(--dm-tone-rgb), 0.12) 0%, transparent 40%);
+  transition: background 0.32s ease;
+}
+
+.dm3d-blueprint-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.36;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0.9) 25%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 48%, rgba(0, 0, 0, 0.9) 25%, transparent 82%);
+}
+
+/* Schwebende 3D-HUD-Zeile oben */
+.dm3d-hud-top {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  padding: 0.78rem 0.95rem 0;
+  pointer-events: none;
+}
+
+.dm3d-hud-tl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-pill);
+  background: rgba(6, 18, 32, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: #BAE6FD;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(2, 8, 16, 0.45);
+  pointer-events: auto;
+  transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.dm3d-stage.is-custom .dm3d-hud-tl {
+  border-color: rgba(var(--dm-tone-rgb), 0.55);
+  color: var(--dm-tone);
+}
+
+.dm3d-hud-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dm-tone);
+  box-shadow: 0 0 8px var(--dm-tone);
+}
+
+.dm3d-hud-tr {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.78rem;
+  border-radius: 12px;
+  background: rgba(6, 18, 32, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(var(--dm-tone-rgb), 0.5);
+  box-shadow:
+    0 12px 28px rgba(2, 8, 16, 0.62),
+    0 0 22px rgba(var(--dm-tone-rgb), 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: auto;
+}
+
+.dm3d-ampel-leds {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  padding: 4px 5px;
+  border-radius: 99px;
+  background: #040b13;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dm3d-led {
+  width: 8.5px;
+  height: 8.5px;
+  border-radius: 50%;
+  opacity: 0.22;
+  transition: opacity 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dm3d-led--red { background: #EF4444; }
+.dm3d-led--amber { background: #F59E0B; }
+.dm3d-led--green { background: #10B981; }
+.dm3d-led--blue { background: #38BDF8; }
+.dm3d-led.is-on { opacity: 1; transform: scale(1.12); }
+.dm3d-led--red.is-on { box-shadow: 0 0 10px #EF4444, 0 0 18px rgba(239, 68, 68, 0.75); }
+.dm3d-led--amber.is-on { box-shadow: 0 0 10px #F59E0B, 0 0 18px rgba(245, 158, 11, 0.75); }
+.dm3d-led--green.is-on { box-shadow: 0 0 10px #10B981, 0 0 18px rgba(16, 185, 129, 0.75); }
+.dm3d-led--blue.is-on { box-shadow: 0 0 10px #38BDF8, 0 0 18px rgba(56, 189, 248, 0.8); }
+
+.dm3d-ampel-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+
+.dm3d-autofix-btn {
+  margin-top: 0.28rem;
+  align-self: flex-start;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22) 0%, rgba(79, 70, 229, 0.34) 100%);
+  color: #E0F2FE;
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 0.24rem 0.58rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dm3d-autofix-btn:hover {
+  background: linear-gradient(135deg, #0284C7 0%, #4F46E5 100%);
+  border-color: #7DD3FC;
+  color: #FFFFFF;
+}
+
+.dm3d-autofix-btn.is-hidden {
+  display: none;
+}
+
+.dm3d-ampel-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--dm-tone);
+  line-height: 1.15;
+}
+
+.dm3d-ampel-sub {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #CBD5E1;
+  line-height: 1.2;
+}
+
+/* 3D-Orbit-Viewport (großzügige vertikale Höhe für schlanke 1:2,26 Tür!) */
+.dm3d-viewport {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  min-height: 348px;
+  perspective: 1120px;
+  perspective-origin: 50% 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 1rem 2.15rem;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.dm3d-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+/* Subtiler Orbit-Hinweis & Ansicht zurücksetzen */
+.dm3d-orbit-bar {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.55rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.dm3d-orbit-hint {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #94A3B8;
+  background: rgba(6, 18, 32, 0.76);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 99px;
+  padding: 0.22rem 0.62rem;
+  transition: opacity 0.45s ease;
+}
+
+.dm3d-orbit-hint.is-faded {
+  opacity: 0.45;
+}
+
+.dm3d-orbit-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.dm3d-reset-view-btn {
+  pointer-events: auto;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(7, 20, 36, 0.84);
+  color: #BAE6FD;
+  font-family: inherit;
+  font-size: 0.67rem;
+  font-weight: 700;
+  padding: 0.24rem 0.64rem;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dm3d-reset-view-btn:hover {
+  background: #133150;
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+/* 3D-Rig (trägt freie 360°-Orbit-Rotation) */
+.dm3d-rig {
+  --orbit-x: 8deg;
+  --orbit-y: -20deg;
+  --rig-scale: 1;
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform:
+    scale(var(--rig-scale))
+    rotateX(var(--orbit-x))
+    rotateY(var(--orbit-y));
+  will-change: transform;
+}
+
+/* Bodenraster im echten 3D-Raum auf OKFF-Ebene */
+.dm3d-floor-plane {
+  --floor-y: 125px;
+  position: absolute;
+  left: -195px;
+  top: calc(var(--floor-y) - 165px);
+  width: 390px;
+  height: 330px;
+  transform: rotateX(90deg);
+  transform-style: preserve-3d;
+  background-image:
+    linear-gradient(rgba(var(--dm-tone-rgb), 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.2) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 50%, #000 28%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 28%, transparent 72%);
+  pointer-events: none;
+}
+
+.dm3d-floor-plane::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 90px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, rgba(var(--dm-tone-rgb), 0.22) 0%, transparent 70%);
+}
+
+/* Die 4 Ebenen auf lokaler Z-Achse */
+.dm3d-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm3d-layer--wall { transform: translateZ(var(--z-wall)); }
+.dm3d-layer--frame { transform: translateZ(var(--z-frame)); }
+.dm3d-layer--leaf { transform: translateZ(var(--z-leaf)); }
+.dm3d-layer--laser { transform: translateZ(var(--z-laser)); }
+
+/* Ebenen-Tags im aufgeklappten Explosions-Modus */
+.dm3d-layer-tag {
+  position: absolute;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.16rem 0.46rem;
+  border-radius: 4px;
+  background: rgba(6, 18, 32, 0.92);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  color: #7DD3FC;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.32s ease;
+}
+
+.dm3d-layer--wall .dm3d-layer-tag { left: 72px; top: -168px; }
+.dm3d-layer--frame .dm3d-layer-tag { left: -46px; top: 138px; }
+.dm3d-layer--leaf .dm3d-layer-tag { left: -40px; top: 82px; border-color: rgba(165, 180, 252, 0.5); color: #C7D2FE; }
+.dm3d-layer--laser .dm3d-layer-tag { left: 66px; top: 138px; border-color: rgba(var(--dm-tone-rgb), 0.55); color: var(--dm-tone); }
+
+.dm3d-stage.is-exploded .dm3d-layer-tag {
+  opacity: 1;
+}
+
+/* --- ECHTE 3D-VOLUMENKÖRPER (CSS 3D-BOXEN MIT 6 FLÄCHEN) --- */
+.dm3d-solid {
+  --w: 40px;
+  --h: 200px;
+  --d: 26px;
+  --cx: 0px;
+  --cy: 0px;
+  --cz: 0px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+  transform: translate3d(
+    calc(var(--cx) - var(--w) / 2),
+    calc(var(--cy) - var(--h) / 2),
+    var(--cz)
+  );
+}
+
+.dm3d-face {
+  position: absolute;
+  left: 0;
+  top: 0;
+  backface-visibility: visible;
+}
+
+.dm3d-face--front {
+  width: var(--w);
+  height: var(--h);
+  transform: translateZ(calc(var(--d) / 2));
+}
+
+.dm3d-face--back {
+  width: var(--w);
+  height: var(--h);
+  transform: rotateY(180deg) translateZ(calc(var(--d) / 2));
+}
+
+.dm3d-face--right {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  transform: rotateY(90deg) translateZ(calc(var(--w) / 2));
+}
+
+.dm3d-face--left {
+  width: var(--d);
+  height: var(--h);
+  left: calc((var(--w) - var(--d)) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+
+.dm3d-face--top {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+
+.dm3d-face--bottom {
+  width: var(--w);
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+}
+
+/* Ebene 1: Rohbau-Mauerwerk-Material */
+.dm3d-wall-tex {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(56, 189, 248, 0.14) 0px,
+      rgba(56, 189, 248, 0.14) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    linear-gradient(155deg, #0E2640 0%, #08182B 100%);
+  border: 1px solid #2A5785;
+}
+
+.dm3d-wall-side {
+  background: linear-gradient(180deg, #0A1D33 0%, #061221 100%);
+  border: 1px solid #20466D;
+}
+
+.dm3d-wall-reveal {
+  background: linear-gradient(90deg, #163A5F 0%, #0D2743 50%, #163A5F 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.dm3d-face--svg-wrap {
+  overflow: visible;
+}
+
+.dm3d-poly-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.dm3d-face--slanted-reveal {
+  background: linear-gradient(90deg, rgba(var(--dm-tone-rgb), 0.34) 0%, #102B48 50%, rgba(var(--dm-tone-rgb), 0.34) 100%);
+  border: 1px solid var(--dm-tone);
+  transform-origin: center center;
+}
+
+/* Ebene 2: Umfassungszarge-Material */
+.dm3d-frame-face {
+  background: linear-gradient(145deg, #1E4B80 0%, #102F54 100%);
+  border: 1.2px solid #38BDF8;
+  box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.22);
+}
+
+.dm3d-frame-side {
+  background: linear-gradient(180deg, #13355E 0%, #0B213D 100%);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+}
+
+.dm3d-frame-inner {
+  background: linear-gradient(90deg, #215794 0%, #12335A 50%, #215794 100%);
+  border: 1px solid #7DD3FC;
+}
+
+.dm3d-solid--frame-right.is-collision .dm3d-frame-face,
+.dm3d-solid--frame-right.is-collision .dm3d-frame-inner,
+.dm3d-layer--frame.is-collision .dm3d-frame-face,
+.dm3d-layer--frame.is-collision .dm3d-frame-inner {
+  border-color: #F87171;
+  box-shadow: inset 0 0 14px rgba(248, 113, 113, 0.55), 0 0 12px rgba(239, 68, 68, 0.35);
+}
+
+.dm3d-layer--frame.is-gap-error .dm3d-frame-face,
+.dm3d-layer--frame.is-gap-error .dm3d-frame-inner {
+  border-color: #F87171;
+  border-style: dashed;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.35);
+}
+
+/* 3D-Wandstärken-Tiefenmaß auf der seitlichen Z-Achse */
+.dm3d-depth-callout {
+  --depth-w: 27px;
+  --depth-x: -102px;
+  position: absolute;
+  left: var(--depth-x);
+  top: 0;
+  width: var(--depth-w);
+  height: 22px;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateY(-90deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.dm3d-depth-line {
+  width: 100%;
+  height: 2px;
+  background: #FBBF24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.8);
+  position: relative;
+}
+
+.dm3d-depth-line::before,
+.dm3d-depth-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 2px;
+  height: 10px;
+  background: #FBBF24;
+}
+.dm3d-depth-line::before { left: 0; }
+.dm3d-depth-line::after { right: 0; }
+
+.dm3d-depth-pill {
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #FBBF24;
+  background: rgba(7, 20, 35, 0.92);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Ebene 3: Echtes 3D-Glassmorphism-Türblatt mit Band-Scharnier-Drehpunkt */
+.dm3d-leaf-pivot {
+  --leaf-w: 88px;
+  --leaf-h: 234px;
+  --leaf-x: -44px;
+  --leaf-y: 6px;
+  position: absolute;
+  left: var(--leaf-x);
+  top: var(--leaf-y);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--leaf-open));
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm3d-leaf-pivot .dm3d-solid--leaf {
+  transform: translate3d(0, calc(-50%), 0);
+}
+
+.dm3d-leaf-face {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 44%, transparent 45%),
+    linear-gradient(155deg, rgba(99, 102, 241, 0.36) 0%, rgba(49, 46, 129, 0.28) 54%, rgba(56, 189, 248, 0.22) 100%);
+  border: 1.4px solid #A5B4FC;
+  border-radius: 2px;
+  box-shadow: inset 0 0 18px rgba(129, 140, 248, 0.2);
+}
+
+.dm3d-leaf-edge {
+  background: linear-gradient(180deg, #6366F1 0%, #3730A3 100%);
+  border: 1px solid #A5B4FC;
+}
+
+.dm3d-leaf-recess {
+  position: absolute;
+  inset: 10px 8px;
+  border: 1px solid rgba(199, 210, 254, 0.28);
+  border-radius: 1px;
+}
+
+.dm3d-leaf-bbl {
+  position: absolute;
+  left: 3px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
+  border-left: 1.5px dashed rgba(56, 189, 248, 0.72);
+}
+
+.dm3d-leaf-hinge {
+  position: absolute;
+  left: -3px;
+  width: 6px;
+  height: 12px;
+  border-radius: 2px;
+  background: #0B1D31;
+  border: 1.2px solid #38BDF8;
+}
+
+.dm3d-leaf-hinge--top { top: 14%; }
+.dm3d-leaf-hinge--bot { bottom: 16%; }
+
+.dm3d-leaf-handle {
+  position: absolute;
+  right: 9px;
+  top: 52%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #0B1B2D;
+  border: 1.3px solid #F1F5F9;
+  transform: translateY(-50%);
+}
+
+.dm3d-handle-bar {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 16px;
+  height: 3px;
+  border-radius: 99px;
+  background: #F8FAFC;
+  transform: translateY(-50%);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.dm3d-leaf-handle--back {
+  right: auto;
+  left: 9px;
+}
+
+.dm3d-leaf-handle--back .dm3d-handle-bar {
+  right: auto;
+  left: 3px;
+}
+
+/* Ebene 4: Laser-Messgitter SVG */
+.dm3d-laser-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  display: block;
+}
+
+.dm3d-tilt-wedge {
+  fill: rgba(var(--dm-tone-rgb), 0.24);
+  stroke: var(--dm-tone);
+  stroke-width: 0.9;
+  stroke-dasharray: 3, 2;
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.dm3d-jamb-edge {
+  stroke: var(--dm-tone);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease;
+}
+
+.dm3d-laser-axis {
+  stroke: rgba(var(--dm-tone-rgb), 0.44);
+  stroke-width: 1;
+}
+
+.dm3d-laser-width {
+  stroke: var(--dm-tone);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.dm3d-laser-dot {
+  fill: var(--dm-tone);
+}
+
+.dm3d-scan-beam {
+  --scan-dist: 230px;
+  stroke: var(--dm-tone);
+  stroke-width: 1.4;
+  stroke-opacity: 0.55;
+  animation: dm3dLaserSweep 3.8s ease-in-out infinite;
+}
+
+@keyframes dm3dLaserSweep {
+  0%, 100% { transform: translateY(0px); opacity: 0.15; }
+  12% { opacity: 0.72; }
+  50% { transform: translateY(var(--scan-dist)); opacity: 0.72; }
+  88% { opacity: 0.65; }
+}
+
+.dm3d-pinch-ring {
+  fill: none;
+  stroke: var(--dm-tone);
+  stroke-width: 1.3;
+}
+
+.dm3d-pinch-ring--outer {
+  stroke-opacity: 0.52;
+  animation: dm3dReticlePulse 2.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dm3d-stage[data-tone="red"] .dm3d-pinch-ring--outer {
+  animation-duration: 0.95s;
+}
+
+@keyframes dm3dReticlePulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.85; }
+  50% { transform: scale(1.26); opacity: 0.22; }
+}
+
+.dm3d-pinch-cross {
+  stroke: var(--dm-tone);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+}
+
+.dm3d-pinch-core {
+  fill: #FFFFFF;
+  stroke: var(--dm-tone);
+  stroke-width: 1.4;
+}
+
+.dm3d-callout-box,
+.dm3d-tilt-pill-box {
+  fill: rgba(6, 17, 29, 0.94);
+  stroke: var(--dm-tone);
+  stroke-width: 1.1;
+}
+
+.dm3d-callout-text {
+  fill: var(--dm-tone);
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dm3d-tilt-pill-text {
+  fill: var(--dm-tone);
+  font-size: 8.5px;
+  font-weight: 800;
+}
+
+/* Kompaktes Live-Daten-HUD unten in der 3D-Bühne */
+.dm3d-telemetry {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid rgba(56, 189, 248, 0.18);
+  background: rgba(5, 13, 23, 0.9);
+  backdrop-filter: blur(8px);
+}
+
+.dm3d-tel-cell {
+  padding: 0.6rem 0.72rem;
+  border-right: 1px solid rgba(56, 189, 248, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.dm3d-tel-cell:last-child { border-right: none; }
+.dm3d-tel-cell--accent { background: var(--dm-tone-bg); transition: background 0.3s ease; }
+
+.dm3d-tel-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+  color: #7C94AE;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm3d-stage.is-custom .dm3d-tel-cell:nth-child(-n+3) .dm3d-tel-label {
+  color: var(--dm-tone);
+}
+
+.dm3d-tel-val {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: #F1F5F9;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dm3d-tel-val--amber { color: #FBBF24; }
+.dm3d-tel-val--tone { color: var(--dm-tone); transition: color 0.3s ease; }
+
+/* --- 3. STEUER-DECK: PRESETS, FREIE WANDMASSE, SCHIEFLAGE, EXPLOSION --- */
+.dm3d-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.dm3d-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.dm3d-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.56rem 0.76rem;
+  border-radius: 10px;
+  background: #0D1E30;
+  border: 1px solid #1E3E64;
+  color: #CBD5E1;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm3d-preset-btn:hover {
+  background: #132A43;
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+.dm3d-preset-btn.is-active {
+  background: linear-gradient(135deg, #163354 0%, #1c3a68 100%);
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.35), 0 8px 18px rgba(4, 14, 28, 0.45);
+}
+
+.dm3d-preset-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dm3d-preset-dot--green { background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.75); }
+.dm3d-preset-dot--blue { background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.8); }
+.dm3d-preset-dot--amber { background: #FBBF24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.75); }
+.dm3d-preset-dot--red { background: #F87171; box-shadow: 0 0 8px rgba(248, 113, 113, 0.75); }
+
+/* 2-Wege-Modus-Umschalter: Auto-Berechnung vs. Türmaß manuell */
+.dm3d-mode-bar {
+  display: flex;
+}
+
+.dm3d-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  background: #071321;
+  border: 1px solid #1E3E64;
+  border-radius: 11px;
+  padding: 0.3rem;
+}
+
+.dm3d-mode-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  padding: 0.48rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94A3B8;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm3d-mode-opt span {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: inherit;
+}
+
+.dm3d-mode-opt small {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.dm3d-mode-opt:hover {
+  background: rgba(56, 189, 248, 0.08);
+  color: #E2E8F0;
+}
+
+.dm3d-mode-opt.is-active {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.32) 0%, rgba(14, 46, 82, 0.92) 100%);
+  border-color: #60A5FA;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(4, 12, 26, 0.42);
+}
+
+.dm3d-mode-opt.is-active small {
+  color: #BAE6FD;
+}
+
+/* Manuelle Türgrößen-Auswahl */
+.dm3d-manual-panel {
+  background: linear-gradient(155deg, rgba(14, 34, 58, 0.92) 0%, rgba(9, 22, 39, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.36);
+  border-radius: 11px;
+  padding: 0.72rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.dm3d-manual-panel.is-hidden {
+  display: none;
+}
+
+.dm3d-manual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.dm3d-manual-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7DD3FC;
+}
+
+.dm3d-manual-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  flex-wrap: wrap;
+}
+
+.dm3d-din-chip {
+  border: 1px solid #23486F;
+  background: #081625;
+  color: #CBD5E1;
+  font-family: inherit;
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 0.22rem 0.48rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.dm3d-din-chip:hover {
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+.dm3d-din-chip.is-active {
+  background: #0284C7;
+  border-color: #7DD3FC;
+  color: #FFFFFF;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+.dm3d-din-sep {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #64748B;
+  margin: 0 0.15rem;
+}
+
+.dm3d-dim-field--manual {
+  background: rgba(7, 20, 34, 0.85);
+  border-color: rgba(56, 189, 248, 0.26);
+}
+
+/* Freie Eingabefelder für Breite, Höhe & Wandstärke */
+.dm3d-dims-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.dm3d-dim-field {
+  background: #0D1E30;
+  border: 1px solid #1E3E64;
+  border-radius: 10px;
+  padding: 0.5rem 0.65rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.dm3d-dim-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8BA3BE;
+}
+
+.dm3d-num-control {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: #071422;
+  border: 1px solid #21456D;
+  border-radius: 8px;
+  padding: 0.18rem 0.24rem;
+}
+
+.dm3d-num-control:focus-within {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+}
+
+.dm3d-step-nudger {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid #1E3E64;
+  background: #10253C;
+  color: #CBD5E1;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.dm3d-step-nudger:hover {
+  background: #1D3E63;
+  border-color: #38BDF8;
+  color: #FFFFFF;
+}
+
+.dm3d-num-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: #F8FAFC;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.dm3d-num-input::-webkit-outer-spin-button,
+.dm3d-num-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.dm3d-num-unit {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748B;
+  margin-right: 0.15rem;
+  flex-shrink: 0;
+}
+
+.dm3d-interactive-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.dm3d-slider-panel {
+  background: #0D1E30;
+  border: 1px solid #1E3E64;
+  border-radius: 10px;
+  padding: 0.62rem 0.9rem 0.52rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.dm3d-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dm3d-slider-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #94A3B8;
+  letter-spacing: 0.02em;
+}
+
+.dm3d-slider-output {
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 0.14rem 0.5rem;
+  border-radius: 99px;
+  background: rgba(52, 211, 153, 0.14);
+  color: #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  transition: all 0.25s ease;
+}
+
+.dm3d-slider-output[data-tone="amber"] {
+  background: rgba(251, 191, 36, 0.16);
+  color: #FBBF24;
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.dm3d-slider-output[data-tone="blue"] {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38BDF8;
+  border-color: rgba(56, 189, 248, 0.46);
+}
+
+.dm3d-slider-output[data-tone="red"] {
+  background: rgba(248, 113, 113, 0.18);
+  color: #F87171;
+  border-color: rgba(248, 113, 113, 0.48);
+}
+
+.dm3d-slider {
+  --slider-pct: 0%;
+  --thumb-color: #34D399;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    var(--thumb-color) 0%,
+    var(--thumb-color) var(--slider-pct),
+    #18324E var(--slider-pct),
+    #18324E 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.dm3d-slider[data-tone="amber"] { --thumb-color: #FBBF24; }
+.dm3d-slider[data-tone="blue"] { --thumb-color: #38BDF8; }
+.dm3d-slider[data-tone="red"] { --thumb-color: #F87171; }
+
+.dm3d-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--thumb-color);
+  box-shadow: 0 0 12px var(--thumb-color);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dm3d-slider::-webkit-slider-thumb:hover { transform: scale(1.14); }
+
+.dm3d-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3px solid var(--thumb-color);
+  box-shadow: 0 0 12px var(--thumb-color);
+  cursor: pointer;
+}
+
+.dm3d-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* Explosions-Ansicht Toggle Button */
+.dm3d-explode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.45);
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.24) 0%, rgba(30, 58, 138, 0.38) 100%);
+  color: #E0E7FF;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(4, 12, 26, 0.4);
+  transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dm3d-explode-btn:hover {
+  border-color: #A5B4FC;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.42) 0%, rgba(56, 189, 248, 0.26) 100%);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.dm3d-explode-btn.is-active {
+  background: var(--yas-accent);
+  border-color: #A5B4FC;
+  color: #FFFFFF;
+  box-shadow: 0 0 22px rgba(79, 70, 229, 0.55);
+}
+
+.modal-metrics-grid--below {
+  margin: 0 0 1.65rem;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .dm3d-scan-beam,
+  .dm3d-pinch-ring--outer,
+  .dm-story-laser-ray,
+  .dm-story-meas-dot,
+  .dm-story-van,
+  .dm-van-wheel-spokes,
+  .dm-story-desk-arm,
+  .dm-story-envelope,
+  .dm-story-doc,
+  .dm-story-doc-scan,
+  .dm-story-stamp {
+    animation: none !important;
+  }
+  .dm3d-layer,
+  .dm3d-leaf-pivot,
+  .mini-door3d-rig,
+  .mini-door3d-layer {
+    transition: none !important;
+  }
+}
+
 .door-cockpit-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
@@ -2461,6 +4285,19 @@ h1, h2, h3, h4 {
   background: rgba(16, 185, 129, 0.15);
   color: #34D399;
   border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.ampel-status-badge--blue {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.44);
+}
+
+.ampel-housing[data-tone="blue"] .ampel-light--green.is-on {
+  background: #38BDF8;
+  border-color: #7DD3FC;
+  box-shadow: 0 0 28px #38BDF8, inset 0 0 12px #FFFFFF;
+  animation: none;
 }
 
 .ampel-status-badge--yellow {
@@ -3371,6 +5208,132 @@ h1, h2, h3, h4 {
   .modal-footer-cta .btn {
     width: 100%;
     text-align: center;
+  }
+
+  /* DoorMeasure Pro 3D & 3-Schritte-Workflow Responsive */
+  .dm-workflow-header {
+    padding: 0.65rem 0.75rem 0.75rem;
+  }
+  .dm-story-svg {
+    height: 92px;
+  }
+  .dm-stepper {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+  .dm-stepper-track {
+    display: none;
+  }
+  .dm-step-btn {
+    padding: 0.5rem 0.65rem;
+  }
+  .showcase-body--door3d {
+    padding: 0.85rem;
+  }
+  .dm3d-stage {
+    min-height: 410px;
+  }
+  .dm3d-viewport {
+    min-height: 310px;
+    padding: 0.4rem 0.5rem 2.1rem;
+  }
+  .dm3d-rig {
+    --rig-scale: 0.86;
+  }
+  .dm3d-stage.is-exploded {
+    --z-wall: calc(-48px - var(--wall-depth) * 0.55);
+    --z-frame: -4px;
+    --z-leaf: calc(var(--wall-depth) * 0.5 + 42px);
+    --z-laser: calc(var(--wall-depth) * 0.5 + 84px);
+  }
+  .dm3d-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dm3d-tel-cell {
+    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+  }
+  .dm3d-tel-cell--accent {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: none;
+  }
+  .dm3d-presets,
+  .dm3d-dims-grid,
+  .dm3d-interactive-row {
+    grid-template-columns: 1fr;
+  }
+  .dm3d-explode-btn,
+  .dm-next-step-btn,
+  .dm-prev-step-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .dm-step-footer--split {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .dm-story-svg {
+    height: 76px;
+  }
+  .dm3d-hud-top {
+    padding: 0.58rem 0.62rem 0;
+    gap: 0.42rem;
+  }
+  .dm3d-hud-tl {
+    font-size: 0.58rem;
+    padding: 0.28rem 0.54rem;
+  }
+  .dm3d-hud-tr {
+    padding: 0.34rem 0.58rem;
+    gap: 0.45rem;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .dm3d-ampel-leds {
+    flex-direction: row;
+  }
+  .dm3d-ampel-title {
+    font-size: 0.68rem;
+  }
+  .dm3d-ampel-sub {
+    font-size: 0.62rem;
+  }
+  .dm3d-viewport {
+    min-height: 270px;
+    padding: 0.35rem 0.25rem 2.2rem;
+  }
+  .dm3d-rig {
+    --rig-scale: 0.72;
+  }
+  .dm3d-orbit-bar {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.4rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .dm3d-orbit-hint {
+    font-size: 0.58rem;
+    padding: 0.16rem 0.45rem;
+  }
+  .dm3d-reset-view-btn {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.48rem;
+  }
+  .dm3d-mode-switch {
+    grid-template-columns: 1fr;
+  }
+  .card-stage__content--door3d {
+    grid-template-columns: 132px 1fr;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+  }
+  .mini-door3d-rig {
+    width: 122px;
+    height: 102px;
   }
 }
 
