@@ -370,5 +370,87 @@ window.YAS_PROJECTS = [
         ]
       }
     }
+  },
+  {
+    id: "papercraft",
+    category: "Büro & Automatisierung",
+    platformBadge: "Windows Desktop & Web-UI · Lokal",
+    title: "PaperCraft",
+    tagline: "Ordnung für jede Datei: Vom Scan-Chaos über lokale Regeln & KI-Datenschutz-Maske sicher ins richtige Archiv.",
+    subtitle: "Ordnung für jede Datei: Vom Scan-Chaos über lokale Regeln & KI-Datenschutz-Maske sicher ins richtige Archiv.",
+    shortText:
+      "Sortiert unsortierte Scanner-Stapel zuerst blitzschnell über lokale Regeln, schützt sensible Daten per IBAN-/PIN-Maskierung vor jedem KI-Aufruf und garantiert volle Sicherheit durch Dry-Run und 1-Klick-Undo.",
+    cardBullets: [
+      "Erst blitzschnelle lokale Regeln, KI nur als Fallback – inkl. automatischer IBAN-/PIN-Maskierung",
+      "Garantiert sicher durch Dry-Run-Vorschau, Windows-/OneDrive-Prüfung und 1-Klick-Undo",
+      "Mehrfach-Ablage in mehrere Ordner, Dual-Monitor PDF-Vorschau & kontrollierte Ordner-Neuanlage"
+    ],
+    ctaTitle: "Ähnliches Automatisierungs-Tool für dein Büro gewünscht?",
+    ctaSubtitle: "Passgenau für deine Ordnerstruktur und Belege, lokal lauffähig, ohne laufende Cloud-Gebühren.",
+
+    metrics: [
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        value: "< 1 Sek.",
+        label: "Regel-Sortierung",
+        desc: "Wiederkehrende Belege sofort lokal ohne KI-Wartezeit abgelegt"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        value: "6.200+",
+        label: "Ordner im Index",
+        desc: "Komplettes Windows- & OneDrive-Archiv in 0,4 Sek. adressierbar"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
+        value: "100 %",
+        label: "Dry-Run & Undo",
+        desc: "Jeder Lauf vorab prüfbar & per 1-Klick komplett rückgängig"
+      }
+    ],
+
+    beforeAfter: {
+      before: {
+        title: "Vorher: Scanner-Chaos (img20261015_0001.pdf)",
+        badge: "Ohne App",
+        points: [
+          "Jedes PDF einzeln öffnen, Datum, Absender und Betrag manuell abtippen.",
+          "Mühsames Suchen im tiefen Ordnerbaum mit tausenden Unterverzeichnissen.",
+          "Hohes Risiko für Tippfehler, vergessene Doppel-Ablagen oder versehentliches Überschreiben."
+        ]
+      },
+      after: {
+        title: "Nachher: Mit PaperCraft",
+        badge: "Mit PaperCraft",
+        points: [
+          "Ganzer Stapel in Sekunden lokal über Regeln vorsortiert – KI nur als Fallback.",
+          "Sensible Daten (IBAN, Karte, CVV, PIN) werden vor der KI lokal geschwärzt.",
+          "Doppel-Ablage in mehrere Ordner & vollständiges 1-Klick-Undo mit Protokoll-Manifest."
+        ]
+      }
+    },
+
+    featureCards: [
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        title: "Lokale Regel-Engine & Lernfunktion",
+        desc: "Wiederkehrende Belege in Millisekunden kostenlos offline sortieren; jeder KI-Treffer per 1 Klick als neue Regel in rules.yaml speicherbar."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/></svg>`,
+        title: "Datenschutz-Maske & Vision-KI",
+        desc: "Schwärzt IBAN, Kartennummern, CVV & PIN lokal vor jedem KI-Aufruf; erkennt selbst reine Bild-Scans automatisch per Seiten-Vorschau."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
+        title: "Dry-Run, Validierung & 1-Klick-Undo",
+        desc: "Prüft Windows-/OneDrive-Pfadlängen (< 255 Zeichen), Sonderzeichen und Kollisionen vorab; jede Ausführung wird protokolliert und ist vollständig rückgängig machbar."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+        title: "Doppel-Ablage & Dual-Monitor-Vorschau",
+        desc: "Legt Dokumente auf Wunsch gleichzeitig in mehrere Ordner ab (z. B. Steuer + Versicherung) und steuert die PDF-Vollansicht live auf einem zweiten Bildschirm."
+      }
+    ]
   }
 ];

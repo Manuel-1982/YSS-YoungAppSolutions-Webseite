@@ -744,6 +744,46 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
+    if (projId === "papercraft") {
+      return `
+        <div class="card-stage card-stage--papercraft">
+          <div class="card-stage__topbar">
+            <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
+            <span class="card-stage__win-title">PaperCraft · 3D-Archiv &amp; Datenschutz</span>
+            <span class="card-stage__pill card-stage__pill--green"><span class="mockup-live-dot"></span> Lokal</span>
+          </div>
+          <div class="card-stage__content card-stage__content--papercraft">
+            <div class="mini-pc-scene" aria-hidden="true">
+              <div class="mini-pc-floor"></div>
+              <div class="mini-pc-rig">
+                <!-- Links: Unordentlicher Stapel aus 3 Scan-PDFs -->
+                <div class="mini-pc-stack">
+                  <div class="mini-pc-pdf mini-pc-pdf--1"><span>img_0001.pdf</span><i>?</i></div>
+                  <div class="mini-pc-pdf mini-pc-pdf--2"><span>scan_0003.pdf</span><i>IBAN</i></div>
+                  <div class="mini-pc-pdf mini-pc-pdf--3"><span>foto_0005.pdf</span><i>IMG</i></div>
+                </div>
+
+                <!-- Mitte: Leuchtende grüne/cyan Datenschutz-Schleuse -->
+                <div class="mini-pc-gate">
+                  <span class="mini-pc-gate-track mini-pc-gate-track--green">0 ms</span>
+                  <span class="mini-pc-gate-beam"></span>
+                  <span class="mini-pc-gate-track mini-pc-gate-track--cyan">MASKE</span>
+                </div>
+
+                <!-- Rechts: Geordneter 3D-Ordner-Block -->
+                <div class="mini-pc-archive">
+                  <div class="mini-pc-folder mini-pc-folder--green"><span>Alltag</span></div>
+                  <div class="mini-pc-folder mini-pc-folder--cyan"><span>Rechnungen</span></div>
+                  <div class="mini-pc-folder mini-pc-folder--amber"><span>+ Neu</span></div>
+                  <div class="mini-pc-badge">6.200+ ORDNER · 1-KLICK-UNDO</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     // Default / 4th Tool: WeDoIst (Das Beste aus 2 Welten)
     return `
       <div class="card-stage card-stage--wedoist">
@@ -815,7 +855,9 @@ document.addEventListener("DOMContentLoaded", () => {
         ? "project-card project-card--featured"
         : proj.id === "doormeasure-pro"
           ? "project-card project-card--door3d"
-          : "project-card";
+          : proj.id === "papercraft"
+            ? "project-card project-card--papercraft"
+            : "project-card";
 
       const kpiStripHtml = (proj.metrics || [])
         .map(
@@ -2216,6 +2258,290 @@ Projektleitung</div>
                 <span>✓ Lokale Offline-Datenbank (0 ms Wartezeit)</span>
                 <span>✓ Echtzeit-Synchronisation zwischen PC &amp; Smartphone</span>
                 <span>✓ Keine monatlichen Lizenzkosten pro Mitarbeiter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPaperCraftShowcase() {
+    // 3 gestaffelte Hintergrund-Ebenen für die 6.200-Ordner-Galaxie
+    const buildGalaxyNodes = (count) =>
+      Array.from({ length: count }, () => `<span class="pc3d-galaxy-node"></span>`).join("");
+
+    return `
+      <div class="modal-showcase modal-showcase--papercraft" id="papercraft-showcase">
+        <div class="mockup-header">
+          <div class="mockup-dots">
+            <span class="mockup-dot mockup-dot--red"></span>
+            <span class="mockup-dot mockup-dot--yellow"></span>
+            <span class="mockup-dot mockup-dot--green"></span>
+          </div>
+          <span class="mockup-title">PaperCraft · 3D-Dokumenten-Sortierung &amp; Datenschutz-Schleuse</span>
+          <span class="mockup-live-pill"><span class="mockup-live-dot"></span> 3D-Live</span>
+        </div>
+
+        <div class="showcase-body showcase-body--papercraft">
+          <div class="pc3d-cockpit">
+            <!-- FREI DREHBARE 3D-HAUPTBÜHNE: Scan-Chaos -> Datenschutz-Schleuse -> 6.200-Ordner-Archiv -->
+            <div class="pc3d-stage" id="pc3d-stage" data-phase="chaos">
+              <div class="pc3d-ambient-glow" aria-hidden="true"></div>
+              <div class="pc3d-blueprint-bg" aria-hidden="true"></div>
+
+              <!-- Kompakte HUDs oben (minimaler Text) -->
+              <div class="pc3d-hud-top">
+                <div class="pc3d-hud-status" id="pc3d-hud-status" role="status" aria-live="polite">
+                  <span class="pc3d-status-dot" aria-hidden="true"></span>
+                  <span id="pc3d-status-text">EINGANG · 5 UNSORTIERTE SCANS</span>
+                </div>
+
+                <div class="pc3d-hud-counter" id="pc3d-hud-counter">
+                  <strong id="pc3d-counter-main">0 Dateien verändert</strong>
+                  <span id="pc3d-counter-sub">2× Regel (0 ms) · 3× KI/Maske</span>
+                </div>
+              </div>
+
+              <!-- 3D-Orbit-Viewport (linke Maustaste / Touch-Drag) -->
+              <div class="pc3d-viewport" id="pc3d-viewport">
+                <div class="pc3d-rig" id="pc3d-rig">
+                  <!-- Perspektivisches Blueprint-Bodenraster im 3D-Raum -->
+                  <div class="pc3d-floor-plane" aria-hidden="true"></div>
+
+                  <!-- ZONE 1 (Links): 3D-Chaos-Stapel („Eingangsordner“) -->
+                  <div class="pc3d-zone pc3d-zone--inbox">
+                    <div class="pc3d-inbox-tray" id="pc3d-inbox-tray">
+                      <span class="pc3d-zone-title">EINGANGSORDNER</span>
+                      <strong class="pc3d-inbox-count" id="pc3d-inbox-count">5 Scans unsortiert</strong>
+                      <span class="pc3d-manifest-pill is-hidden" id="pc3d-manifest-pill">✓ Manifest runs/2026-11.json</span>
+                    </div>
+                  </div>
+
+                  <!-- Dynamische 3D-Laser-Trajektorien (Dry-Run & Fokus-Vorschau) -->
+                  <svg class="pc3d-paths-svg" id="pc3d-paths-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <filter id="pcLaserGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="680" height="280">
+                        <feGaussianBlur stdDeviation="2.2" result="blur"/>
+                        <feMerge>
+                          <feMergeNode in="blur"/>
+                          <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                      </filter>
+                    </defs>
+                    <path id="pc3d-path-aldi" class="pc3d-beam pc3d-beam--green" d="M 105 64 C 210 64, 240 84, 340 84 C 425 84, 465 56, 558 56" filter="url(#pcLaserGlow)"/>
+                    <path id="pc3d-path-stadtwerke" class="pc3d-beam pc3d-beam--green" d="M 122 104 C 215 104, 245 84, 340 84 C 425 84, 465 112, 558 112" filter="url(#pcLaserGlow)"/>
+                    <path id="pc3d-path-handwerker" class="pc3d-beam pc3d-beam--cyan" d="M 102 146 C 210 146, 245 174, 340 174 C 425 174, 465 118, 558 118" filter="url(#pcLaserGlow)"/>
+                    <!-- Gegabelter Doppelstrahl bei Dokument 4 (Kfz -> Rechnungen + Versicherungen) -->
+                    <path id="pc3d-path-kfz-a" class="pc3d-beam pc3d-beam--indigo" d="M 125 186 C 215 186, 245 174, 340 174 C 425 174, 465 124, 558 124" filter="url(#pcLaserGlow)"/>
+                    <path id="pc3d-path-kfz-b" class="pc3d-beam pc3d-beam--violet" d="M 340 174 C 425 174, 465 176, 558 176" filter="url(#pcLaserGlow)"/>
+                    <!-- Warm-oranger Vision-Strahl zu + Neuer Unterordner -->
+                    <path id="pc3d-path-handbuch" class="pc3d-beam pc3d-beam--amber" d="M 105 224 C 215 224, 245 174, 340 174 C 425 174, 465 234, 558 234" filter="url(#pcLaserGlow)"/>
+                  </svg>
+
+                  <!-- ZONE 2 (Mitte): 3D-Prüf- & Datenschutz-Schleuse (2 Spuren + Live-IBAN-Schwärzung) -->
+                  <div class="pc3d-gate" id="pc3d-gate">
+                    <div class="pc3d-gate-frame pc3d-gate-frame--back"></div>
+                    <div class="pc3d-gate-curtain"></div>
+                    <div class="pc3d-gate-frame pc3d-gate-frame--front">
+                      <div class="pc3d-gate-lane pc3d-gate-lane--rules" id="pc3d-lane-rules">
+                        <span class="pc3d-lane-dot pc3d-lane-dot--green"></span>
+                        <div class="pc3d-lane-copy">
+                          <strong>LOKALE REGELN</strong>
+                          <small>0 ms · Offline</small>
+                        </div>
+                      </div>
+                      <div class="pc3d-gate-divider"></div>
+                      <div class="pc3d-gate-lane pc3d-gate-lane--ai" id="pc3d-lane-ai">
+                        <span class="pc3d-lane-dot pc3d-lane-dot--cyan"></span>
+                        <div class="pc3d-lane-copy">
+                          <strong>DATENSCHUTZ-MASKE</strong>
+                          <small>KI + Vision Fallback</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Visuelles Highlight: Live-IBAN- & Karten-Schwärzung (Dokument 3) -->
+                    <div class="pc3d-mask-lens" id="pc3d-mask-lens" aria-hidden="true">
+                      <div class="pc3d-mask-scanbar"></div>
+                      <div class="pc3d-mask-row">
+                        <span class="pc3d-mask-key">IBAN</span>
+                        <span class="pc3d-mask-val">DE89 3704 0044 0532</span>
+                        <span class="pc3d-censor-bar">[IBAN]</span>
+                      </div>
+                      <div class="pc3d-mask-row">
+                        <span class="pc3d-mask-key">KARTE</span>
+                        <span class="pc3d-mask-val">4532 8810 4421 0912</span>
+                        <span class="pc3d-censor-bar">[KARTE]</span>
+                      </div>
+                      <div class="pc3d-mask-ok">✓ IBAN &amp; PIN lokal maskiert</div>
+                    </div>
+                  </div>
+
+                  <!-- ZONE 3 (Rechts): Die 6.200-Ordner-Galaxie (mehrere translateZ-Ebenen + 4 Zielordner) -->
+                  <div class="pc3d-galaxy" id="pc3d-galaxy">
+                    <div class="pc3d-galaxy-header">6.200+ Ordner · Index 0,4 s</div>
+                    <div class="pc3d-galaxy-plane pc3d-galaxy-plane--deep" aria-hidden="true">${buildGalaxyNodes(16)}</div>
+                    <div class="pc3d-galaxy-plane pc3d-galaxy-plane--mid" aria-hidden="true">${buildGalaxyNodes(12)}</div>
+
+                    <div class="pc3d-targets">
+                      <div class="pc3d-folder pc3d-folder--green" id="pc3d-folder-alltag">
+                        <span class="pc3d-folder-tab"></span>
+                        <div class="pc3d-folder-body">
+                          <strong>Alltag / Kassenbons</strong>
+                          <span class="pc3d-folder-count" id="pc3d-cnt-alltag">0 neu</span>
+                        </div>
+                      </div>
+
+                      <div class="pc3d-folder pc3d-folder--cyan" id="pc3d-folder-rechnungen">
+                        <span class="pc3d-folder-tab"></span>
+                        <div class="pc3d-folder-body">
+                          <strong>Rechnungen / 2026</strong>
+                          <span class="pc3d-folder-count" id="pc3d-cnt-rechnungen">0 neu</span>
+                        </div>
+                      </div>
+
+                      <div class="pc3d-folder pc3d-folder--violet" id="pc3d-folder-versicherungen">
+                        <span class="pc3d-folder-tab"></span>
+                        <div class="pc3d-folder-body">
+                          <strong>Versicherungen</strong>
+                          <span class="pc3d-folder-count" id="pc3d-cnt-versicherungen">Kopie-Ziel</span>
+                        </div>
+                      </div>
+
+                      <div class="pc3d-folder pc3d-folder--amber is-ghost" id="pc3d-folder-neu">
+                        <span class="pc3d-folder-tab"></span>
+                        <div class="pc3d-folder-body">
+                          <strong>+ Anleitungen / Neugerät</strong>
+                          <span class="pc3d-folder-count" id="pc3d-cnt-neu">Vorschlag</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- DIE 5 PLASTISCHEN 3D-DOKUMENT-KARTEN (+ Doppel-Ablage-Klon für Dok. 4) -->
+                  <div class="pc3d-docs-layer" id="pc3d-docs-layer">
+                    <div class="pc3d-doc pc3d-doc--rule" id="pc3d-doc-aldi" data-pc-doc="aldi">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--warn" data-role="badge">?</span>
+                      <strong class="pc3d-doc-name" data-role="name">img20261015_0001.pdf</strong>
+                      <small class="pc3d-doc-sub" data-role="sub">ALDI-Kassenbon</small>
+                    </div>
+
+                    <div class="pc3d-doc pc3d-doc--rule" id="pc3d-doc-stadtwerke" data-pc-doc="stadtwerke">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--warn" data-role="badge">?</span>
+                      <strong class="pc3d-doc-name" data-role="name">img20261015_0002.pdf</strong>
+                      <small class="pc3d-doc-sub" data-role="sub">Stadtwerke-Rechnung</small>
+                    </div>
+
+                    <div class="pc3d-doc pc3d-doc--mask" id="pc3d-doc-handwerker" data-pc-doc="handwerker">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--cyan" data-role="badge">IBAN</span>
+                      <strong class="pc3d-doc-name" data-role="name">scan_2026_0003.pdf</strong>
+                      <small class="pc3d-doc-sub" data-role="sub">Handwerker · DE89 3704 …</small>
+                    </div>
+
+                    <div class="pc3d-doc pc3d-doc--dual" id="pc3d-doc-kfz" data-pc-doc="kfz">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--violet" data-role="badge">2×</span>
+                      <strong class="pc3d-doc-name" data-role="name">scan_2026_0004.pdf</strong>
+                      <small class="pc3d-doc-sub" data-role="sub">Kfz-Versicherung · Doppel</small>
+                    </div>
+
+                    <!-- Zwillings-Kopie für Dok. 4 (spaltet sich im Flug sichtbar ab!) -->
+                    <div class="pc3d-doc pc3d-doc--dual pc3d-doc--clone is-hidden-clone" id="pc3d-doc-kfz-clone" aria-hidden="true">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--violet">KOPIE</span>
+                      <strong class="pc3d-doc-name">2026-11-04_HUK-Kfz.pdf</strong>
+                      <small class="pc3d-doc-sub">→ Versicherungen</small>
+                    </div>
+
+                    <div class="pc3d-doc pc3d-doc--vision" id="pc3d-doc-handbuch" data-pc-doc="handbuch">
+                      <span class="pc3d-doc-badge pc3d-doc-badge--amber" data-role="badge">IMG</span>
+                      <strong class="pc3d-doc-name" data-role="name">foto_scan_0005.pdf</strong>
+                      <small class="pc3d-doc-sub" data-role="sub">Bild-Scan · Vision S. 1</small>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Orbit-Hinweis links & Reset-Buttons rechts -->
+                <div class="dm3d-orbit-bar">
+                  <span class="dm3d-orbit-hint" id="pc3d-orbit-hint">⟲ Mit linker Maustaste frei drehen</span>
+                  <div class="dm3d-orbit-actions">
+                    <button type="button" class="dm3d-reset-view-btn" id="pc3d-reset-demo-btn" title="Start-Chaos &amp; Einstellungen zurücksetzen">
+                      ⟲ Werte / Demo zurücksetzen
+                    </button>
+                    <button type="button" class="dm3d-reset-view-btn" id="pc3d-reset-view-btn" title="Nur 3D-Kamerawinkel zurücksetzen">
+                      ↺ Ansicht zurücksetzen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- INTERAKTIVE STEUERUNG UNTER DER 3D-BÜHNE -->
+            <div class="pc3d-controls">
+              <!-- 3 Haupt-Schritt-Buttons -->
+              <div class="pc3d-action-bar" role="group" aria-label="PaperCraft Sortier-Steuerung">
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--dryrun" id="pc3d-btn-dryrun">
+                  <span class="pc3d-step-badge">1</span>
+                  <span>Dry-Run prüfen</span>
+                </button>
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--sort" id="pc3d-btn-sort">
+                  <span class="pc3d-step-badge">2</span>
+                  <span>Jetzt sortieren</span>
+                </button>
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--undo" id="pc3d-btn-undo" disabled>
+                  <span class="pc3d-step-badge">3</span>
+                  <span>1-Klick-Undo</span>
+                </button>
+              </div>
+
+              <!-- 5 klickbare Dokument-Chips + 1-Zeilen-Inspektionsleiste -->
+              <div class="pc3d-inspector-box">
+                <div class="pc3d-doc-chips" role="group" aria-label="Einzelnes Dokument inspizieren">
+                  <button type="button" class="pc3d-doc-chip" data-pc-chip="aldi">
+                    <span class="pc3d-chip-dot pc3d-chip-dot--green" data-role="chip-dot"></span>
+                    <span>1. ALDI-Bon</span>
+                  </button>
+                  <button type="button" class="pc3d-doc-chip" data-pc-chip="stadtwerke">
+                    <span class="pc3d-chip-dot pc3d-chip-dot--green" data-role="chip-dot"></span>
+                    <span>2. Stadtwerke</span>
+                  </button>
+                  <button type="button" class="pc3d-doc-chip is-active" data-pc-chip="handwerker">
+                    <span class="pc3d-chip-dot pc3d-chip-dot--cyan"></span>
+                    <span>3. Handwerker (IBAN)</span>
+                  </button>
+                  <button type="button" class="pc3d-doc-chip" data-pc-chip="kfz">
+                    <span class="pc3d-chip-dot pc3d-chip-dot--violet"></span>
+                    <span>4. Kfz (2× Ablage)</span>
+                  </button>
+                  <button type="button" class="pc3d-doc-chip" data-pc-chip="handbuch">
+                    <span class="pc3d-chip-dot pc3d-chip-dot--amber"></span>
+                    <span>5. Bild-Scan (Vision)</span>
+                  </button>
+                </div>
+
+                <div class="pc3d-inspect-line" id="pc3d-inspect-line" aria-live="polite">
+                  <span class="pc3d-ins-tag">Vorher:</span>
+                  <code id="pc3d-ins-before">scan_2026_0003.pdf</code>
+                  <span class="pc3d-ins-arrow">→</span>
+                  <span class="pc3d-ins-mask" id="pc3d-ins-mid">Maskiert: [IBAN] [KARTE]</span>
+                  <span class="pc3d-ins-arrow">→</span>
+                  <span class="pc3d-ins-tag">Nachher:</span>
+                  <code class="pc3d-ins-after" id="pc3d-ins-after">2026-11-12_Handwerker-Mueller_485-00EUR.pdf</code>
+                  <span class="pc3d-ins-arrow">→</span>
+                  <strong class="pc3d-ins-dest" id="pc3d-ins-dest">Rechnungen / 2026</strong>
+                </div>
+              </div>
+
+              <!-- Toggle „Lokale Regeln aktiv“ (An / Aus) -->
+              <div class="pc3d-rules-bar">
+                <label class="pc3d-toggle-wrap" for="pc3d-rules-toggle">
+                  <input type="checkbox" id="pc3d-rules-toggle" class="pc3d-toggle-input" checked />
+                  <span class="pc3d-toggle-track" aria-hidden="true"><span class="pc3d-toggle-thumb"></span></span>
+                  <span class="pc3d-toggle-label">
+                    <strong>Lokale Regeln aktiv</strong>
+                    <small id="pc3d-rules-status">ALDI &amp; Stadtwerke laufen in &lt; 1 ms offline ohne KI-Aufruf</small>
+                  </span>
+                </label>
+                <span class="pc3d-rules-hint">Jeder KI-Treffer mit 1 Klick als lokale Regel in <code>rules.yaml</code> speicherbar</span>
               </div>
             </div>
           </div>
@@ -3767,6 +4093,572 @@ Projektleitung</div>
         if (nameInput) setTimeout(() => nameInput.focus(), 600);
       });
     }
+
+    // 6. PaperCraft 3D-Archiv, Datenschutz-Schleuse, Dry-Run, Sortierung & 1-Klick-Undo
+    if (projectId === "papercraft") {
+      const stage = host.querySelector("#pc3d-stage");
+      const viewport = host.querySelector("#pc3d-viewport");
+      const rig = host.querySelector("#pc3d-rig");
+      const orbitHint = host.querySelector("#pc3d-orbit-hint");
+      const resetDemoBtn = host.querySelector("#pc3d-reset-demo-btn");
+      const resetViewBtn = host.querySelector("#pc3d-reset-view-btn");
+
+      const statusText = host.querySelector("#pc3d-status-text");
+      const counterMain = host.querySelector("#pc3d-counter-main");
+      const counterSub = host.querySelector("#pc3d-counter-sub");
+      const inboxCount = host.querySelector("#pc3d-inbox-count");
+      const manifestPill = host.querySelector("#pc3d-manifest-pill");
+
+      const laneRules = host.querySelector("#pc3d-lane-rules");
+      const maskLens = host.querySelector("#pc3d-mask-lens");
+      const folderAlltag = host.querySelector("#pc3d-folder-alltag");
+      const folderRechnungen = host.querySelector("#pc3d-folder-rechnungen");
+      const folderVersich = host.querySelector("#pc3d-folder-versicherungen");
+      const folderNeu = host.querySelector("#pc3d-folder-neu");
+      const cntAlltag = host.querySelector("#pc3d-cnt-alltag");
+      const cntRechnungen = host.querySelector("#pc3d-cnt-rechnungen");
+      const cntVersich = host.querySelector("#pc3d-cnt-versicherungen");
+      const cntNeu = host.querySelector("#pc3d-cnt-neu");
+
+      const btnDryRun = host.querySelector("#pc3d-btn-dryrun");
+      const btnSort = host.querySelector("#pc3d-btn-sort");
+      const btnUndo = host.querySelector("#pc3d-btn-undo");
+      const docChips = host.querySelectorAll("[data-pc-chip]");
+      const rulesToggle = host.querySelector("#pc3d-rules-toggle");
+      const rulesStatus = host.querySelector("#pc3d-rules-status");
+
+      const insBefore = host.querySelector("#pc3d-ins-before");
+      const insMid = host.querySelector("#pc3d-ins-mid");
+      const insAfter = host.querySelector("#pc3d-ins-after");
+      const insDest = host.querySelector("#pc3d-ins-dest");
+
+      const kfzClone = host.querySelector("#pc3d-doc-kfz-clone");
+
+      const PC_DOCS = {
+        aldi: {
+          el: host.querySelector("#pc3d-doc-aldi"),
+          paths: [host.querySelector("#pc3d-path-aldi")],
+          folders: [folderAlltag],
+          rawName: "img20261015_0001.pdf",
+          rawSub: "ALDI-Kassenbon",
+          rawBadge: "?",
+          sortedName: "2026-10-15_ALDI-Sued_34-80EUR.pdf",
+          sortedSub: "→ Alltag / Kassenbons",
+          dest: "Alltag / Kassenbons",
+          isRuleEligible: true,
+          chaos: { tx: -244, ty: -76, tz: 32, rz: -13, rx: 6, ry: 4, sc: 1 },
+          dock: { tx: 226, ty: -82, tz: 36, rz: 0, rx: 0, ry: 0, sc: 0.78 },
+          pathRule: "M 105 64 C 210 64, 240 84, 340 84 C 425 84, 465 56, 558 56",
+          pathAi: "M 105 64 C 210 64, 245 174, 340 174 C 425 174, 465 56, 558 56"
+        },
+        stadtwerke: {
+          el: host.querySelector("#pc3d-doc-stadtwerke"),
+          paths: [host.querySelector("#pc3d-path-stadtwerke")],
+          folders: [folderRechnungen],
+          rawName: "img20261015_0002.pdf",
+          rawSub: "Stadtwerke-Rechnung",
+          rawBadge: "?",
+          sortedName: "2026-10-15_Stadtwerke_142-50EUR.pdf",
+          sortedSub: "→ Rechnungen / 2026",
+          dest: "Rechnungen / 2026",
+          isRuleEligible: true,
+          chaos: { tx: -218, ty: -36, tz: 12, rz: 10, rx: -5, ry: -4, sc: 1 },
+          dock: { tx: 226, ty: -36, tz: 30, rz: 0, rx: 0, ry: 0, sc: 0.78 },
+          pathRule: "M 122 104 C 215 104, 245 84, 340 84 C 425 84, 465 112, 558 112",
+          pathAi: "M 122 104 C 215 104, 245 174, 340 174 C 425 174, 465 112, 558 112"
+        },
+        handwerker: {
+          el: host.querySelector("#pc3d-doc-handwerker"),
+          paths: [host.querySelector("#pc3d-path-handwerker")],
+          folders: [folderRechnungen],
+          rawName: "scan_2026_0003.pdf",
+          rawSub: "Handwerker · DE89 3704 …",
+          rawBadge: "IBAN",
+          sortedName: "2026-11-12_Handwerker-Mueller_485-00EUR.pdf",
+          sortedSub: "✓ IBAN maskiert · Rechnungen",
+          dest: "Rechnungen / 2026",
+          isRuleEligible: false,
+          midLabel: "Maskiert: [IBAN] [KARTE]",
+          chaos: { tx: -246, ty: 6, tz: 46, rz: -9, rx: 4, ry: 7, sc: 1 },
+          dock: { tx: 226, ty: -20, tz: 42, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+        },
+        kfz: {
+          el: host.querySelector("#pc3d-doc-kfz"),
+          paths: [host.querySelector("#pc3d-path-kfz-a"), host.querySelector("#pc3d-path-kfz-b")],
+          folders: [folderRechnungen, folderVersich],
+          rawName: "scan_2026_0004.pdf",
+          rawSub: "Kfz-Versicherung · Doppel",
+          rawBadge: "2×",
+          sortedName: "2026-11-04_HUK-Kfz-Beitrag_612-00EUR.pdf",
+          sortedSub: "2× Rechnungen + Versicherungen",
+          dest: "Rechnungen / 2026 + Versicherungen (Kopie)",
+          isRuleEligible: false,
+          midLabel: "Doppel-Ablage: 2 Zielordner",
+          chaos: { tx: -214, ty: 48, tz: 22, rz: 11, rx: -4, ry: -6, sc: 1 },
+          dock: { tx: 226, ty: -4, tz: 52, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+        },
+        handbuch: {
+          el: host.querySelector("#pc3d-doc-handbuch"),
+          paths: [host.querySelector("#pc3d-path-handbuch")],
+          folders: [folderNeu],
+          rawName: "foto_scan_0005.pdf",
+          rawSub: "Bild-Scan · Vision S. 1",
+          rawBadge: "IMG",
+          sortedName: "2026-11-18_Bosch-Waschmaschine_Handbuch.pdf",
+          sortedSub: "→ + Anleitungen / Neugerät",
+          dest: "+ Neuer Ordner: Anleitungen / Neugerät",
+          isRuleEligible: false,
+          midLabel: "Vision-Auge S. 1 · Neuer Ordner",
+          chaos: { tx: -242, ty: 88, tz: 6, rz: -14, rx: 5, ry: 3, sc: 1 },
+          dock: { tx: 226, ty: 94, tz: 36, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+        }
+      };
+
+      const DOC_KEYS = ["aldi", "stadtwerke", "handwerker", "kfz", "handbuch"];
+      let phase = "chaos"; // chaos | dryrun | sorting | sorted | undone
+      let rulesEnabled = true;
+      let focusedKey = "handwerker";
+      let animTimers = [];
+
+      const clearAnimTimers = () => {
+        animTimers.forEach((t) => clearTimeout(t));
+        animTimers = [];
+      };
+
+      const setDocTransform = (el, p) => {
+        if (!el || !p) return;
+        el.style.setProperty("--tx", `${p.tx}px`);
+        el.style.setProperty("--ty", `${p.ty}px`);
+        el.style.setProperty("--tz", `${p.tz}px`);
+        el.style.setProperty("--rz", `${p.rz}deg`);
+        el.style.setProperty("--rx", `${p.rx}deg`);
+        el.style.setProperty("--ry", `${p.ry}deg`);
+        el.style.setProperty("--sc", String(p.sc));
+      };
+
+      const setDocLabelMode = (key, sortedMode) => {
+        const d = PC_DOCS[key];
+        if (!d || !d.el) return;
+        const nameEl = d.el.querySelector('[data-role="name"]');
+        const subEl = d.el.querySelector('[data-role="sub"]');
+        const badgeEl = d.el.querySelector('[data-role="badge"]');
+        d.el.classList.toggle("is-sorted", sortedMode);
+        if (nameEl) nameEl.textContent = sortedMode ? d.sortedName : d.rawName;
+        if (subEl) subEl.textContent = sortedMode ? d.sortedSub : d.rawSub;
+        if (badgeEl) badgeEl.textContent = sortedMode ? "✓" : d.rawBadge;
+      };
+
+      const updateRulesVisuals = () => {
+        if (laneRules) laneRules.classList.toggle("is-disabled", !rulesEnabled);
+        if (rulesStatus) {
+          rulesStatus.textContent = rulesEnabled
+            ? "ALDI & Stadtwerke laufen in < 1 ms offline ohne KI-Aufruf"
+            : "Regeln pausiert: Alle 5 Dokumente laufen über die KI-/Masken-Spur";
+        }
+
+        // Dynamisches Umleiten der Laser-Pfade für ALDI & Stadtwerke
+        ["aldi", "stadtwerke"].forEach((k) => {
+          const d = PC_DOCS[k];
+          const pathEl = d.paths[0];
+          if (pathEl) {
+            pathEl.setAttribute("d", rulesEnabled ? d.pathRule : d.pathAi);
+            pathEl.classList.toggle("pc3d-beam--green", rulesEnabled);
+            pathEl.classList.toggle("pc3d-beam--cyan", !rulesEnabled);
+          }
+          const chipDot = host.querySelector(`[data-pc-chip="${k}"] [data-role="chip-dot"]`);
+          if (chipDot) {
+            chipDot.classList.toggle("pc3d-chip-dot--green", rulesEnabled);
+            chipDot.classList.toggle("pc3d-chip-dot--cyan", !rulesEnabled);
+          }
+        });
+
+        if (counterSub) {
+          if (phase === "sorted") {
+            counterSub.textContent = "Manifest runs/2026-11.json";
+          } else {
+            counterSub.textContent = rulesEnabled
+              ? "2× Regel (0 ms) · 3× KI/Maske"
+              : "0× Regel · 5× KI/Maske";
+          }
+        }
+
+        updateInspector(focusedKey);
+      };
+
+      const updateInspector = (key) => {
+        focusedKey = key;
+        const d = PC_DOCS[key];
+        if (!d) return;
+
+        docChips.forEach((c) => c.classList.toggle("is-active", c.getAttribute("data-pc-chip") === key));
+        DOC_KEYS.forEach((k) => {
+          const item = PC_DOCS[k];
+          const isFocus = k === key;
+          item.el?.classList.toggle("is-focused", isFocus);
+          item.paths.forEach((p) => p?.classList.toggle("is-focused", isFocus));
+        });
+
+        [folderAlltag, folderRechnungen, folderVersich, folderNeu].forEach((f) => f?.classList.remove("is-lit"));
+        d.folders.forEach((f) => f?.classList.add("is-lit"));
+
+        // Live IBAN-Schwärzungslinse bei Fokus auf Dokument 3 (Handwerker) aktivieren
+        if (maskLens && phase !== "sorting") {
+          maskLens.classList.toggle("is-active", key === "handwerker");
+        }
+
+        // Neuer Ordner als warm-orange Vorschau zeigen bei Fokus auf Dok 5 oder im Dry-Run
+        if (folderNeu && phase !== "sorted" && phase !== "sorting") {
+          const preview = key === "handbuch" || phase === "dryrun";
+          folderNeu.classList.toggle("is-preview", preview);
+          folderNeu.classList.toggle("is-ghost", !preview);
+        }
+
+        if (insBefore) insBefore.textContent = d.rawName;
+        if (insMid) {
+          if (d.isRuleEligible) {
+            insMid.textContent = rulesEnabled ? "Lokale Regel (< 1 ms)" : "KI-Fallback (Regeln aus)";
+          } else {
+            insMid.textContent = d.midLabel;
+          }
+        }
+        if (insAfter) insAfter.textContent = d.sortedName;
+        if (insDest) insDest.textContent = d.dest;
+      };
+
+      const setPhaseHud = (nextPhase) => {
+        phase = nextPhase;
+        if (stage) stage.setAttribute("data-phase", nextPhase);
+
+        btnDryRun?.classList.toggle("is-active", nextPhase === "dryrun");
+        btnSort?.classList.toggle("is-active", nextPhase === "sorting" || nextPhase === "sorted");
+        if (btnUndo) btnUndo.disabled = nextPhase !== "sorted";
+
+        if (nextPhase === "chaos") {
+          if (statusText) statusText.textContent = "EINGANG · 5 UNSORTIERTE SCANS";
+          if (counterMain) counterMain.textContent = "0 Dateien verändert";
+          if (inboxCount) inboxCount.textContent = "5 Scans unsortiert";
+          manifestPill?.classList.add("is-hidden");
+        } else if (nextPhase === "dryrun") {
+          if (statusText) statusText.textContent = "DRY-RUN BEREIT · VORSCHAU AKTIV";
+          if (counterMain) counterMain.textContent = "0 Dateien verändert";
+          if (inboxCount) inboxCount.textContent = "5 Scans (unverändert)";
+          manifestPill?.classList.add("is-hidden");
+        } else if (nextPhase === "sorting") {
+          if (statusText) statusText.textContent = "SORTIERUNG & DATENSCHUTZ-MASKE LÄUFT …";
+          if (counterMain) counterMain.textContent = "Verarbeite 5 Scans …";
+        } else if (nextPhase === "sorted") {
+          if (statusText) statusText.textContent = "ARCHIV SORTIERT · 0 FEHLER";
+          if (counterMain) counterMain.textContent = "5 Dateien sortiert · 6 Ablagen";
+          if (inboxCount) inboxCount.textContent = "Eingang: 0 Dateien";
+          manifestPill?.classList.remove("is-hidden");
+        } else if (nextPhase === "undone") {
+          if (statusText) statusText.textContent = "UNDO WIEDERHERGESTELLT · 5 SCANS";
+          if (counterMain) counterMain.textContent = "0 Dateien verändert";
+          if (inboxCount) inboxCount.textContent = "5 Scans wiederhergestellt";
+          manifestPill?.classList.add("is-hidden");
+        }
+
+        updateRulesVisuals();
+      };
+
+      const resetToChaosImmediate = (nextPhase = "chaos") => {
+        clearAnimTimers();
+        DOC_KEYS.forEach((k) => {
+          setDocTransform(PC_DOCS[k].el, PC_DOCS[k].chaos);
+          setDocLabelMode(k, false);
+        });
+        if (kfzClone) {
+          kfzClone.classList.add("is-hidden-clone");
+          setDocTransform(kfzClone, { tx: 0, ty: 34, tz: 30, rz: 0, rx: 0, ry: 0, sc: 0.72 });
+        }
+        if (cntAlltag) cntAlltag.textContent = "0 neu";
+        if (cntRechnungen) cntRechnungen.textContent = "0 neu";
+        if (cntVersich) cntVersich.textContent = "Kopie-Ziel";
+        if (cntNeu) cntNeu.textContent = "Vorschlag";
+        if (folderNeu) {
+          folderNeu.classList.remove("is-created", "is-preview");
+          folderNeu.classList.add("is-ghost");
+        }
+        setPhaseHud(nextPhase);
+        updateInspector(focusedKey);
+      };
+
+      // Schritt 1: Dry-Run prüfen (Stapel bleibt unverändert, Laser-Vorschau an!)
+      if (btnDryRun) {
+        btnDryRun.addEventListener("click", () => {
+          if (phase === "sorted" || phase === "sorting") {
+            resetToChaosImmediate("dryrun");
+          } else {
+            setPhaseHud("dryrun");
+          }
+          if (folderNeu) {
+            folderNeu.classList.remove("is-ghost", "is-created");
+            folderNeu.classList.add("is-preview");
+          }
+          if (maskLens) maskLens.classList.add("is-active");
+        });
+      }
+
+      // Schritt 2: Jetzt sortieren (2-Sekunden-Choreografie inkl. IBAN-Maske, 2× Kopie & neuem Ordner)
+      if (btnSort) {
+        btnSort.addEventListener("click", () => {
+          if (phase === "sorting" || phase === "sorted") return;
+          clearAnimTimers();
+          setPhaseHud("sorting");
+
+          const prefersReduced =
+            window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+          if (prefersReduced) {
+            DOC_KEYS.forEach((k) => {
+              setDocTransform(PC_DOCS[k].el, PC_DOCS[k].dock);
+              setDocLabelMode(k, true);
+            });
+            if (kfzClone) {
+              kfzClone.classList.remove("is-hidden-clone");
+              setDocTransform(kfzClone, { tx: 226, ty: 36, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.78 });
+            }
+            if (folderNeu) {
+              folderNeu.classList.remove("is-ghost", "is-preview");
+              folderNeu.classList.add("is-created");
+            }
+            if (cntAlltag) cntAlltag.textContent = "1 neu";
+            if (cntRechnungen) cntRechnungen.textContent = "3 neu";
+            if (cntVersich) cntVersich.textContent = "1 Kopie";
+            if (cntNeu) cntNeu.textContent = "1 neu";
+            setPhaseHud("sorted");
+            return;
+          }
+
+          // Gestaffelter Flug durch die jeweilige Schleusen-Spur
+          DOC_KEYS.forEach((k, idx) => {
+            const d = PC_DOCS[k];
+            const useGreenLane = d.isRuleEligible && rulesEnabled;
+            const gateY = useGreenLane ? -56 : 34;
+
+            // Phase A: Abheben & ausrichten in die Schleuse
+            animTimers.push(
+              setTimeout(() => {
+                setDocTransform(d.el, { tx: 0, ty: gateY, tz: 34, rz: 0, rx: 0, ry: 0, sc: 0.94 });
+                if (k === "handwerker" && maskLens) {
+                  maskLens.classList.remove("is-active");
+                  void maskLens.offsetWidth;
+                  maskLens.classList.add("is-active");
+                }
+              }, idx * 165)
+            );
+
+            // Phase B: Zielordner ansteuern (+ Klon-Abspaltung bei Dok 4, neuer Ordner bei Dok 5)
+            animTimers.push(
+              setTimeout(() => {
+                setDocLabelMode(k, true);
+                setDocTransform(d.el, d.dock);
+
+                if (k === "kfz" && kfzClone) {
+                  setDocTransform(kfzClone, { tx: 18, ty: 34, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.88 });
+                  kfzClone.classList.remove("is-hidden-clone");
+                  animTimers.push(
+                    setTimeout(() => {
+                      setDocTransform(kfzClone, { tx: 226, ty: 36, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.78 });
+                    }, 70)
+                  );
+                }
+
+                if (k === "handbuch" && folderNeu) {
+                  folderNeu.classList.remove("is-ghost", "is-preview");
+                  folderNeu.classList.add("is-created");
+                }
+              }, idx * 165 + 640)
+            );
+          });
+
+          // Abschluss nach ~1,9 Sek.
+          animTimers.push(
+            setTimeout(() => {
+              if (cntAlltag) cntAlltag.textContent = "1 neu";
+              if (cntRechnungen) cntRechnungen.textContent = "3 neu";
+              if (cntVersich) cntVersich.textContent = "1 Kopie";
+              if (cntNeu) cntNeu.textContent = "1 neu";
+              setPhaseHud("sorted");
+            }, 1780)
+          );
+        });
+      }
+
+      // Schritt 3: 1-Klick-Undo (sichtbar rückwärts abspulen!)
+      if (btnUndo) {
+        btnUndo.addEventListener("click", () => {
+          if (phase !== "sorted") return;
+          clearAnimTimers();
+          if (statusText) statusText.textContent = "1-KLICK-UNDO LÄUFT RÜCKWÄRTS …";
+          if (btnUndo) btnUndo.disabled = true;
+
+          // Doppel-Kopie zurück zur Schleuse & auflösen
+          if (kfzClone) {
+            setDocTransform(kfzClone, { tx: 0, ty: 34, tz: 28, rz: 0, rx: 0, ry: 0, sc: 0.6 });
+            animTimers.push(setTimeout(() => kfzClone.classList.add("is-hidden-clone"), 420));
+          }
+
+          // Neuer Ordner klappt wieder zu
+          if (folderNeu) {
+            folderNeu.classList.remove("is-created", "is-preview");
+            folderNeu.classList.add("is-ghost");
+          }
+          if (cntAlltag) cntAlltag.textContent = "0 neu";
+          if (cntRechnungen) cntRechnungen.textContent = "0 neu";
+          if (cntVersich) cntVersich.textContent = "Kopie-Ziel";
+          if (cntNeu) cntNeu.textContent = "Vorschlag";
+
+          // Alle 5 Dokumente rückwärts durch die Schleuse zurück ins Eingangs-Chaos
+          [...DOC_KEYS].reverse().forEach((k, idx) => {
+            const d = PC_DOCS[k];
+            const gateY = d.isRuleEligible && rulesEnabled ? -56 : 34;
+            animTimers.push(
+              setTimeout(() => {
+                setDocTransform(d.el, { tx: 0, ty: gateY, tz: 34, rz: 0, rx: 0, ry: 0, sc: 0.92 });
+              }, idx * 110)
+            );
+            animTimers.push(
+              setTimeout(() => {
+                setDocLabelMode(k, false);
+                setDocTransform(d.el, d.chaos);
+              }, idx * 110 + 460)
+            );
+          });
+
+          animTimers.push(
+            setTimeout(() => {
+              setPhaseHud("undone");
+              updateInspector(focusedKey);
+            }, 1350)
+          );
+        });
+      }
+
+      // Dokument-Chips & Direktklick auf 3D-Dokument-Karten
+      docChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          updateInspector(chip.getAttribute("data-pc-chip"));
+        });
+      });
+      DOC_KEYS.forEach((k) => {
+        PC_DOCS[k].el?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          updateInspector(k);
+        });
+      });
+
+      // Toggle „Lokale Regeln aktiv“
+      if (rulesToggle) {
+        rulesToggle.addEventListener("change", () => {
+          rulesEnabled = Boolean(rulesToggle.checked);
+          updateRulesVisuals();
+        });
+      }
+
+      // Freie 3D-Orbit-Steuerung (linke Maustaste / Touch-Drag)
+      const DEFAULT_ORBIT_X = 11;
+      const DEFAULT_ORBIT_Y = -8;
+      let targetOrbitX = DEFAULT_ORBIT_X;
+      let targetOrbitY = DEFAULT_ORBIT_Y;
+      let smoothOrbitX = DEFAULT_ORBIT_X;
+      let smoothOrbitY = DEFAULT_ORBIT_Y;
+      let isDragging = false;
+      let dragStartX = 0;
+      let dragStartY = 0;
+      let startOrbitX = DEFAULT_ORBIT_X;
+      let startOrbitY = DEFAULT_ORBIT_Y;
+      let activePointerId = null;
+      let rafId = 0;
+
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const onPointerDown = (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (e.target && (e.target.closest("button") || e.target.closest(".pc3d-doc"))) return;
+        isDragging = true;
+        activePointerId = e.pointerId;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        startOrbitY = targetOrbitY;
+        startOrbitX = targetOrbitX;
+        viewport?.classList.add("is-dragging");
+        orbitHint?.classList.add("is-faded");
+        try { viewport?.setPointerCapture(e.pointerId); } catch {}
+      };
+
+      const onPointerMove = (e) => {
+        if (stage) {
+          const rect = stage.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            stage.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+            stage.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+          }
+        }
+        if (!isDragging || e.pointerId !== activePointerId) return;
+        const dx = e.clientX - dragStartX;
+        const dy = e.clientY - dragStartY;
+        targetOrbitY = startOrbitY + dx * 0.42;
+        targetOrbitX = Math.max(-48, Math.min(48, startOrbitX - dy * 0.34));
+      };
+
+      const onPointerUp = (e) => {
+        if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+        isDragging = false;
+        activePointerId = null;
+        viewport?.classList.remove("is-dragging");
+        try { viewport?.releasePointerCapture(e.pointerId); } catch {}
+      };
+
+      if (resetViewBtn) {
+        resetViewBtn.addEventListener("click", () => {
+          targetOrbitX = DEFAULT_ORBIT_X;
+          targetOrbitY = DEFAULT_ORBIT_Y;
+        });
+      }
+
+      if (resetDemoBtn) {
+        resetDemoBtn.addEventListener("click", () => {
+          rulesEnabled = true;
+          if (rulesToggle) rulesToggle.checked = true;
+          focusedKey = "handwerker";
+          resetToChaosImmediate("chaos");
+        });
+      }
+
+      if (viewport) {
+        viewport.addEventListener("pointerdown", onPointerDown);
+        viewport.addEventListener("pointermove", onPointerMove);
+        viewport.addEventListener("pointerup", onPointerUp);
+        viewport.addEventListener("pointercancel", onPointerUp);
+      }
+
+      const tickOrbit = () => {
+        if (!rig || !document.body.contains(stage)) return;
+        const ease = prefersReducedMotion ? 1 : 0.16;
+        smoothOrbitX += (targetOrbitX - smoothOrbitX) * ease;
+        smoothOrbitY += (targetOrbitY - smoothOrbitY) * ease;
+        rig.style.setProperty("--orbit-x", `${smoothOrbitX.toFixed(2)}deg`);
+        rig.style.setProperty("--orbit-y", `${smoothOrbitY.toFixed(2)}deg`);
+        rafId = requestAnimationFrame(tickOrbit);
+      };
+      rafId = requestAnimationFrame(tickOrbit);
+
+      activeModalCleanup = () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        clearAnimTimers();
+        if (viewport) {
+          viewport.removeEventListener("pointerdown", onPointerDown);
+          viewport.removeEventListener("pointermove", onPointerMove);
+          viewport.removeEventListener("pointerup", onPointerUp);
+          viewport.removeEventListener("pointercancel", onPointerUp);
+        }
+      };
+
+      // Initialen Chaos-Zustand aufbauen
+      resetToChaosImmediate("chaos");
+    }
   }
 
   function openProjectModal(projectId) {
@@ -3867,6 +4759,8 @@ Projektleitung</div>
       showcaseHtml = renderRegioLeadShowcase();
     } else if (proj.id === "wedoist") {
       showcaseHtml = renderWeDoIstShowcase();
+    } else if (proj.id === "papercraft") {
+      showcaseHtml = renderPaperCraftShowcase();
     }
 
     const metricsHtml = (proj.metrics || [])
@@ -3992,8 +4886,8 @@ Projektleitung</div>
       <!-- Footer CTA -->
       <div class="modal-footer-cta">
         <div class="modal-footer-text">
-          <h4>Ähnliches Werkzeug für deinen Betrieb gewünscht?</h4>
-          <p>Auf deine betrieblichen Abläufe abgestimmt, lokal lauffähig, ohne laufende Lizenzgebühren.</p>
+          <h4>${proj.ctaTitle || "Ähnliches Werkzeug für deinen Betrieb gewünscht?"}</h4>
+          <p>${proj.ctaSubtitle || "Auf deine betrieblichen Abläufe abgestimmt, lokal lauffähig, ohne laufende Lizenzgebühren."}</p>
         </div>
         <button type="button" class="btn btn--primary btn--sm js-modal-inquire-trigger" data-project-title="${proj.title}">
           Ähnliches Projekt anfragen →
