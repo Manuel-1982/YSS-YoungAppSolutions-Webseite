@@ -375,9 +375,10 @@ window.YAS_PROJECTS = [
     id: "papercraft",
     category: "Büro & Automatisierung",
     platformBadge: "Windows Desktop & Web-UI · Lokal",
+    logo: "assets/papercraft-logo.svg",
     title: "PaperCraft",
     tagline: "Ordnung für jede Datei: Vom Scan-Chaos über automatische Analyse & Datenschutz-Maske sicher in deine Windows-Ordner.",
-    subtitle: "Ordnung für jede Datei: Vom Scan-Chaos über automatische Analyse & Datenschutz-Maske sicher in deine Windows-Ordner.",
+    subtitle: "Ordnung für jede Datei · Lokal & DSGVO-konform auf deinem Windows-PC",
     shortText:
       "Erkennt unsortierte Scanner-Stapel in Sekunden automatisch, schwärzt sensible Daten wie IBAN & Kartennummern direkt lokal vor der Analyse und garantiert volle Sicherheit durch Dry-Run und 1-Klick-Undo.",
     cardBullets: [
