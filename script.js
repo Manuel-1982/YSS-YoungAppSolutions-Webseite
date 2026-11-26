@@ -747,34 +747,63 @@ document.addEventListener("DOMContentLoaded", () => {
     if (projId === "papercraft") {
       return `
         <div class="card-stage card-stage--papercraft">
-          <div class="card-stage__topbar">
-            <div class="mockup-dots"><span class="mockup-dot mockup-dot--red"></span><span class="mockup-dot mockup-dot--yellow"></span><span class="mockup-dot mockup-dot--green"></span></div>
-            <span class="card-stage__win-title">PaperCraft · 3D-Archiv &amp; Datenschutz</span>
-            <span class="card-stage__pill card-stage__pill--green"><span class="mockup-live-dot"></span> Lokal</span>
+          <div class="card-stage__topbar card-stage__topbar--win11">
+            <span class="pc-win-appicon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </span>
+            <span class="card-stage__win-title">PaperCraft · Ordnung für jede Datei</span>
+            <span class="card-stage__pill card-stage__pill--pc-light"><span class="mockup-live-dot"></span> Lokal</span>
           </div>
           <div class="card-stage__content card-stage__content--papercraft">
             <div class="mini-pc-scene" aria-hidden="true">
-              <div class="mini-pc-floor"></div>
+              <div class="mini-pc-desk-shadow"></div>
               <div class="mini-pc-rig">
-                <!-- Links: Unordentlicher Stapel aus 3 Scan-PDFs -->
+                <!-- Links: 3 weiße A4-Mini-PDFs mit rotem PDF-Badge & Eselsohr -->
                 <div class="mini-pc-stack">
-                  <div class="mini-pc-pdf mini-pc-pdf--1"><span>img_0001.pdf</span><i>?</i></div>
-                  <div class="mini-pc-pdf mini-pc-pdf--2"><span>scan_0003.pdf</span><i>IBAN</i></div>
-                  <div class="mini-pc-pdf mini-pc-pdf--3"><span>foto_0005.pdf</span><i>IMG</i></div>
+                  <div class="mini-pc-pdf mini-pc-pdf--1">
+                    <span class="mini-pc-pdf-tag">PDF</span>
+                    <span class="mini-pc-pdf-lines"><i></i><i></i></span>
+                    <span class="mini-pc-pdf-name">img_0001.pdf</span>
+                  </div>
+                  <div class="mini-pc-pdf mini-pc-pdf--2">
+                    <span class="mini-pc-pdf-tag">PDF</span>
+                    <span class="mini-pc-pdf-lines"><i></i><i class="is-iban"></i></span>
+                    <span class="mini-pc-pdf-name">scan_0003.pdf</span>
+                  </div>
+                  <div class="mini-pc-pdf mini-pc-pdf--3">
+                    <span class="mini-pc-pdf-tag">PDF</span>
+                    <span class="mini-pc-pdf-lines"><i></i><i></i></span>
+                    <span class="mini-pc-pdf-name">foto_0005.pdf</span>
+                  </div>
                 </div>
 
-                <!-- Mitte: Leuchtende grüne/cyan Datenschutz-Schleuse -->
+                <!-- Mitte: Eine schlichte helle Glas-Prüfscheibe -->
                 <div class="mini-pc-gate">
-                  <span class="mini-pc-gate-track mini-pc-gate-track--green">0 ms</span>
-                  <span class="mini-pc-gate-beam"></span>
-                  <span class="mini-pc-gate-track mini-pc-gate-track--cyan">MASKE</span>
+                  <span class="mini-pc-gate-shield" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </span>
+                  <span class="mini-pc-gate-scan"></span>
+                  <span class="mini-pc-gate-label">Analyse &amp; Schutz</span>
                 </div>
 
-                <!-- Rechts: Geordneter 3D-Ordner-Block -->
+                <!-- Rechts: Gelbe Windows-11-3D-Ordner -->
                 <div class="mini-pc-archive">
-                  <div class="mini-pc-folder mini-pc-folder--green"><span>Alltag</span></div>
-                  <div class="mini-pc-folder mini-pc-folder--cyan"><span>Rechnungen</span></div>
-                  <div class="mini-pc-folder mini-pc-folder--amber"><span>+ Neu</span></div>
+                  <div class="mini-pc-winfolders">
+                    <div class="mini-pc-wfolder">
+                      <span class="mini-pc-wfolder-tab"></span>
+                      <span class="mini-pc-wfolder-paper"></span>
+                      <span class="mini-pc-wfolder-front">Alltag</span>
+                    </div>
+                    <div class="mini-pc-wfolder">
+                      <span class="mini-pc-wfolder-tab"></span>
+                      <span class="mini-pc-wfolder-paper"></span>
+                      <span class="mini-pc-wfolder-front">Rechnungen</span>
+                    </div>
+                    <div class="mini-pc-wfolder mini-pc-wfolder--new">
+                      <span class="mini-pc-wfolder-tab"></span>
+                      <span class="mini-pc-wfolder-front">+ Neu</span>
+                    </div>
+                  </div>
                   <div class="mini-pc-badge">6.200+ ORDNER · 1-KLICK-UNDO</div>
                 </div>
               </div>
@@ -2267,207 +2296,293 @@ Projektleitung</div>
   }
 
   function renderPaperCraftShowcase() {
-    // 3 gestaffelte Hintergrund-Ebenen für die 6.200-Ordner-Galaxie
-    const buildGalaxyNodes = (count) =>
-      Array.from({ length: count }, () => `<span class="pc3d-galaxy-node"></span>`).join("");
+    // Dezente gelbe Windows-Ordner-Reihen im Hintergrund für echte 6.200+-Archivtiefe
+    const buildBgFolders = (count) =>
+      Array.from({ length: count }, () => `<span class="pc3d-bg-wfolder"></span>`).join("");
 
     return `
       <div class="modal-showcase modal-showcase--papercraft" id="papercraft-showcase">
-        <div class="mockup-header">
-          <div class="mockup-dots">
-            <span class="mockup-dot mockup-dot--red"></span>
-            <span class="mockup-dot mockup-dot--yellow"></span>
-            <span class="mockup-dot mockup-dot--green"></span>
+        <!-- Schlichter, moderner Windows-11-/Web-App-Header (ohne macOS-Punkte) -->
+        <div class="pc-win-header">
+          <div class="pc-win-brand">
+            <span class="pc-win-appicon pc-win-appicon--lg" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
+            </span>
+            <span class="pc-win-title">PaperCraft · Interaktive 3D-Dokumenten-Sortierung</span>
           </div>
-          <span class="mockup-title">PaperCraft · 3D-Dokumenten-Sortierung &amp; Datenschutz-Schleuse</span>
-          <span class="mockup-live-pill"><span class="mockup-live-dot"></span> 3D-Live</span>
+          <div class="pc-win-meta">
+            <span class="pc-win-live-pill"><span class="mockup-live-dot"></span> 3D-Live · Lokal</span>
+          </div>
         </div>
 
         <div class="showcase-body showcase-body--papercraft">
           <div class="pc3d-cockpit">
-            <!-- FREI DREHBARE 3D-HAUPTBÜHNE: Scan-Chaos -> Datenschutz-Schleuse -> 6.200-Ordner-Archiv -->
+            <!-- HELLER, MODERNER STUDIO-SCHREIBTISCH (frei in 3D drehbar) -->
             <div class="pc3d-stage" id="pc3d-stage" data-phase="chaos">
-              <div class="pc3d-ambient-glow" aria-hidden="true"></div>
-              <div class="pc3d-blueprint-bg" aria-hidden="true"></div>
+              <div class="pc3d-daylight-sheen" aria-hidden="true"></div>
 
-              <!-- Kompakte HUDs oben (minimaler Text) -->
+              <!-- Kompakte, helle Status-HUDs oben -->
               <div class="pc3d-hud-top">
                 <div class="pc3d-hud-status" id="pc3d-hud-status" role="status" aria-live="polite">
                   <span class="pc3d-status-dot" aria-hidden="true"></span>
-                  <span id="pc3d-status-text">EINGANG · 5 UNSORTIERTE SCANS</span>
+                  <span id="pc3d-status-text">EINGANG · 5 UNSORTIERTE PDFS</span>
                 </div>
 
                 <div class="pc3d-hud-counter" id="pc3d-hud-counter">
                   <strong id="pc3d-counter-main">0 Dateien verändert</strong>
-                  <span id="pc3d-counter-sub">2× Regel (0 ms) · 3× KI/Maske</span>
+                  <span id="pc3d-counter-sub">Tipp: PDF anklicken oder Bühne drehen</span>
                 </div>
+              </div>
+
+              <!-- Schwebender Mini-Tooltip bei Hover/Klick auf ein 3D-PDF-Blatt -->
+              <div class="pc3d-doc-tooltip" id="pc3d-doc-tooltip" aria-live="polite">
+                <span class="pc3d-tt-raw" id="pc3d-tt-raw"></span>
+                <span class="pc3d-tt-arrow">→</span>
+                <strong class="pc3d-tt-clean" id="pc3d-tt-clean"></strong>
+                <span class="pc3d-tt-badge" id="pc3d-tt-badge"></span>
+                <span class="pc3d-tt-dest" id="pc3d-tt-dest"></span>
               </div>
 
               <!-- 3D-Orbit-Viewport (linke Maustaste / Touch-Drag) -->
               <div class="pc3d-viewport" id="pc3d-viewport">
                 <div class="pc3d-rig" id="pc3d-rig">
-                  <!-- Perspektivisches Blueprint-Bodenraster im 3D-Raum -->
-                  <div class="pc3d-floor-plane" aria-hidden="true"></div>
+                  <!-- Helle Schreibtisch-Oberfläche mit weichem Tageslicht-Schatten -->
+                  <div class="pc3d-desk-plane" aria-hidden="true"></div>
 
-                  <!-- ZONE 1 (Links): 3D-Chaos-Stapel („Eingangsordner“) -->
+                  <!-- ZONE 1 (Links): Heller Eingangs-Bereich auf dem Schreibtisch -->
                   <div class="pc3d-zone pc3d-zone--inbox">
-                    <div class="pc3d-inbox-tray" id="pc3d-inbox-tray">
-                      <span class="pc3d-zone-title">EINGANGSORDNER</span>
-                      <strong class="pc3d-inbox-count" id="pc3d-inbox-count">5 Scans unsortiert</strong>
-                      <span class="pc3d-manifest-pill is-hidden" id="pc3d-manifest-pill">✓ Manifest runs/2026-11.json</span>
+                    <div class="pc3d-inbox-mat" id="pc3d-inbox-tray">
+                      <span class="pc3d-zone-title">SCAN-EINGANG</span>
+                      <strong class="pc3d-inbox-count" id="pc3d-inbox-count">5 PDFs unsortiert</strong>
+                      <span class="pc3d-manifest-pill is-hidden" id="pc3d-manifest-pill">✓ Protokoll runs/2026-11.json</span>
                     </div>
                   </div>
 
-                  <!-- Dynamische 3D-Laser-Trajektorien (Dry-Run & Fokus-Vorschau) -->
+                  <!-- Feine gestrichelte Dry-Run-Ziellinien (PDF -> Glas-Prüfscheibe -> Windows-Ordner) -->
                   <svg class="pc3d-paths-svg" id="pc3d-paths-svg" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <filter id="pcLaserGlow" filterUnits="userSpaceOnUse" x="0" y="0" width="680" height="280">
-                        <feGaussianBlur stdDeviation="2.2" result="blur"/>
-                        <feMerge>
-                          <feMergeNode in="blur"/>
-                          <feMergeNode in="SourceGraphic"/>
-                        </feMerge>
-                      </filter>
-                    </defs>
-                    <path id="pc3d-path-aldi" class="pc3d-beam pc3d-beam--green" d="M 105 64 C 210 64, 240 84, 340 84 C 425 84, 465 56, 558 56" filter="url(#pcLaserGlow)"/>
-                    <path id="pc3d-path-stadtwerke" class="pc3d-beam pc3d-beam--green" d="M 122 104 C 215 104, 245 84, 340 84 C 425 84, 465 112, 558 112" filter="url(#pcLaserGlow)"/>
-                    <path id="pc3d-path-handwerker" class="pc3d-beam pc3d-beam--cyan" d="M 102 146 C 210 146, 245 174, 340 174 C 425 174, 465 118, 558 118" filter="url(#pcLaserGlow)"/>
-                    <!-- Gegabelter Doppelstrahl bei Dokument 4 (Kfz -> Rechnungen + Versicherungen) -->
-                    <path id="pc3d-path-kfz-a" class="pc3d-beam pc3d-beam--indigo" d="M 125 186 C 215 186, 245 174, 340 174 C 425 174, 465 124, 558 124" filter="url(#pcLaserGlow)"/>
-                    <path id="pc3d-path-kfz-b" class="pc3d-beam pc3d-beam--violet" d="M 340 174 C 425 174, 465 176, 558 176" filter="url(#pcLaserGlow)"/>
-                    <!-- Warm-oranger Vision-Strahl zu + Neuer Unterordner -->
-                    <path id="pc3d-path-handbuch" class="pc3d-beam pc3d-beam--amber" d="M 105 224 C 215 224, 245 174, 340 174 C 425 174, 465 234, 558 234" filter="url(#pcLaserGlow)"/>
+                    <path id="pc3d-path-aldi" class="pc3d-beam pc3d-beam--blue" d="M 92 78 C 190 78, 250 112, 340 112 C 412 112, 444 82, 502 82"/>
+                    <path id="pc3d-path-stadtwerke" class="pc3d-beam pc3d-beam--blue" d="M 164 86 C 228 86, 260 124, 340 124 C 440 124, 510 82, 616 82"/>
+                    <path id="pc3d-path-handwerker" class="pc3d-beam pc3d-beam--emerald" d="M 128 148 C 218 148, 258 140, 340 140 C 446 140, 514 88, 616 88"/>
+                    <!-- Gegabelter Doppel-Pfad für Kfz (Rechnungen + Versicherungen) -->
+                    <path id="pc3d-path-kfz-a" class="pc3d-beam pc3d-beam--indigo" d="M 88 212 C 195 212, 255 156, 340 156 C 450 156, 520 94, 616 94"/>
+                    <path id="pc3d-path-kfz-b" class="pc3d-beam pc3d-beam--indigo" d="M 340 156 C 412 156, 442 196, 502 196"/>
+                    <!-- Pfad zu + Neuer Ordner (Anleitungen / Neugerät) -->
+                    <path id="pc3d-path-handbuch" class="pc3d-beam pc3d-beam--amber" d="M 166 214 C 232 214, 262 172, 340 172 C 444 172, 514 196, 616 196"/>
                   </svg>
 
-                  <!-- ZONE 2 (Mitte): 3D-Prüf- & Datenschutz-Schleuse (2 Spuren + Live-IBAN-Schwärzung) -->
-                  <div class="pc3d-gate" id="pc3d-gate">
-                    <div class="pc3d-gate-frame pc3d-gate-frame--back"></div>
-                    <div class="pc3d-gate-curtain"></div>
-                    <div class="pc3d-gate-frame pc3d-gate-frame--front">
-                      <div class="pc3d-gate-lane pc3d-gate-lane--rules" id="pc3d-lane-rules">
-                        <span class="pc3d-lane-dot pc3d-lane-dot--green"></span>
-                        <div class="pc3d-lane-copy">
-                          <strong>LOKALE REGELN</strong>
-                          <small>0 ms · Offline</small>
-                        </div>
+                  <!-- ZONE 2 (Mitte): Eine einzige elegante Glas-Prüfscheibe (Analyse & Datenschutz) -->
+                  <div class="pc3d-glass-gate" id="pc3d-glass-gate">
+                    <div class="pc3d-glass-shadow" aria-hidden="true"></div>
+                    <div class="pc3d-glass-pane">
+                      <div class="pc3d-glass-edge" aria-hidden="true"></div>
+                      <div class="pc3d-glass-scanline" id="pc3d-glass-scanline" aria-hidden="true"></div>
+                      <div class="pc3d-glass-header">
+                        <span class="pc3d-glass-icon" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </span>
+                        <strong>PaperCraft</strong>
+                        <span>Analyse &amp; Datenschutz</span>
                       </div>
-                      <div class="pc3d-gate-divider"></div>
-                      <div class="pc3d-gate-lane pc3d-gate-lane--ai" id="pc3d-lane-ai">
-                        <span class="pc3d-lane-dot pc3d-lane-dot--cyan"></span>
-                        <div class="pc3d-lane-copy">
-                          <strong>DATENSCHUTZ-MASKE</strong>
-                          <small>KI + Vision Fallback</small>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Visuelles Highlight: Live-IBAN- & Karten-Schwärzung (Dokument 3) -->
-                    <div class="pc3d-mask-lens" id="pc3d-mask-lens" aria-hidden="true">
-                      <div class="pc3d-mask-scanbar"></div>
-                      <div class="pc3d-mask-row">
-                        <span class="pc3d-mask-key">IBAN</span>
-                        <span class="pc3d-mask-val">DE89 3704 0044 0532</span>
-                        <span class="pc3d-censor-bar">[IBAN]</span>
-                      </div>
-                      <div class="pc3d-mask-row">
-                        <span class="pc3d-mask-key">KARTE</span>
-                        <span class="pc3d-mask-val">4532 8810 4421 0912</span>
-                        <span class="pc3d-censor-bar">[KARTE]</span>
-                      </div>
-                      <div class="pc3d-mask-ok">✓ IBAN &amp; PIN lokal maskiert</div>
-                    </div>
-                  </div>
-
-                  <!-- ZONE 3 (Rechts): Die 6.200-Ordner-Galaxie (mehrere translateZ-Ebenen + 4 Zielordner) -->
-                  <div class="pc3d-galaxy" id="pc3d-galaxy">
-                    <div class="pc3d-galaxy-header">6.200+ Ordner · Index 0,4 s</div>
-                    <div class="pc3d-galaxy-plane pc3d-galaxy-plane--deep" aria-hidden="true">${buildGalaxyNodes(16)}</div>
-                    <div class="pc3d-galaxy-plane pc3d-galaxy-plane--mid" aria-hidden="true">${buildGalaxyNodes(12)}</div>
-
-                    <div class="pc3d-targets">
-                      <div class="pc3d-folder pc3d-folder--green" id="pc3d-folder-alltag">
-                        <span class="pc3d-folder-tab"></span>
-                        <div class="pc3d-folder-body">
-                          <strong>Alltag / Kassenbons</strong>
-                          <span class="pc3d-folder-count" id="pc3d-cnt-alltag">0 neu</span>
-                        </div>
-                      </div>
-
-                      <div class="pc3d-folder pc3d-folder--cyan" id="pc3d-folder-rechnungen">
-                        <span class="pc3d-folder-tab"></span>
-                        <div class="pc3d-folder-body">
-                          <strong>Rechnungen / 2026</strong>
-                          <span class="pc3d-folder-count" id="pc3d-cnt-rechnungen">0 neu</span>
-                        </div>
-                      </div>
-
-                      <div class="pc3d-folder pc3d-folder--violet" id="pc3d-folder-versicherungen">
-                        <span class="pc3d-folder-tab"></span>
-                        <div class="pc3d-folder-body">
-                          <strong>Versicherungen</strong>
-                          <span class="pc3d-folder-count" id="pc3d-cnt-versicherungen">Kopie-Ziel</span>
-                        </div>
-                      </div>
-
-                      <div class="pc3d-folder pc3d-folder--amber is-ghost" id="pc3d-folder-neu">
-                        <span class="pc3d-folder-tab"></span>
-                        <div class="pc3d-folder-body">
-                          <strong>+ Anleitungen / Neugerät</strong>
-                          <span class="pc3d-folder-count" id="pc3d-cnt-neu">Vorschlag</span>
-                        </div>
+                      <div class="pc3d-glass-ticks" aria-hidden="true">
+                        <span>Umbenennen</span>
+                        <span>IBAN-Schutz</span>
                       </div>
                     </div>
                   </div>
 
-                  <!-- DIE 5 PLASTISCHEN 3D-DOKUMENT-KARTEN (+ Doppel-Ablage-Klon für Dok. 4) -->
+                  <!-- ZONE 3 (Rechts): Echte gelbe 3D-Windows-11-Ordner + 6.200+ Archivtiefe -->
+                  <div class="pc3d-archive" id="pc3d-archive">
+                    <div class="pc3d-archive-badge">6.200+ Windows-Ordner</div>
+
+                    <!-- Gestaffelte blasse Hintergrund-Reihen kleiner gelber Windows-Ordner -->
+                    <div class="pc3d-bg-rows pc3d-bg-rows--far" aria-hidden="true">${buildBgFolders(12)}</div>
+                    <div class="pc3d-bg-rows pc3d-bg-rows--mid" aria-hidden="true">${buildBgFolders(8)}</div>
+
+                    <!-- Die 4 plastischen 3D-Windows-11-Zielordner -->
+                    <div class="pc3d-winfolders-grid">
+                      <div class="pc3d-winfolder" id="pc3d-folder-alltag" data-folder="alltag">
+                        <div class="pc3d-wf-3d">
+                          <span class="pc3d-wf-shadow"></span>
+                          <span class="pc3d-wf-back"><i class="pc3d-wf-tab"></i></span>
+                          <span class="pc3d-wf-papers">
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--1"><em>PDF</em></i>
+                          </span>
+                          <span class="pc3d-wf-front">
+                            <span class="pc3d-wf-sheen"></span>
+                            <span class="pc3d-wf-count" id="pc3d-cnt-alltag"></span>
+                          </span>
+                        </div>
+                        <span class="pc3d-wf-label">Alltag / Kassenbons</span>
+                      </div>
+
+                      <div class="pc3d-winfolder" id="pc3d-folder-rechnungen" data-folder="rechnungen">
+                        <div class="pc3d-wf-3d">
+                          <span class="pc3d-wf-shadow"></span>
+                          <span class="pc3d-wf-back"><i class="pc3d-wf-tab"></i></span>
+                          <span class="pc3d-wf-papers">
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--1"><em>PDF</em></i>
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--2"><em>PDF</em></i>
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--3"><em>PDF</em></i>
+                          </span>
+                          <span class="pc3d-wf-front">
+                            <span class="pc3d-wf-sheen"></span>
+                            <span class="pc3d-wf-count" id="pc3d-cnt-rechnungen"></span>
+                          </span>
+                        </div>
+                        <span class="pc3d-wf-label">Rechnungen / 2026</span>
+                      </div>
+
+                      <div class="pc3d-winfolder" id="pc3d-folder-versicherungen" data-folder="versicherungen">
+                        <div class="pc3d-wf-3d">
+                          <span class="pc3d-wf-shadow"></span>
+                          <span class="pc3d-wf-back"><i class="pc3d-wf-tab"></i></span>
+                          <span class="pc3d-wf-papers">
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--1"><em>PDF</em></i>
+                          </span>
+                          <span class="pc3d-wf-front">
+                            <span class="pc3d-wf-sheen"></span>
+                            <span class="pc3d-wf-count" id="pc3d-cnt-versicherungen"></span>
+                          </span>
+                        </div>
+                        <span class="pc3d-wf-label">Versicherungen</span>
+                      </div>
+
+                      <div class="pc3d-winfolder pc3d-winfolder--new is-ghost" id="pc3d-folder-neu" data-folder="neu">
+                        <div class="pc3d-wf-3d">
+                          <span class="pc3d-wf-shadow"></span>
+                          <span class="pc3d-wf-back"><i class="pc3d-wf-tab"></i></span>
+                          <span class="pc3d-wf-papers">
+                            <i class="pc3d-wf-sheet pc3d-wf-sheet--1"><em>PDF</em></i>
+                          </span>
+                          <span class="pc3d-wf-front">
+                            <span class="pc3d-wf-sheen"></span>
+                            <span class="pc3d-wf-plus" id="pc3d-wf-plus">+</span>
+                            <span class="pc3d-wf-count" id="pc3d-cnt-neu"></span>
+                          </span>
+                        </div>
+                        <span class="pc3d-wf-label" id="pc3d-lbl-neu">+ Neuer Ordner</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- DIE 5 ECHTEN WEISSEN A4-3D-PDF-BLÄTTER (+ Doppel-Ablage-Blatt für Dok. 4) -->
                   <div class="pc3d-docs-layer" id="pc3d-docs-layer">
-                    <div class="pc3d-doc pc3d-doc--rule" id="pc3d-doc-aldi" data-pc-doc="aldi">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--warn" data-role="badge">?</span>
-                      <strong class="pc3d-doc-name" data-role="name">img20261015_0001.pdf</strong>
-                      <small class="pc3d-doc-sub" data-role="sub">ALDI-Kassenbon</small>
+                    <!-- Dok 1: ALDI Kassenbon -->
+                    <div class="pc3d-pdf" id="pc3d-doc-aldi" data-pc-doc="aldi" tabindex="0" role="button" aria-label="ALDI Kassenbon inspizieren">
+                      <span class="pc3d-pdf-ear" aria-hidden="true"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-amt">34,80 €</span>
+                      </div>
+                      <div class="pc3d-pdf-body" aria-hidden="true">
+                        <span class="pc3d-pdf-head">ALDI SÜD</span>
+                        <i class="pc3d-pdf-line w-85"></i>
+                        <i class="pc3d-pdf-line w-65"></i>
+                        <i class="pc3d-pdf-line w-75"></i>
+                      </div>
+                      <div class="pc3d-pdf-fname" data-role="name">img20261015_0001.pdf</div>
                     </div>
 
-                    <div class="pc3d-doc pc3d-doc--rule" id="pc3d-doc-stadtwerke" data-pc-doc="stadtwerke">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--warn" data-role="badge">?</span>
-                      <strong class="pc3d-doc-name" data-role="name">img20261015_0002.pdf</strong>
-                      <small class="pc3d-doc-sub" data-role="sub">Stadtwerke-Rechnung</small>
+                    <!-- Dok 2: Stadtwerke Rechnung -->
+                    <div class="pc3d-pdf" id="pc3d-doc-stadtwerke" data-pc-doc="stadtwerke" tabindex="0" role="button" aria-label="Stadtwerke Rechnung inspizieren">
+                      <span class="pc3d-pdf-ear" aria-hidden="true"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-amt">142,50 €</span>
+                      </div>
+                      <div class="pc3d-pdf-body" aria-hidden="true">
+                        <span class="pc3d-pdf-head">Stadtwerke</span>
+                        <i class="pc3d-pdf-line w-90"></i>
+                        <i class="pc3d-pdf-line w-70"></i>
+                        <i class="pc3d-pdf-line w-80"></i>
+                      </div>
+                      <div class="pc3d-pdf-fname" data-role="name">img20261015_0002.pdf</div>
                     </div>
 
-                    <div class="pc3d-doc pc3d-doc--mask" id="pc3d-doc-handwerker" data-pc-doc="handwerker">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--cyan" data-role="badge">IBAN</span>
-                      <strong class="pc3d-doc-name" data-role="name">scan_2026_0003.pdf</strong>
-                      <small class="pc3d-doc-sub" data-role="sub">Handwerker · DE89 3704 …</small>
+                    <!-- Dok 3: Handwerker-Rechnung mit sichtbarer IBAN-Zeile + Live-Schwärzung direkt auf dem Papier -->
+                    <div class="pc3d-pdf pc3d-pdf--iban" id="pc3d-doc-handwerker" data-pc-doc="handwerker" tabindex="0" role="button" aria-label="Handwerker-Rechnung mit IBAN-Schutz inspizieren">
+                      <span class="pc3d-pdf-ear" aria-hidden="true"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-amt">485,00 €</span>
+                      </div>
+                      <div class="pc3d-pdf-body" aria-hidden="true">
+                        <span class="pc3d-pdf-head">Handwerk Müller</span>
+                        <i class="pc3d-pdf-line w-85"></i>
+                        <div class="pc3d-pdf-sensitive">
+                          <span class="pc3d-pdf-iban-txt">IBAN DE89 3704…</span>
+                          <span class="pc3d-pdf-censor"></span>
+                        </div>
+                        <div class="pc3d-pdf-sensitive">
+                          <span class="pc3d-pdf-iban-txt">KARTE 4532 88…</span>
+                          <span class="pc3d-pdf-censor pc3d-pdf-censor--d2"></span>
+                        </div>
+                      </div>
+                      <span class="pc3d-iban-shield" id="pc3d-iban-shield">
+                        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        IBAN geschwärzt
+                      </span>
+                      <div class="pc3d-pdf-fname" data-role="name">scan_2026_0003.pdf</div>
                     </div>
 
-                    <div class="pc3d-doc pc3d-doc--dual" id="pc3d-doc-kfz" data-pc-doc="kfz">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--violet" data-role="badge">2×</span>
-                      <strong class="pc3d-doc-name" data-role="name">scan_2026_0004.pdf</strong>
-                      <small class="pc3d-doc-sub" data-role="sub">Kfz-Versicherung · Doppel</small>
+                    <!-- Dok 4: Kfz-Versicherung (teilt sich nach der Glas-Scheibe in 2 PDF-Blätter!) -->
+                    <div class="pc3d-pdf pc3d-pdf--dual" id="pc3d-doc-kfz" data-pc-doc="kfz" tabindex="0" role="button" aria-label="Kfz-Versicherung Doppel-Ablage inspizieren">
+                      <span class="pc3d-pdf-ear" aria-hidden="true"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-dual-pill">2×</span>
+                      </div>
+                      <div class="pc3d-pdf-body" aria-hidden="true">
+                        <span class="pc3d-pdf-head">Kfz-Beitrag</span>
+                        <i class="pc3d-pdf-line w-90"></i>
+                        <i class="pc3d-pdf-line w-60"></i>
+                        <span class="pc3d-pdf-amt-inline">612,00 €</span>
+                      </div>
+                      <div class="pc3d-pdf-fname" data-role="name">scan_2026_0004.pdf</div>
                     </div>
 
-                    <!-- Zwillings-Kopie für Dok. 4 (spaltet sich im Flug sichtbar ab!) -->
-                    <div class="pc3d-doc pc3d-doc--dual pc3d-doc--clone is-hidden-clone" id="pc3d-doc-kfz-clone" aria-hidden="true">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--violet">KOPIE</span>
-                      <strong class="pc3d-doc-name">2026-11-04_HUK-Kfz.pdf</strong>
-                      <small class="pc3d-doc-sub">→ Versicherungen</small>
+                    <!-- Zweites weißes PDF-Blatt (Kopie von Dok 4 für Versicherungen) -->
+                    <div class="pc3d-pdf pc3d-pdf--clone is-hidden-clone" id="pc3d-doc-kfz-clone" aria-hidden="true">
+                      <span class="pc3d-pdf-ear"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-dual-pill">KOPIE</span>
+                      </div>
+                      <div class="pc3d-pdf-body">
+                        <span class="pc3d-pdf-head">Kfz-Beitrag</span>
+                        <i class="pc3d-pdf-line w-90"></i>
+                        <i class="pc3d-pdf-line w-60"></i>
+                        <span class="pc3d-pdf-amt-inline">612,00 €</span>
+                      </div>
+                      <div class="pc3d-pdf-fname">2026-11-04_HUK-Kfz.pdf</div>
                     </div>
 
-                    <div class="pc3d-doc pc3d-doc--vision" id="pc3d-doc-handbuch" data-pc-doc="handbuch">
-                      <span class="pc3d-doc-badge pc3d-doc-badge--amber" data-role="badge">IMG</span>
-                      <strong class="pc3d-doc-name" data-role="name">foto_scan_0005.pdf</strong>
-                      <small class="pc3d-doc-sub" data-role="sub">Bild-Scan · Vision S. 1</small>
+                    <!-- Dok 5: Reiner Bild-Scan mit kleinem Foto-/Kamera-Symbol -->
+                    <div class="pc3d-pdf pc3d-pdf--photo" id="pc3d-doc-handbuch" data-pc-doc="handbuch" tabindex="0" role="button" aria-label="Bild-Scan Handbuch inspizieren">
+                      <span class="pc3d-pdf-ear" aria-hidden="true"></span>
+                      <div class="pc3d-pdf-top">
+                        <span class="pc3d-pdf-badge">PDF</span>
+                        <span class="pc3d-pdf-photo-tag">FOTO</span>
+                      </div>
+                      <div class="pc3d-pdf-body" aria-hidden="true">
+                        <div class="pc3d-pdf-cambox">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </div>
+                        <i class="pc3d-pdf-line w-70"></i>
+                      </div>
+                      <div class="pc3d-pdf-fname" data-role="name">foto_scan_0005.pdf</div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Orbit-Hinweis links & Reset-Buttons rechts -->
-                <div class="dm3d-orbit-bar">
-                  <span class="dm3d-orbit-hint" id="pc3d-orbit-hint">⟲ Mit linker Maustaste frei drehen</span>
-                  <div class="dm3d-orbit-actions">
-                    <button type="button" class="dm3d-reset-view-btn" id="pc3d-reset-demo-btn" title="Start-Chaos &amp; Einstellungen zurücksetzen">
+                <!-- Orbit-Hinweis links & Reset-Buttons rechts (heller Studio-Stil) -->
+                <div class="pc3d-orbit-bar">
+                  <span class="pc3d-orbit-hint" id="pc3d-orbit-hint">⟲ Mit linker Maustaste frei drehen</span>
+                  <div class="pc3d-orbit-actions">
+                    <button type="button" class="pc3d-reset-btn" id="pc3d-reset-demo-btn" title="Start-Chaos wiederherstellen">
                       ⟲ Werte / Demo zurücksetzen
                     </button>
-                    <button type="button" class="dm3d-reset-view-btn" id="pc3d-reset-view-btn" title="Nur 3D-Kamerawinkel zurücksetzen">
+                    <button type="button" class="pc3d-reset-btn" id="pc3d-reset-view-btn" title="Nur 3D-Kamerawinkel zurücksetzen">
                       ↺ Ansicht zurücksetzen
                     </button>
                   </div>
@@ -2475,9 +2590,8 @@ Projektleitung</div>
               </div>
             </div>
 
-            <!-- INTERAKTIVE STEUERUNG UNTER DER 3D-BÜHNE -->
+            <!-- RADIKAL AUFGERÄUMTE STEUERUNG: GENAU DIE 3 HAUPT-AKTIONSBUTTONS -->
             <div class="pc3d-controls">
-              <!-- 3 Haupt-Schritt-Buttons -->
               <div class="pc3d-action-bar" role="group" aria-label="PaperCraft Sortier-Steuerung">
                 <button type="button" class="pc3d-action-btn pc3d-action-btn--dryrun" id="pc3d-btn-dryrun">
                   <span class="pc3d-step-badge">1</span>
@@ -2491,57 +2605,6 @@ Projektleitung</div>
                   <span class="pc3d-step-badge">3</span>
                   <span>1-Klick-Undo</span>
                 </button>
-              </div>
-
-              <!-- 5 klickbare Dokument-Chips + 1-Zeilen-Inspektionsleiste -->
-              <div class="pc3d-inspector-box">
-                <div class="pc3d-doc-chips" role="group" aria-label="Einzelnes Dokument inspizieren">
-                  <button type="button" class="pc3d-doc-chip" data-pc-chip="aldi">
-                    <span class="pc3d-chip-dot pc3d-chip-dot--green" data-role="chip-dot"></span>
-                    <span>1. ALDI-Bon</span>
-                  </button>
-                  <button type="button" class="pc3d-doc-chip" data-pc-chip="stadtwerke">
-                    <span class="pc3d-chip-dot pc3d-chip-dot--green" data-role="chip-dot"></span>
-                    <span>2. Stadtwerke</span>
-                  </button>
-                  <button type="button" class="pc3d-doc-chip is-active" data-pc-chip="handwerker">
-                    <span class="pc3d-chip-dot pc3d-chip-dot--cyan"></span>
-                    <span>3. Handwerker (IBAN)</span>
-                  </button>
-                  <button type="button" class="pc3d-doc-chip" data-pc-chip="kfz">
-                    <span class="pc3d-chip-dot pc3d-chip-dot--violet"></span>
-                    <span>4. Kfz (2× Ablage)</span>
-                  </button>
-                  <button type="button" class="pc3d-doc-chip" data-pc-chip="handbuch">
-                    <span class="pc3d-chip-dot pc3d-chip-dot--amber"></span>
-                    <span>5. Bild-Scan (Vision)</span>
-                  </button>
-                </div>
-
-                <div class="pc3d-inspect-line" id="pc3d-inspect-line" aria-live="polite">
-                  <span class="pc3d-ins-tag">Vorher:</span>
-                  <code id="pc3d-ins-before">scan_2026_0003.pdf</code>
-                  <span class="pc3d-ins-arrow">→</span>
-                  <span class="pc3d-ins-mask" id="pc3d-ins-mid">Maskiert: [IBAN] [KARTE]</span>
-                  <span class="pc3d-ins-arrow">→</span>
-                  <span class="pc3d-ins-tag">Nachher:</span>
-                  <code class="pc3d-ins-after" id="pc3d-ins-after">2026-11-12_Handwerker-Mueller_485-00EUR.pdf</code>
-                  <span class="pc3d-ins-arrow">→</span>
-                  <strong class="pc3d-ins-dest" id="pc3d-ins-dest">Rechnungen / 2026</strong>
-                </div>
-              </div>
-
-              <!-- Toggle „Lokale Regeln aktiv“ (An / Aus) -->
-              <div class="pc3d-rules-bar">
-                <label class="pc3d-toggle-wrap" for="pc3d-rules-toggle">
-                  <input type="checkbox" id="pc3d-rules-toggle" class="pc3d-toggle-input" checked />
-                  <span class="pc3d-toggle-track" aria-hidden="true"><span class="pc3d-toggle-thumb"></span></span>
-                  <span class="pc3d-toggle-label">
-                    <strong>Lokale Regeln aktiv</strong>
-                    <small id="pc3d-rules-status">ALDI &amp; Stadtwerke laufen in &lt; 1 ms offline ohne KI-Aufruf</small>
-                  </span>
-                </label>
-                <span class="pc3d-rules-hint">Jeder KI-Treffer mit 1 Klick als lokale Regel in <code>rules.yaml</code> speicherbar</span>
               </div>
             </div>
           </div>
@@ -4109,8 +4172,13 @@ Projektleitung</div>
       const inboxCount = host.querySelector("#pc3d-inbox-count");
       const manifestPill = host.querySelector("#pc3d-manifest-pill");
 
-      const laneRules = host.querySelector("#pc3d-lane-rules");
-      const maskLens = host.querySelector("#pc3d-mask-lens");
+      const glassGate = host.querySelector("#pc3d-glass-gate");
+      const tooltipEl = host.querySelector("#pc3d-doc-tooltip");
+      const ttRaw = host.querySelector("#pc3d-tt-raw");
+      const ttClean = host.querySelector("#pc3d-tt-clean");
+      const ttBadge = host.querySelector("#pc3d-tt-badge");
+      const ttDest = host.querySelector("#pc3d-tt-dest");
+
       const folderAlltag = host.querySelector("#pc3d-folder-alltag");
       const folderRechnungen = host.querySelector("#pc3d-folder-rechnungen");
       const folderVersich = host.querySelector("#pc3d-folder-versicherungen");
@@ -4119,105 +4187,87 @@ Projektleitung</div>
       const cntRechnungen = host.querySelector("#pc3d-cnt-rechnungen");
       const cntVersich = host.querySelector("#pc3d-cnt-versicherungen");
       const cntNeu = host.querySelector("#pc3d-cnt-neu");
+      const lblNeu = host.querySelector("#pc3d-lbl-neu");
 
       const btnDryRun = host.querySelector("#pc3d-btn-dryrun");
       const btnSort = host.querySelector("#pc3d-btn-sort");
       const btnUndo = host.querySelector("#pc3d-btn-undo");
-      const docChips = host.querySelectorAll("[data-pc-chip]");
-      const rulesToggle = host.querySelector("#pc3d-rules-toggle");
-      const rulesStatus = host.querySelector("#pc3d-rules-status");
-
-      const insBefore = host.querySelector("#pc3d-ins-before");
-      const insMid = host.querySelector("#pc3d-ins-mid");
-      const insAfter = host.querySelector("#pc3d-ins-after");
-      const insDest = host.querySelector("#pc3d-ins-dest");
 
       const kfzClone = host.querySelector("#pc3d-doc-kfz-clone");
 
+      // 5 echte weiße A4-PDFs links -> 1 Glas-Prüfscheibe -> 4 gelbe 3D-Windows-Ordner rechts
       const PC_DOCS = {
         aldi: {
           el: host.querySelector("#pc3d-doc-aldi"),
           paths: [host.querySelector("#pc3d-path-aldi")],
           folders: [folderAlltag],
           rawName: "img20261015_0001.pdf",
-          rawSub: "ALDI-Kassenbon",
-          rawBadge: "?",
-          sortedName: "2026-10-15_ALDI-Sued_34-80EUR.pdf",
-          sortedSub: "→ Alltag / Kassenbons",
+          sortedName: "2026-10-15_ALDI_34€.pdf",
+          tooltipNote: "Automatisch erkannt",
           dest: "Alltag / Kassenbons",
-          isRuleEligible: true,
-          chaos: { tx: -244, ty: -76, tz: 32, rz: -13, rx: 6, ry: 4, sc: 1 },
-          dock: { tx: 226, ty: -82, tz: 36, rz: 0, rx: 0, ry: 0, sc: 0.78 },
-          pathRule: "M 105 64 C 210 64, 240 84, 340 84 C 425 84, 465 56, 558 56",
-          pathAi: "M 105 64 C 210 64, 245 174, 340 174 C 425 174, 465 56, 558 56"
+          chaos: { tx: -264, ty: -78, tz: 14, rz: -9, rx: 4, ry: 3, sc: 1 },
+          gateY: -22,
+          entry: { tx: 162, ty: -82, tz: 24, rz: 0, rx: 0, ry: 0, sc: 0.68 },
+          tuck: { tx: 162, ty: -58, tz: 6, rz: 0, rx: 0, ry: 0, sc: 0.5 }
         },
         stadtwerke: {
           el: host.querySelector("#pc3d-doc-stadtwerke"),
           paths: [host.querySelector("#pc3d-path-stadtwerke")],
           folders: [folderRechnungen],
           rawName: "img20261015_0002.pdf",
-          rawSub: "Stadtwerke-Rechnung",
-          rawBadge: "?",
-          sortedName: "2026-10-15_Stadtwerke_142-50EUR.pdf",
-          sortedSub: "→ Rechnungen / 2026",
+          sortedName: "2026-10-15_Stadtwerke.pdf",
+          tooltipNote: "Automatisch erkannt",
           dest: "Rechnungen / 2026",
-          isRuleEligible: true,
-          chaos: { tx: -218, ty: -36, tz: 12, rz: 10, rx: -5, ry: -4, sc: 1 },
-          dock: { tx: 226, ty: -36, tz: 30, rz: 0, rx: 0, ry: 0, sc: 0.78 },
-          pathRule: "M 122 104 C 215 104, 245 84, 340 84 C 425 84, 465 112, 558 112",
-          pathAi: "M 122 104 C 215 104, 245 174, 340 174 C 425 174, 465 112, 558 112"
+          chaos: { tx: -164, ty: -74, tz: 18, rz: 7, rx: -3, ry: -4, sc: 1 },
+          gateY: -10,
+          entry: { tx: 276, ty: -82, tz: 24, rz: 0, rx: 0, ry: 0, sc: 0.68 },
+          tuck: { tx: 276, ty: -58, tz: 6, rz: 0, rx: 0, ry: 0, sc: 0.5 }
         },
         handwerker: {
           el: host.querySelector("#pc3d-doc-handwerker"),
           paths: [host.querySelector("#pc3d-path-handwerker")],
           folders: [folderRechnungen],
           rawName: "scan_2026_0003.pdf",
-          rawSub: "Handwerker · DE89 3704 …",
-          rawBadge: "IBAN",
-          sortedName: "2026-11-12_Handwerker-Mueller_485-00EUR.pdf",
-          sortedSub: "✓ IBAN maskiert · Rechnungen",
+          sortedName: "2026-11-12_Handwerker_485€.pdf",
+          tooltipNote: "IBAN geschwärzt",
           dest: "Rechnungen / 2026",
-          isRuleEligible: false,
-          midLabel: "Maskiert: [IBAN] [KARTE]",
-          chaos: { tx: -246, ty: 6, tz: 46, rz: -9, rx: 4, ry: 7, sc: 1 },
-          dock: { tx: 226, ty: -20, tz: 42, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+          chaos: { tx: -214, ty: 2, tz: 44, rz: -4, rx: 3, ry: 5, sc: 1.02 },
+          gateY: 2,
+          entry: { tx: 276, ty: -80, tz: 28, rz: 0, rx: 0, ry: 0, sc: 0.68 },
+          tuck: { tx: 276, ty: -56, tz: 8, rz: 0, rx: 0, ry: 0, sc: 0.5 }
         },
         kfz: {
           el: host.querySelector("#pc3d-doc-kfz"),
           paths: [host.querySelector("#pc3d-path-kfz-a"), host.querySelector("#pc3d-path-kfz-b")],
           folders: [folderRechnungen, folderVersich],
           rawName: "scan_2026_0004.pdf",
-          rawSub: "Kfz-Versicherung · Doppel",
-          rawBadge: "2×",
-          sortedName: "2026-11-04_HUK-Kfz-Beitrag_612-00EUR.pdf",
-          sortedSub: "2× Rechnungen + Versicherungen",
-          dest: "Rechnungen / 2026 + Versicherungen (Kopie)",
-          isRuleEligible: false,
-          midLabel: "Doppel-Ablage: 2 Zielordner",
-          chaos: { tx: -214, ty: 48, tz: 22, rz: 11, rx: -4, ry: -6, sc: 1 },
-          dock: { tx: 226, ty: -4, tz: 52, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+          sortedName: "2026-11-04_HUK-Kfz_612€.pdf",
+          tooltipNote: "Doppel-Ablage (2×)",
+          dest: "Rechnungen + Versicherungen",
+          chaos: { tx: -264, ty: 78, tz: 16, rz: -8, rx: -3, ry: 3, sc: 1 },
+          gateY: 14,
+          entry: { tx: 276, ty: -78, tz: 30, rz: 0, rx: 0, ry: 0, sc: 0.68 },
+          tuck: { tx: 276, ty: -54, tz: 10, rz: 0, rx: 0, ry: 0, sc: 0.5 }
         },
         handbuch: {
           el: host.querySelector("#pc3d-doc-handbuch"),
           paths: [host.querySelector("#pc3d-path-handbuch")],
           folders: [folderNeu],
           rawName: "foto_scan_0005.pdf",
-          rawSub: "Bild-Scan · Vision S. 1",
-          rawBadge: "IMG",
-          sortedName: "2026-11-18_Bosch-Waschmaschine_Handbuch.pdf",
-          sortedSub: "→ + Anleitungen / Neugerät",
-          dest: "+ Neuer Ordner: Anleitungen / Neugerät",
-          isRuleEligible: false,
-          midLabel: "Vision-Auge S. 1 · Neuer Ordner",
-          chaos: { tx: -242, ty: 88, tz: 6, rz: -14, rx: 5, ry: 3, sc: 1 },
-          dock: { tx: 226, ty: 94, tz: 36, rz: 0, rx: 0, ry: 0, sc: 0.78 }
+          sortedName: "2026-11-18_Bosch_Handbuch.pdf",
+          tooltipNote: "Bild-Scan · Neuer Ordner",
+          dest: "Anleitungen / Neugerät",
+          chaos: { tx: -164, ty: 78, tz: 24, rz: 9, rx: 4, ry: -4, sc: 1 },
+          gateY: 26,
+          entry: { tx: 276, ty: 34, tz: 24, rz: 0, rx: 0, ry: 0, sc: 0.68 },
+          tuck: { tx: 276, ty: 56, tz: 6, rz: 0, rx: 0, ry: 0, sc: 0.5 }
         }
       };
 
       const DOC_KEYS = ["aldi", "stadtwerke", "handwerker", "kfz", "handbuch"];
+      const ALL_FOLDERS = [folderAlltag, folderRechnungen, folderVersich, folderNeu];
       let phase = "chaos"; // chaos | dryrun | sorting | sorted | undone
-      let rulesEnabled = true;
-      let focusedKey = "handwerker";
+      let pinnedKey = null;
       let animTimers = [];
 
       const clearAnimTimers = () => {
@@ -4236,93 +4286,59 @@ Projektleitung</div>
         el.style.setProperty("--sc", String(p.sc));
       };
 
-      const setDocLabelMode = (key, sortedMode) => {
+      const setDocState = (key, { renamed = false, redacted = false, tucked = false } = {}) => {
         const d = PC_DOCS[key];
         if (!d || !d.el) return;
         const nameEl = d.el.querySelector('[data-role="name"]');
-        const subEl = d.el.querySelector('[data-role="sub"]');
-        const badgeEl = d.el.querySelector('[data-role="badge"]');
-        d.el.classList.toggle("is-sorted", sortedMode);
-        if (nameEl) nameEl.textContent = sortedMode ? d.sortedName : d.rawName;
-        if (subEl) subEl.textContent = sortedMode ? d.sortedSub : d.rawSub;
-        if (badgeEl) badgeEl.textContent = sortedMode ? "✓" : d.rawBadge;
+        d.el.classList.toggle("is-renamed", renamed);
+        d.el.classList.toggle("is-redacted", redacted);
+        d.el.classList.toggle("is-tucked", tucked);
+        if (nameEl) nameEl.textContent = renamed ? d.sortedName : d.rawName;
       };
 
-      const updateRulesVisuals = () => {
-        if (laneRules) laneRules.classList.toggle("is-disabled", !rulesEnabled);
-        if (rulesStatus) {
-          rulesStatus.textContent = rulesEnabled
-            ? "ALDI & Stadtwerke laufen in < 1 ms offline ohne KI-Aufruf"
-            : "Regeln pausiert: Alle 5 Dokumente laufen über die KI-/Masken-Spur";
-        }
-
-        // Dynamisches Umleiten der Laser-Pfade für ALDI & Stadtwerke
-        ["aldi", "stadtwerke"].forEach((k) => {
-          const d = PC_DOCS[k];
-          const pathEl = d.paths[0];
-          if (pathEl) {
-            pathEl.setAttribute("d", rulesEnabled ? d.pathRule : d.pathAi);
-            pathEl.classList.toggle("pc3d-beam--green", rulesEnabled);
-            pathEl.classList.toggle("pc3d-beam--cyan", !rulesEnabled);
-          }
-          const chipDot = host.querySelector(`[data-pc-chip="${k}"] [data-role="chip-dot"]`);
-          if (chipDot) {
-            chipDot.classList.toggle("pc3d-chip-dot--green", rulesEnabled);
-            chipDot.classList.toggle("pc3d-chip-dot--cyan", !rulesEnabled);
-          }
-        });
-
-        if (counterSub) {
-          if (phase === "sorted") {
-            counterSub.textContent = "Manifest runs/2026-11.json";
-          } else {
-            counterSub.textContent = rulesEnabled
-              ? "2× Regel (0 ms) · 3× KI/Maske"
-              : "0× Regel · 5× KI/Maske";
-          }
-        }
-
-        updateInspector(focusedKey);
+      const triggerGlassScan = () => {
+        if (!glassGate) return;
+        glassGate.classList.remove("is-scanning");
+        void glassGate.offsetWidth;
+        glassGate.classList.add("is-scanning");
       };
 
-      const updateInspector = (key) => {
-        focusedKey = key;
+      const showDocTooltip = (key) => {
         const d = PC_DOCS[key];
-        if (!d) return;
+        if (!d) {
+          DOC_KEYS.forEach((k) => {
+            PC_DOCS[k].el?.classList.remove("is-focused");
+            PC_DOCS[k].paths.forEach((p) => p?.classList.remove("is-focused"));
+          });
+          ALL_FOLDERS.forEach((f) => f?.classList.remove("is-lit"));
+          tooltipEl?.classList.remove("is-visible");
+          if (folderNeu && phase === "chaos") {
+            folderNeu.classList.remove("is-preview");
+            folderNeu.classList.add("is-ghost");
+          }
+          return;
+        }
 
-        docChips.forEach((c) => c.classList.toggle("is-active", c.getAttribute("data-pc-chip") === key));
         DOC_KEYS.forEach((k) => {
-          const item = PC_DOCS[k];
           const isFocus = k === key;
-          item.el?.classList.toggle("is-focused", isFocus);
-          item.paths.forEach((p) => p?.classList.toggle("is-focused", isFocus));
+          PC_DOCS[k].el?.classList.toggle("is-focused", isFocus);
+          PC_DOCS[k].paths.forEach((p) => p?.classList.toggle("is-focused", isFocus));
         });
 
-        [folderAlltag, folderRechnungen, folderVersich, folderNeu].forEach((f) => f?.classList.remove("is-lit"));
+        ALL_FOLDERS.forEach((f) => f?.classList.remove("is-lit"));
         d.folders.forEach((f) => f?.classList.add("is-lit"));
 
-        // Live IBAN-Schwärzungslinse bei Fokus auf Dokument 3 (Handwerker) aktivieren
-        if (maskLens && phase !== "sorting") {
-          maskLens.classList.toggle("is-active", key === "handwerker");
-        }
-
-        // Neuer Ordner als warm-orange Vorschau zeigen bei Fokus auf Dok 5 oder im Dry-Run
         if (folderNeu && phase !== "sorted" && phase !== "sorting") {
           const preview = key === "handbuch" || phase === "dryrun";
           folderNeu.classList.toggle("is-preview", preview);
           folderNeu.classList.toggle("is-ghost", !preview);
         }
 
-        if (insBefore) insBefore.textContent = d.rawName;
-        if (insMid) {
-          if (d.isRuleEligible) {
-            insMid.textContent = rulesEnabled ? "Lokale Regel (< 1 ms)" : "KI-Fallback (Regeln aus)";
-          } else {
-            insMid.textContent = d.midLabel;
-          }
-        }
-        if (insAfter) insAfter.textContent = d.sortedName;
-        if (insDest) insDest.textContent = d.dest;
+        if (ttRaw) ttRaw.textContent = d.rawName;
+        if (ttClean) ttClean.textContent = d.sortedName;
+        if (ttBadge) ttBadge.textContent = d.tooltipNote;
+        if (ttDest) ttDest.textContent = `📁 ${d.dest}`;
+        tooltipEl?.classList.add("is-visible");
       };
 
       const setPhaseHud = (nextPhase) => {
@@ -4334,56 +4350,86 @@ Projektleitung</div>
         if (btnUndo) btnUndo.disabled = nextPhase !== "sorted";
 
         if (nextPhase === "chaos") {
-          if (statusText) statusText.textContent = "EINGANG · 5 UNSORTIERTE SCANS";
+          if (statusText) statusText.textContent = "EINGANG · 5 UNSORTIERTE PDFS";
           if (counterMain) counterMain.textContent = "0 Dateien verändert";
-          if (inboxCount) inboxCount.textContent = "5 Scans unsortiert";
+          if (counterSub) counterSub.textContent = "Tipp: PDF anklicken oder Bühne drehen";
+          if (inboxCount) inboxCount.textContent = "5 PDFs unsortiert";
           manifestPill?.classList.add("is-hidden");
         } else if (nextPhase === "dryrun") {
           if (statusText) statusText.textContent = "DRY-RUN BEREIT · VORSCHAU AKTIV";
           if (counterMain) counterMain.textContent = "0 Dateien verändert";
-          if (inboxCount) inboxCount.textContent = "5 Scans (unverändert)";
+          if (counterSub) counterSub.textContent = "Zielordner & Umbenennung vorab geprüft";
+          if (inboxCount) inboxCount.textContent = "5 PDFs (unverändert)";
           manifestPill?.classList.add("is-hidden");
         } else if (nextPhase === "sorting") {
-          if (statusText) statusText.textContent = "SORTIERUNG & DATENSCHUTZ-MASKE LÄUFT …";
-          if (counterMain) counterMain.textContent = "Verarbeite 5 Scans …";
+          if (statusText) statusText.textContent = "ANALYSE & DATENSCHUTZ LÄUFT …";
+          if (counterMain) counterMain.textContent = "Sortiere 5 PDFs in Windows-Ordner …";
+          if (counterSub) counterSub.textContent = "IBAN-Schutz & Umbenennung aktiv";
         } else if (nextPhase === "sorted") {
           if (statusText) statusText.textContent = "ARCHIV SORTIERT · 0 FEHLER";
-          if (counterMain) counterMain.textContent = "5 Dateien sortiert · 6 Ablagen";
+          if (counterMain) counterMain.textContent = "5 PDFs sortiert · 6 Ablagen";
+          if (counterSub) counterSub.textContent = "Protokoll runs/2026-11.json · Undo bereit";
           if (inboxCount) inboxCount.textContent = "Eingang: 0 Dateien";
           manifestPill?.classList.remove("is-hidden");
         } else if (nextPhase === "undone") {
-          if (statusText) statusText.textContent = "UNDO WIEDERHERGESTELLT · 5 SCANS";
+          if (statusText) statusText.textContent = "UNDO WIEDERHERGESTELLT · 5 PDFS";
           if (counterMain) counterMain.textContent = "0 Dateien verändert";
-          if (inboxCount) inboxCount.textContent = "5 Scans wiederhergestellt";
+          if (counterSub) counterSub.textContent = "Ausgangszustand 1:1 wiederhergestellt";
+          if (inboxCount) inboxCount.textContent = "5 PDFs wiederhergestellt";
           manifestPill?.classList.add("is-hidden");
         }
-
-        updateRulesVisuals();
       };
 
-      const resetToChaosImmediate = (nextPhase = "chaos") => {
-        clearAnimTimers();
-        DOC_KEYS.forEach((k) => {
-          setDocTransform(PC_DOCS[k].el, PC_DOCS[k].chaos);
-          setDocLabelMode(k, false);
+      const resetFolders = () => {
+        ALL_FOLDERS.forEach((f) => {
+          f?.classList.remove("is-receiving", "is-filled", "is-lit");
         });
-        if (kfzClone) {
-          kfzClone.classList.add("is-hidden-clone");
-          setDocTransform(kfzClone, { tx: 0, ty: 34, tz: 30, rz: 0, rx: 0, ry: 0, sc: 0.72 });
-        }
-        if (cntAlltag) cntAlltag.textContent = "0 neu";
-        if (cntRechnungen) cntRechnungen.textContent = "0 neu";
-        if (cntVersich) cntVersich.textContent = "Kopie-Ziel";
-        if (cntNeu) cntNeu.textContent = "Vorschlag";
         if (folderNeu) {
           folderNeu.classList.remove("is-created", "is-preview");
           folderNeu.classList.add("is-ghost");
         }
-        setPhaseHud(nextPhase);
-        updateInspector(focusedKey);
+        if (cntAlltag) cntAlltag.textContent = "";
+        if (cntRechnungen) cntRechnungen.textContent = "";
+        if (cntVersich) cntVersich.textContent = "";
+        if (cntNeu) cntNeu.textContent = "";
+        if (lblNeu) lblNeu.textContent = "+ Neuer Ordner";
       };
 
-      // Schritt 1: Dry-Run prüfen (Stapel bleibt unverändert, Laser-Vorschau an!)
+      const resetToChaosImmediate = (nextPhase = "chaos") => {
+        clearAnimTimers();
+        pinnedKey = null;
+        glassGate?.classList.remove("is-scanning");
+        DOC_KEYS.forEach((k) => {
+          setDocTransform(PC_DOCS[k].el, PC_DOCS[k].chaos);
+          setDocState(k, { renamed: false, redacted: false, tucked: false });
+        });
+        if (kfzClone) {
+          kfzClone.classList.add("is-hidden-clone");
+          kfzClone.classList.remove("is-tucked", "is-renamed");
+          setDocTransform(kfzClone, { tx: 0, ty: 14, tz: 34, rz: 0, rx: 0, ry: 0, sc: 0.72 });
+        }
+        resetFolders();
+        setPhaseHud(nextPhase);
+        showDocTooltip(null);
+      };
+
+      const finalizeSortedFolders = () => {
+        ALL_FOLDERS.forEach((f) => {
+          f?.classList.remove("is-receiving");
+          f?.classList.add("is-filled");
+        });
+        if (folderNeu) {
+          folderNeu.classList.remove("is-ghost", "is-preview");
+          folderNeu.classList.add("is-created", "is-filled");
+        }
+        if (lblNeu) lblNeu.textContent = "Anleitungen / Neugerät";
+        if (cntAlltag) cntAlltag.textContent = "+1";
+        if (cntRechnungen) cntRechnungen.textContent = "+3";
+        if (cntVersich) cntVersich.textContent = "+1";
+        if (cntNeu) cntNeu.textContent = "+1";
+      };
+
+      // Schritt 1: Dry-Run prüfen (feine gestrichelte Ziellinien, noch keine Datei bewegt)
       if (btnDryRun) {
         btnDryRun.addEventListener("click", () => {
           if (phase === "sorted" || phase === "sorting") {
@@ -4395,15 +4441,17 @@ Projektleitung</div>
             folderNeu.classList.remove("is-ghost", "is-created");
             folderNeu.classList.add("is-preview");
           }
-          if (maskLens) maskLens.classList.add("is-active");
+          triggerGlassScan();
         });
       }
 
-      // Schritt 2: Jetzt sortieren (2-Sekunden-Choreografie inkl. IBAN-Maske, 2× Kopie & neuem Ordner)
+      // Schritt 2: Jetzt sortieren (weiße PDFs durch Glas-Prüfscheibe in aufklappende gelbe Windows-Ordner)
       if (btnSort) {
         btnSort.addEventListener("click", () => {
           if (phase === "sorting" || phase === "sorted") return;
           clearAnimTimers();
+          pinnedKey = null;
+          showDocTooltip(null);
           setPhaseHud("sorting");
 
           const prefersReduced =
@@ -4411,154 +4459,209 @@ Projektleitung</div>
 
           if (prefersReduced) {
             DOC_KEYS.forEach((k) => {
-              setDocTransform(PC_DOCS[k].el, PC_DOCS[k].dock);
-              setDocLabelMode(k, true);
+              setDocTransform(PC_DOCS[k].el, PC_DOCS[k].tuck);
+              setDocState(k, { renamed: true, redacted: k === "handwerker", tucked: true });
             });
             if (kfzClone) {
               kfzClone.classList.remove("is-hidden-clone");
-              setDocTransform(kfzClone, { tx: 226, ty: 36, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.78 });
+              kfzClone.classList.add("is-renamed", "is-tucked");
+              setDocTransform(kfzClone, { tx: 162, ty: 56, tz: 6, rz: 0, rx: 0, ry: 0, sc: 0.5 });
             }
-            if (folderNeu) {
-              folderNeu.classList.remove("is-ghost", "is-preview");
-              folderNeu.classList.add("is-created");
-            }
-            if (cntAlltag) cntAlltag.textContent = "1 neu";
-            if (cntRechnungen) cntRechnungen.textContent = "3 neu";
-            if (cntVersich) cntVersich.textContent = "1 Kopie";
-            if (cntNeu) cntNeu.textContent = "1 neu";
+            finalizeSortedFolders();
             setPhaseHud("sorted");
             return;
           }
 
-          // Gestaffelter Flug durch die jeweilige Schleusen-Spur
+          // Gestaffelter Flug aller 5 weißen PDF-Blätter durch die zentrale Glas-Prüfscheibe
           DOC_KEYS.forEach((k, idx) => {
             const d = PC_DOCS[k];
-            const useGreenLane = d.isRuleEligible && rulesEnabled;
-            const gateY = useGreenLane ? -56 : 34;
+            const t0 = idx * 240;
 
-            // Phase A: Abheben & ausrichten in die Schleuse
+            // Phase A: Blatt fliegt in die Glas-Prüfscheibe -> Scan-Lichtstreifen fährt drüber
             animTimers.push(
               setTimeout(() => {
-                setDocTransform(d.el, { tx: 0, ty: gateY, tz: 34, rz: 0, rx: 0, ry: 0, sc: 0.94 });
-                if (k === "handwerker" && maskLens) {
-                  maskLens.classList.remove("is-active");
-                  void maskLens.offsetWidth;
-                  maskLens.classList.add("is-active");
-                }
-              }, idx * 165)
+                setDocTransform(d.el, { tx: 0, ty: d.gateY, tz: 44, rz: 0, rx: 0, ry: 0, sc: 1.04 });
+                triggerGlassScan();
+              }, t0)
             );
 
-            // Phase B: Zielordner ansteuern (+ Klon-Abspaltung bei Dok 4, neuer Ordner bei Dok 5)
+            // Phase B: Direkt in der Scheibe springt der Dateiname um (+ IBAN-Schwärzung bei Dok 3, + 2. PDF bei Dok 4)
             animTimers.push(
               setTimeout(() => {
-                setDocLabelMode(k, true);
-                setDocTransform(d.el, d.dock);
-
-                if (k === "kfz" && kfzClone) {
-                  setDocTransform(kfzClone, { tx: 18, ty: 34, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.88 });
-                  kfzClone.classList.remove("is-hidden-clone");
-                  animTimers.push(
-                    setTimeout(() => {
-                      setDocTransform(kfzClone, { tx: 226, ty: 36, tz: 38, rz: 0, rx: 0, ry: 0, sc: 0.78 });
-                    }, 70)
-                  );
-                }
-
+                setDocState(k, { renamed: true, redacted: k === "handwerker", tucked: false });
                 if (k === "handbuch" && folderNeu) {
                   folderNeu.classList.remove("is-ghost", "is-preview");
                   folderNeu.classList.add("is-created");
+                  if (lblNeu) lblNeu.textContent = "Anleitungen / Neugerät";
                 }
-              }, idx * 165 + 640)
+                d.folders.forEach((f) => f?.classList.add("is-receiving"));
+              }, t0 + 360)
+            );
+
+            // Phase C: Blatt gleitet zum geöffneten gelben Windows-Ordner (und Klon spaltet sich sichtbar ab!)
+            animTimers.push(
+              setTimeout(() => {
+                setDocTransform(d.el, d.entry);
+
+                if (k === "kfz" && kfzClone) {
+                  setDocTransform(kfzClone, { tx: 18, ty: 18, tz: 48, rz: 4, rx: 0, ry: 0, sc: 0.96 });
+                  kfzClone.classList.remove("is-hidden-clone", "is-tucked");
+                  kfzClone.classList.add("is-renamed");
+                  animTimers.push(
+                    setTimeout(() => {
+                      setDocTransform(kfzClone, { tx: 162, ty: 34, tz: 24, rz: 0, rx: 0, ry: 0, sc: 0.68 });
+                    }, 90)
+                  );
+                  animTimers.push(
+                    setTimeout(() => {
+                      setDocTransform(kfzClone, { tx: 162, ty: 56, tz: 6, rz: 0, rx: 0, ry: 0, sc: 0.5 });
+                      kfzClone.classList.add("is-tucked");
+                      folderVersich?.classList.remove("is-receiving");
+                      folderVersich?.classList.add("is-filled");
+                      if (cntVersich) cntVersich.textContent = "+1";
+                    }, 520)
+                  );
+                }
+              }, t0 + 680)
+            );
+
+            // Phase D: Blatt gleitet in die Ordnertasche hinein -> weiße Papierkante schaut aus dem gelben Ordner raus
+            animTimers.push(
+              setTimeout(() => {
+                setDocTransform(d.el, d.tuck);
+                setDocState(k, { renamed: true, redacted: k === "handwerker", tucked: true });
+                d.folders.forEach((f) => {
+                  if (f !== folderVersich) {
+                    f?.classList.remove("is-receiving");
+                    f?.classList.add("is-filled");
+                  }
+                });
+                if (k === "aldi" && cntAlltag) cntAlltag.textContent = "+1";
+                if (k === "stadtwerke" && cntRechnungen) cntRechnungen.textContent = "+1";
+                if (k === "handwerker" && cntRechnungen) cntRechnungen.textContent = "+2";
+                if (k === "kfz" && cntRechnungen) cntRechnungen.textContent = "+3";
+                if (k === "handbuch" && cntNeu) cntNeu.textContent = "+1";
+              }, t0 + 1060)
             );
           });
 
-          // Abschluss nach ~1,9 Sek.
+          // Abschluss
           animTimers.push(
             setTimeout(() => {
-              if (cntAlltag) cntAlltag.textContent = "1 neu";
-              if (cntRechnungen) cntRechnungen.textContent = "3 neu";
-              if (cntVersich) cntVersich.textContent = "1 Kopie";
-              if (cntNeu) cntNeu.textContent = "1 neu";
+              glassGate?.classList.remove("is-scanning");
+              finalizeSortedFolders();
               setPhaseHud("sorted");
-            }, 1780)
+            }, 2250)
           );
         });
       }
 
-      // Schritt 3: 1-Klick-Undo (sichtbar rückwärts abspulen!)
+      // Schritt 3: 1-Klick-Undo (alle weißen PDFs gleiten rückwärts aus den gelben Windows-Ordnern zurück ins Chaos)
       if (btnUndo) {
         btnUndo.addEventListener("click", () => {
           if (phase !== "sorted") return;
           clearAnimTimers();
+          pinnedKey = null;
+          showDocTooltip(null);
           if (statusText) statusText.textContent = "1-KLICK-UNDO LÄUFT RÜCKWÄRTS …";
+          if (counterMain) counterMain.textContent = "Stelle Original-Stapel wieder her …";
           if (btnUndo) btnUndo.disabled = true;
 
-          // Doppel-Kopie zurück zur Schleuse & auflösen
+          // Ordner-Klappen öffnen sich leicht zum Ausgeben der PDFs
+          ALL_FOLDERS.forEach((f) => {
+            f?.classList.remove("is-filled");
+            f?.classList.add("is-receiving");
+          });
+          if (cntAlltag) cntAlltag.textContent = "";
+          if (cntRechnungen) cntRechnungen.textContent = "";
+          if (cntVersich) cntVersich.textContent = "";
+          if (cntNeu) cntNeu.textContent = "";
+
+          // Kfz-Kopie fliegt aus Versicherungen zurück zur Scheibe & verschwindet
           if (kfzClone) {
-            setDocTransform(kfzClone, { tx: 0, ty: 34, tz: 28, rz: 0, rx: 0, ry: 0, sc: 0.6 });
-            animTimers.push(setTimeout(() => kfzClone.classList.add("is-hidden-clone"), 420));
+            kfzClone.classList.remove("is-tucked");
+            setDocTransform(kfzClone, { tx: 162, ty: 34, tz: 24, rz: 0, rx: 0, ry: 0, sc: 0.68 });
+            animTimers.push(
+              setTimeout(() => {
+                setDocTransform(kfzClone, { tx: 0, ty: 14, tz: 36, rz: 0, rx: 0, ry: 0, sc: 0.72 });
+              }, 120)
+            );
+            animTimers.push(setTimeout(() => kfzClone.classList.add("is-hidden-clone"), 540));
           }
 
-          // Neuer Ordner klappt wieder zu
-          if (folderNeu) {
-            folderNeu.classList.remove("is-created", "is-preview");
-            folderNeu.classList.add("is-ghost");
-          }
-          if (cntAlltag) cntAlltag.textContent = "0 neu";
-          if (cntRechnungen) cntRechnungen.textContent = "0 neu";
-          if (cntVersich) cntVersich.textContent = "Kopie-Ziel";
-          if (cntNeu) cntNeu.textContent = "Vorschlag";
-
-          // Alle 5 Dokumente rückwärts durch die Schleuse zurück ins Eingangs-Chaos
+          // Alle 5 weißen PDFs gleiten rückwärts durch die Glas-Scheibe ins Ausgangs-Chaos
           [...DOC_KEYS].reverse().forEach((k, idx) => {
             const d = PC_DOCS[k];
-            const gateY = d.isRuleEligible && rulesEnabled ? -56 : 34;
+            const t0 = idx * 120;
+
             animTimers.push(
               setTimeout(() => {
-                setDocTransform(d.el, { tx: 0, ty: gateY, tz: 34, rz: 0, rx: 0, ry: 0, sc: 0.92 });
-              }, idx * 110)
+                setDocState(k, { renamed: true, redacted: k === "handwerker", tucked: false });
+                setDocTransform(d.el, d.entry);
+              }, t0)
             );
+
             animTimers.push(
               setTimeout(() => {
-                setDocLabelMode(k, false);
+                setDocTransform(d.el, { tx: 0, ty: d.gateY, tz: 40, rz: 0, rx: 0, ry: 0, sc: 0.96 });
+                triggerGlassScan();
+              }, t0 + 180)
+            );
+
+            animTimers.push(
+              setTimeout(() => {
+                setDocState(k, { renamed: false, redacted: false, tucked: false });
                 setDocTransform(d.el, d.chaos);
-              }, idx * 110 + 460)
+              }, t0 + 560)
             );
           });
 
           animTimers.push(
             setTimeout(() => {
+              glassGate?.classList.remove("is-scanning");
+              resetFolders();
               setPhaseHud("undone");
-              updateInspector(focusedKey);
-            }, 1350)
+            }, 1480)
           );
         });
       }
 
-      // Dokument-Chips & Direktklick auf 3D-Dokument-Karten
-      docChips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-          updateInspector(chip.getAttribute("data-pc-chip"));
-        });
-      });
+      // Direkter Hover & Klick auf die 3D-PDF-Blätter für kompakten Tooltip (ohne Chips/Inspektor-Block)
       DOC_KEYS.forEach((k) => {
-        PC_DOCS[k].el?.addEventListener("click", (e) => {
+        const el = PC_DOCS[k].el;
+        if (!el) return;
+        el.addEventListener("mouseenter", () => {
+          if (phase !== "sorting") showDocTooltip(k);
+        });
+        el.addEventListener("mouseleave", () => {
+          if (phase !== "sorting") showDocTooltip(pinnedKey);
+        });
+        el.addEventListener("click", (e) => {
           e.stopPropagation();
-          updateInspector(k);
+          if (phase === "sorting") return;
+          pinnedKey = pinnedKey === k ? null : k;
+          showDocTooltip(pinnedKey);
+        });
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            pinnedKey = pinnedKey === k ? null : k;
+            showDocTooltip(pinnedKey);
+          }
         });
       });
 
-      // Toggle „Lokale Regeln aktiv“
-      if (rulesToggle) {
-        rulesToggle.addEventListener("change", () => {
-          rulesEnabled = Boolean(rulesToggle.checked);
-          updateRulesVisuals();
-        });
-      }
+      // Klick auf freie Schreibtisch-Fläche schließt angepinnten Tooltip
+      stage?.addEventListener("click", (e) => {
+        if (pinnedKey && !e.target.closest(".pc3d-pdf")) {
+          pinnedKey = null;
+          showDocTooltip(null);
+        }
+      });
 
       // Freie 3D-Orbit-Steuerung (linke Maustaste / Touch-Drag)
-      const DEFAULT_ORBIT_X = 11;
-      const DEFAULT_ORBIT_Y = -8;
+      const DEFAULT_ORBIT_X = 12;
+      const DEFAULT_ORBIT_Y = -7;
       let targetOrbitX = DEFAULT_ORBIT_X;
       let targetOrbitY = DEFAULT_ORBIT_Y;
       let smoothOrbitX = DEFAULT_ORBIT_X;
@@ -4576,7 +4679,7 @@ Projektleitung</div>
 
       const onPointerDown = (e) => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (e.target && (e.target.closest("button") || e.target.closest(".pc3d-doc"))) return;
+        if (e.target && (e.target.closest("button") || e.target.closest(".pc3d-pdf"))) return;
         isDragging = true;
         activePointerId = e.pointerId;
         dragStartX = e.clientX;
@@ -4589,18 +4692,11 @@ Projektleitung</div>
       };
 
       const onPointerMove = (e) => {
-        if (stage) {
-          const rect = stage.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            stage.style.setProperty("--mx", `${(((e.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-            stage.style.setProperty("--my", `${(((e.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-          }
-        }
         if (!isDragging || e.pointerId !== activePointerId) return;
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
         targetOrbitY = startOrbitY + dx * 0.42;
-        targetOrbitX = Math.max(-48, Math.min(48, startOrbitX - dy * 0.34));
+        targetOrbitX = Math.max(-42, Math.min(46, startOrbitX - dy * 0.34));
       };
 
       const onPointerUp = (e) => {
@@ -4620,9 +4716,6 @@ Projektleitung</div>
 
       if (resetDemoBtn) {
         resetDemoBtn.addEventListener("click", () => {
-          rulesEnabled = true;
-          if (rulesToggle) rulesToggle.checked = true;
-          focusedKey = "handwerker";
           resetToChaosImmediate("chaos");
         });
       }

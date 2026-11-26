@@ -376,14 +376,14 @@ window.YAS_PROJECTS = [
     category: "Büro & Automatisierung",
     platformBadge: "Windows Desktop & Web-UI · Lokal",
     title: "PaperCraft",
-    tagline: "Ordnung für jede Datei: Vom Scan-Chaos über lokale Regeln & KI-Datenschutz-Maske sicher ins richtige Archiv.",
-    subtitle: "Ordnung für jede Datei: Vom Scan-Chaos über lokale Regeln & KI-Datenschutz-Maske sicher ins richtige Archiv.",
+    tagline: "Ordnung für jede Datei: Vom Scan-Chaos über automatische Analyse & Datenschutz-Maske sicher in deine Windows-Ordner.",
+    subtitle: "Ordnung für jede Datei: Vom Scan-Chaos über automatische Analyse & Datenschutz-Maske sicher in deine Windows-Ordner.",
     shortText:
-      "Sortiert unsortierte Scanner-Stapel zuerst blitzschnell über lokale Regeln, schützt sensible Daten per IBAN-/PIN-Maskierung vor jedem KI-Aufruf und garantiert volle Sicherheit durch Dry-Run und 1-Klick-Undo.",
+      "Erkennt unsortierte Scanner-Stapel in Sekunden automatisch, schwärzt sensible Daten wie IBAN & Kartennummern direkt lokal vor der Analyse und garantiert volle Sicherheit durch Dry-Run und 1-Klick-Undo.",
     cardBullets: [
-      "Erst blitzschnelle lokale Regeln, KI nur als Fallback – inkl. automatischer IBAN-/PIN-Maskierung",
+      "Automatische Erkennung & Umbenennung mit integriertem IBAN-/Datenschutz-Filter",
       "Garantiert sicher durch Dry-Run-Vorschau, Windows-/OneDrive-Prüfung und 1-Klick-Undo",
-      "Mehrfach-Ablage in mehrere Ordner, Dual-Monitor PDF-Vorschau & kontrollierte Ordner-Neuanlage"
+      "Doppel-Ablage in mehrere Windows-Ordner, Bild-Scan-Erkennung & kontrollierte Ordner-Neuanlage"
     ],
     ctaTitle: "Ähnliches Automatisierungs-Tool für dein Büro gewünscht?",
     ctaSubtitle: "Passgenau für deine Ordnerstruktur und Belege, lokal lauffähig, ohne laufende Cloud-Gebühren.",
@@ -392,8 +392,8 @@ window.YAS_PROJECTS = [
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
         value: "< 1 Sek.",
-        label: "Regel-Sortierung",
-        desc: "Wiederkehrende Belege sofort lokal ohne KI-Wartezeit abgelegt"
+        label: "Autom. Sortierung",
+        desc: "Wiederkehrende Belege sofort automatisch erkannt & zugeordnet"
       },
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
