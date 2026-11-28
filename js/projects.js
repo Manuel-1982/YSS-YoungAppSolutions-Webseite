@@ -260,59 +260,59 @@ window.YAS_PROJECTS = [
   {
     id: "wedoist",
     category: "Das Beste aus 2 Welten",
-    platformBadge: "PC Web-App & Native Android-App",
+    platformBadge: "Web, PWA & Android-App",
     isFeaturedConcept: true,
     title: "WeDoIst",
-    tagline: "Bewährte Profi-Programmelemente kombiniert mit 100 % freier Konfigurierbarkeit",
-    subtitle: "Das Beste aus zwei Welten: Über Jahre gereifte Bedienkonzepte bekannter Aufgaben-Klassiker, erweitert um genau deine eigenen Wunsch-Module.",
+    tagline: "Haushalt & Team + KI-Command-Center – Offline-First ohne Abo-Zwang",
+    subtitle: "Das Beste aus zwei Welten: Vertraute Aufgaben-Power (NLP Quick-Add, Liste & Kanban) plus Einfach-Modus, KI-Board, Geofencing und Cloud-Backups.",
     shortText:
-      "Verbindet die vertraute Schnelligkeit etablierter Aufgabenplaner (Quick-Add, Liste & Kanban, Offline-Datenbank) mit vollkommen frei anpassbaren Zusatzmodulen ohne Abo-Grenzen.",
+      "Verbindet blitzschnelle deutsche Spracheingabe, Listen-/Kanban-Ansichten und wiederkehrende Aufgaben mit eigenem KI-Command-Center, Orts-Erinnerungen und Offline-Sync.",
     cardBullets: [
-      "Welt 1 (Bewährt): Blitzschnelle Spracheingabe (#Projekt !p1), Liste & Kanban",
-      "Welt 2 (Frei anpassbar): Eigene Module wie Privat-Tresor, KI-Board & GPS-Trigger",
-      "Volle Datenhoheit: Offline-First auf PC & Smartphone ohne Lizenzkosten pro Kopf"
+      "NLP Quick-Add & Sprache: „morgen 14:30“, #Projekt @Label p1–p4 !ai:bereit",
+      "Geteilte & private Projekte, Einfach-Modus sowie KI-Prompt-Export (Markdown)",
+      "Offline-First-Sync, Geofencing, Foto-Komprimierung, Todoist-Import & Backups"
     ],
     image: "assets/project-overview.webp",
-    imageAlt: "WeDoIst: Bewährte Programmelemente frei konfigurierbar kombiniert",
+    imageAlt: "WeDoIst: Bewährte Aufgaben-Organisation mit KI-Command-Center & Offline-Sync",
 
     metrics: [
       {
-        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
-        value: "2 Welten",
-        label: "Kern + Wunschmodule",
-        desc: "Erprobte Standard-Bedienung trifft auf freien Modul-Baukasten"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        value: "NLP + Q",
+        label: "Smart Quick-Add",
+        desc: "Deutsche Daten, Wiederholungen, Spracheingabe & Shortcuts (Q /)"
       },
       {
-        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>`,
-        value: "100 %",
-        label: "Frei konfigurierbar",
-        desc: "Jeder Schalter, Filter und Workflow exakt nach deinem Bedarf"
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+        value: "AI + GPS",
+        label: "KI-Center & Orte",
+        desc: "Markdown-Prompt-Export, Ankunft/Verlassen-Trigger & Einfach-Modus"
       },
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
         value: "0 ms",
-        label: "Offline-First & Privat",
-        desc: "Lokale Highspeed-Datenbank mit Echtzeit-Sync & Privat-Ordnern"
+        label: "Offline & Backups",
+        desc: "IndexedDB-Speed, Realtime-Sync, Todoist-Import & Snapshots"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Das Dilemma bei Standard-Apps",
+        title: "Grenzen klassischer To-Do-Apps",
         badge: "Starr & Teuer",
         points: [
-          "Bekannte To-Do-Apps bedienen sich gut, lassen sich aber nicht an eigene Abläufe anpassen.",
-          "Hunderte ungenutzte Menüpunkte lassen sich nicht abschalten, während das eine wichtige Spezial-Feature fehlt.",
-          "Teure Pro-Abos pro Nutzer, sobald man Team-Ordner, Filter oder eigene Ansichten braucht."
+          "Entweder überladene Profi-Menüs oder fehlende Sonderfunktionen.",
+          "Kein KI-Workflow, keine Orts-Trigger und kaum lokale Datenhoheit.",
+          "Monatliche Pro-Abos pro Nutzer für Team-Ordner und Filter."
         ]
       },
       after: {
-        title: "Das WeDoIst-Prinzip (2 Welten)",
+        title: "WeDoIst (+AI & Offline-First)",
         badge: "Bewährt + Frei",
         points: [
-          "Sofort vertraut: Bewährte Elemente wie Quick-Add (#Projekt @Ort !p1) und Liste/Kanban sitzen vom ersten Klick an.",
-          "Beliebig erweiterbar: Eigene Module wie strikt private Tresor-Ordner, KI-Prompt-Übergabe oder GPS-Erinnerung frei zuschaltbar.",
-          "Kein Ballast: Nur die Schalter und Funktionen sind sichtbar, die du im Alltag wirklich nutzt."
+          "Smart Quick-Add („alle 2 Wochen“), Diktat, Liste/Kanban & Undo-Toast.",
+          "Pro Nutzer wählbarer Einfach-Modus, KI-Center & Geofencing (arrive/leave).",
+          "Offline-First mit Echtzeit-Sync, Todoist-Import & Online-/Offline-Snapshots."
         ]
       }
     },
@@ -320,34 +320,34 @@ window.YAS_PROJECTS = [
     featureCards: [
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
-        title: "Bewährter Quick-Add-Sprachparser",
-        desc: "Tippe 'Morgen 14 Uhr Angebot prüfen #Montage @VorOrt !p1 +Team': Datum, Ordner, Priorität und Person werden sofort erkannt."
+        title: "Smart Quick-Add & Serienregeln",
+        desc: "Erkennt „morgen 14:30“ oder „werktags“ live im Text, plus #Projekt, @Label, p1–p4, +Person, !ai:bereit, Diktierfunktion und Q / Shortcuts."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-        title: "Geteilte & strikt private Bereiche",
-        desc: "Gemeinsame Team- oder Familienprojekte und komplett abgeschirmte Privat-Ordner sauber getrennt in einer einzigen Anwendung."
+        title: "Team, Privat & Einfach-Modus",
+        desc: "Geteilte vs. streng private Projekte, Listen-/Kanban-Drag & Drop, Unteraufgaben, Undo-Toast sowie ablenkungsfreier Einfach-Modus pro Nutzer."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>`,
-        title: "Frei zuschaltbare Spezial-Module",
-        desc: "Ob KI-Command-Center für Sprach-Prompts, GPS-Orts-Benachrichtigung oder wählbare Foto-Komprimierung (200 KB vs. Original)."
+        title: "KI-Command-Center & Geofencing",
+        desc: "Status-Pipeline (Entwurf → Bereit → Erledigt) mit 1-Klick-Markdown-Prompt, plus ortsbasierte Erinnerungen bei Ankunft/Verlassen & Foto-Komprimierung."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-        title: "Liste, Kanban & Offline-Sync",
-        desc: "Jedes Projekt frei zwischen Liste und Drag-and-Drop-Board umschaltbar. Offline-First-Speicher synchronisiert live im Hintergrund."
+        title: "Offline-First, Import & Snapshots",
+        desc: "Sofortige IndexedDB + Realtime-Sync (auch lokal ohne Cloud), Todoist-API-Import sowie automatische Backups mit .json-Export & 1-Klick-Restore."
       }
     ]
   },
   {
     id: "wedoist-popup",
-    category: "V2 · 2 Welten",
-    platformBadge: "Web & Android",
+    category: "V2 · +AI & Offline-First",
+    platformBadge: "Web, PWA & Android",
     isMinimalOriginalCard: true,
     title: "WeDoIst",
-    tagline: "Bewährter Kern + frei zuschaltbare Module.",
-    subtitle: "Bewährter Kern + frei zuschaltbare Wunsch-Module",
+    tagline: "Smart Quick-Add, Einfach-Modus, KI-Center & Offline-Sync.",
+    subtitle: "Aufgabenplaner + KI-Command-Center · Web, PWA & native Android-App",
     originalGraphic: "assets/wedoist-icon.png",
     originalGraphicAlt: "WeDoIst Original-App-Icon",
     demoUrl: "demos/wedoist-popup/dist/index.html",
@@ -357,16 +357,16 @@ window.YAS_PROJECTS = [
         title: "Starrheit bei Standard-Apps",
         badge: "Entweder / Oder",
         points: [
-          "Etablierte Tools bedienen sich gut, lassen aber keine eigenen Spezial-Module zu.",
-          "Ungenutzte Menüs bleiben dauerhaft im Weg oder kosten teure Team-Abos."
+          "Entweder überladene Menüs für alle oder fehlende Power-Module.",
+          "Kein KI-Prompt-Workflow, kein Geofencing, kostenpflichtige Team-Abos."
         ]
       },
       after: {
         title: "WeDoIst (Das Beste aus 2 Welten)",
         badge: "Bewährt + Frei",
         points: [
-          "Vertrauter Kern (Quick-Add, Liste, Offline-Tempo) ohne Einarbeitungszeit.",
-          "Wunsch-Module wie Privat-Tresor, KI-Center, GPS-Trigger und Foto-Sparer frei kombinierbar."
+          "Deutsches NLP Quick-Add (#Projekt @Label p1–p4), Liste/Kanban & Einfach-Modus.",
+          "KI-Command-Center (Markdown), Geofencing, Foto-Sparer, Todoist-Import & Backups."
         ]
       }
     }
@@ -374,17 +374,17 @@ window.YAS_PROJECTS = [
   {
     id: "papercraft",
     category: "Büro & Automatisierung",
-    platformBadge: "Windows Desktop & Web-UI · Lokal",
+    platformBadge: "Windows Desktop & PWA · Lokal",
     logo: "assets/papercraft-logo.svg",
     title: "PaperCraft",
-    tagline: "Ordnung für jede Datei: Vom Scan-Chaos über automatische Analyse & Datenschutz-Maske sicher in deine Windows-Ordner.",
-    subtitle: "Ordnung für jede Datei · Lokal & DSGVO-konform auf deinem Windows-PC",
+    tagline: "PDF-Stapel lokal per Regel-Engine & opt. KI mit Datenschutz-Schleuse sortieren.",
+    subtitle: "Ordnung für jede Datei · Lokal, vorab prüfbar & 1-Klick-Undo auf Windows",
     shortText:
-      "Erkennt unsortierte Scanner-Stapel in Sekunden automatisch, schwärzt sensible Daten wie IBAN & Kartennummern direkt lokal vor der Analyse und garantiert volle Sicherheit durch Dry-Run und 1-Klick-Undo.",
+      "Prüft PDF-Stapel risikofrei im Dry-Run, sortiert Belege offline über Regeln (rules.yaml) und schwärzt vor optionaler KI lokal IBAN, Karte & PIN.",
     cardBullets: [
-      "Automatische Erkennung & Umbenennung mit integriertem IBAN-/Datenschutz-Filter",
-      "Garantiert sicher durch Dry-Run-Vorschau, Windows-/OneDrive-Prüfung und 1-Klick-Undo",
-      "Doppel-Ablage in mehrere Windows-Ordner, Bild-Scan-Erkennung & kontrollierte Ordner-Neuanlage"
+      "Dry-Run mit Ampel-Konfidenz, 4 Modi & 1-Klick-Lernfunktion (rules.yaml)",
+      "Lokale IBAN-/CVV-/PIN-Maskierung + Vision-Fallback für reine Bild-Scans",
+      "Doppel-Ablage, 6.200+-Ordner-Cache (~0,4 s) & 1-Klick-Undo per Manifest"
     ],
     ctaTitle: "Ähnliches Automatisierungs-Tool für dein Büro gewünscht?",
     ctaSubtitle: "Passgenau für deine Ordnerstruktur und Belege, lokal lauffähig, ohne laufende Cloud-Gebühren.",
@@ -393,40 +393,40 @@ window.YAS_PROJECTS = [
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
         value: "< 1 Sek.",
-        label: "Autom. Sortierung",
-        desc: "Wiederkehrende Belege sofort automatisch erkannt & zugeordnet"
+        label: "Regel-Engine & Lernen",
+        desc: "Belege offline sortiert & per 1 Klick als Regel gespeichert"
       },
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
         value: "6.200+",
-        label: "Ordner im Index",
-        desc: "Komplettes Windows- & OneDrive-Archiv in 0,4 Sek. adressierbar"
+        label: "Ordner-Cache (~0,4 s)",
+        desc: "Klick-Navigator, Doppel-Ablage & sichere Unterordner-Anlage"
       },
       {
         iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
         value: "100 %",
-        label: "Dry-Run & Undo",
-        desc: "Jeder Lauf vorab prüfbar & per 1-Klick komplett rückgängig"
+        label: "Dry-Run & 1-Klick-Undo",
+        desc: "Windows-/OneDrive-Pfadprüfung (< 255 Zeichen) & Run-Manifest"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Vorher: Scanner-Chaos (img20261015_0001.pdf)",
+        title: "Vorher: Scanner-Chaos",
         badge: "Ohne App",
         points: [
-          "Jedes PDF einzeln öffnen, Datum, Absender und Betrag manuell abtippen.",
-          "Mühsames Suchen im tiefen Ordnerbaum mit tausenden Unterverzeichnissen.",
-          "Hohes Risiko für Tippfehler, vergessene Doppel-Ablagen oder versehentliches Überschreiben."
+          "Jedes PDF einzeln öffnen, Datum & Betrag abtippen.",
+          "Tausende Unterordner mühsam von Hand durchsuchen.",
+          "Überschreiben oder Tippfehler ohne Zurück-Option."
         ]
       },
       after: {
         title: "Nachher: Mit PaperCraft",
-        badge: "Mit PaperCraft",
+        badge: "Lokal & Sicher",
         points: [
-          "Ganzer Stapel in Sekunden lokal über Regeln vorsortiert – KI nur als Fallback.",
-          "Sensible Daten (IBAN, Karte, CVV, PIN) werden vor der KI lokal geschwärzt.",
-          "Doppel-Ablage in mehrere Ordner & vollständiges 1-Klick-Undo mit Protokoll-Manifest."
+          "Dry-Run & rules.yaml: Stapel mit Ampel-Konfidenz vorab geprüft.",
+          "Datenschutz-Schleuse schwärzt IBAN, Karte & PIN vor optionaler KI.",
+          "Doppel-Ablage, Pfad-Check & 1-Klick-Undo über Run-Manifest."
         ]
       }
     },
@@ -434,23 +434,23 @@ window.YAS_PROJECTS = [
     featureCards: [
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-        title: "Lokale Regel-Engine & Lernfunktion",
-        desc: "Wiederkehrende Belege in Millisekunden kostenlos offline sortieren; jeder KI-Treffer per 1 Klick als neue Regel in rules.yaml speicherbar."
+        title: "Dry-Run & 1-Klick-Regellernen",
+        desc: "Vorab-Analyse mit Konfidenz-Ampel, 4 Ausführungsmodi und 1-Klick-Speichern direkt in die lokale rules.yaml."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/></svg>`,
-        title: "Datenschutz-Maske & Vision-KI",
-        desc: "Schwärzt IBAN, Kartennummern, CVV & PIN lokal vor jedem KI-Aufruf; erkennt selbst reine Bild-Scans automatisch per Seiten-Vorschau."
+        title: "Datenschutz-Schleuse & Vision-KI",
+        desc: "Schwärzt IBAN, Karte, CVV & PIN lokal; liest Bild-Scans per Vision-Fallback und schützt bereits gute Dateinamen."
       },
       {
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
-        title: "Dry-Run, Validierung & 1-Klick-Undo",
-        desc: "Prüft Windows-/OneDrive-Pfadlängen (< 255 Zeichen), Sonderzeichen und Kollisionen vorab; jede Ausführung wird protokolliert und ist vollständig rückgängig machbar."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        title: "Doppel-Ablage & Ordner-Navigator",
+        desc: "Gleichzeitiges Duplizieren in weitere Zielordner (z. B. Steuer); neue Unterordner nur kontrolliert, Top-Level gesperrt."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-        title: "Doppel-Ablage & Dual-Monitor-Vorschau",
-        desc: "Legt Dokumente auf Wunsch gleichzeitig in mehrere Ordner ab (z. B. Steuer + Versicherung) und steuert die PDF-Vollansicht live auf einem zweiten Bildschirm."
+        title: "Pfad-Check, Undo & Zweitmonitor",
+        desc: "Verhindert Überschreiben (TOCTOU) & Pfadfehler, bietet 1-Klick-Undo per Manifest sowie eine Dual-Monitor-PDF-Vorschau."
       }
     ]
   }

@@ -802,22 +802,22 @@ document.addEventListener("DOMContentLoaded", () => {
         <div class="card-stage__content card-stage__content--wedoist">
           <div class="mini-worlds-grid">
             <div class="mini-world-box mini-world-box--core">
-              <span class="mini-world-tag">Welt 1: Bewährter Kern</span>
+              <span class="mini-world-tag">Kern: Quick-Add &amp; Organisation</span>
               <div class="mini-quickadd-pill">
-                <code>#Montage</code> <code>@VorOrt</code> <code>!p1</code>
+                <code>#Montage</code> <code>@VorOrt</code> <code>p1</code> <code>!ai:bereit</code>
               </div>
               <div class="mini-core-checks">
-                <span>✓ Quick-Add Parser</span>
-                <span>✓ Liste &amp; Kanban</span>
-                <span>✓ 0 ms Offline-DB</span>
+                <span>✓ NLP Quick-Add &amp; Diktat</span>
+                <span>✓ Liste, Kanban &amp; Einfach-Modus</span>
+                <span>✓ 0 ms Offline-First &amp; Sync</span>
               </div>
             </div>
             <div class="mini-world-plus" aria-hidden="true">+</div>
             <div class="mini-world-box mini-world-box--custom">
-              <span class="mini-world-tag mini-world-tag--accent">Welt 2: Frei anpassbar</span>
-              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> Privat- &amp; Team-Tresor</div>
-              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> KI-Prompt-Board</div>
-              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> GPS-Orts-Trigger</div>
+              <span class="mini-world-tag mini-world-tag--accent">Smart + Sicher</span>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> KI-Command-Center</div>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> Geofencing &amp; Foto-Sparer</div>
+              <div class="mini-mod-switch"><span class="mini-toggle-on"></span> Todoist-Import &amp; Snapshots</div>
             </div>
           </div>
         </div>
@@ -2033,10 +2033,10 @@ Projektleitung</div>
                     Vertraute Profi-Elemente, die sich über Jahre bewährt haben und keine Einarbeitung brauchen:
                   </p>
                   <div class="wd-core-pills">
-                    <span>✓ Quick-Add (#Projekt !p1)</span>
-                    <span>✓ Liste &amp; Kanban</span>
-                    <span>✓ 0 ms Offline-DB</span>
-                    <span>✓ Serienaufgaben</span>
+                    <span>✓ NLP Quick-Add (#Projekt p1–p4)</span>
+                    <span>✓ Liste &amp; Kanban (Drag &amp; Drop)</span>
+                    <span>✓ Einfach-Modus pro Nutzer</span>
+                    <span>✓ Offline-Sync &amp; Snapshots</span>
                   </div>
                 </div>
 
@@ -2049,8 +2049,8 @@ Projektleitung</div>
                     <button type="button" class="wd-mod-btn is-on" data-wd-mod="privacy" aria-pressed="true">
                       <span class="wd-mod-switch"></span>
                       <div class="wd-mod-info">
-                        <strong>Privat-Tresor &amp; Team-Trennung</strong>
-                        <span>Geteilte Ordner + strikt abgeschirmte Privat-Projekte</span>
+                        <strong>Team, Privat &amp; Einfach-Modus</strong>
+                        <span>Geteilte vs. private Projekte &amp; Fokus-Ansicht pro Nutzer</span>
                       </div>
                     </button>
 
@@ -2058,23 +2058,23 @@ Projektleitung</div>
                       <span class="wd-mod-switch"></span>
                       <div class="wd-mod-info">
                         <strong>KI-Command-Center</strong>
-                        <span>Sprach-Aufgaben mit 1 Klick als Arbeitsauftrag kopieren</span>
+                        <span>Status-Pipeline (!ai:bereit) &amp; 1-Klick Markdown-Prompt</span>
                       </div>
                     </button>
 
                     <button type="button" class="wd-mod-btn is-on" data-wd-mod="gps" aria-pressed="true">
                       <span class="wd-mod-switch"></span>
                       <div class="wd-mod-info">
-                        <strong>GPS-Orts-Erinnerung (Geofencing)</strong>
-                        <span>Aufgaben ploppen bei Ankunft am Einsatzort oder Markt auf</span>
+                        <strong>Orts-Erinnerungen (Geofencing)</strong>
+                        <span>Ankunft- &amp; Verlassen-Trigger für gespeicherte Orte</span>
                       </div>
                     </button>
 
                     <button type="button" class="wd-mod-btn is-on" data-wd-mod="photo" aria-pressed="true">
                       <span class="wd-mod-switch"></span>
                       <div class="wd-mod-info">
-                        <strong>Wählbare Foto-Komprimierung</strong>
-                        <span>Beim Bildupload frei wählen: ~200 KB Spartarif oder Original</span>
+                        <strong>Foto-Komprimierung &amp; Backups</strong>
+                        <span>Schlanke Anhänge im Speicher + Todoist-Import &amp; Snapshots</span>
                       </div>
                     </button>
                   </div>
@@ -2099,9 +2099,9 @@ Projektleitung</div>
                       <span style="color:#38BDF8;">Standard</span>
                     </div>
                     <div class="wd-live-quickbar">
-                      <span>+ Morgen 14 Uhr Angebot prüfen</span>
+                      <span>+ Morgen 14:30 Angebot prüfen</span>
                       <span class="wd-token wd-token--blue">#Montage</span>
-                      <span class="wd-token wd-token--red">!p1</span>
+                      <span class="wd-token wd-token--red">p1</span>
                     </div>
                   </div>
 
@@ -2121,10 +2121,10 @@ Projektleitung</div>
                   <div class="wd-live-block" id="wd-panel-ai">
                     <div class="wd-live-block__head">
                       <span>MODUL · KI-COMMAND-CENTER</span>
-                      <span style="color:#A5B4FC;">1-Klick Export</span>
+                      <span style="color:#A5B4FC;">Markdown-Export</span>
                     </div>
                     <div class="wd-ai-row">
-                      <span>Aufgabe: „Login-Maske &amp; PDF-Export anpassen“</span>
+                      <span>!ai:bereit · „Login-Maske &amp; PDF-Export anpassen“</span>
                       <span class="wd-ai-copy-badge">Prompt kopierbereit</span>
                     </div>
                   </div>
@@ -2132,22 +2132,22 @@ Projektleitung</div>
                   <!-- Dynamisches Modul 3: GPS-Geofencing -->
                   <div class="wd-live-block" id="wd-panel-gps">
                     <div class="wd-live-block__head">
-                      <span>MODUL · GPS-GEOFENCING (150m RADIUS)</span>
-                      <span style="color:#38BDF8;">Standort aktiv</span>
+                      <span>MODUL · GEOFENCING (ANKUNFT / VERLASSEN)</span>
+                      <span style="color:#38BDF8;">Arrive / Leave</span>
                     </div>
                     <div class="wd-gps-row">
-                      <span>Bei Ankunft „Baustelle Süd“ oder „Baumarkt“ ➔ Push-Liste öffnen</span>
+                      <span>Bei Ankunft „Supermarkt“ oder Verlassen „Büro“ ➔ Push-Erinnerung</span>
                     </div>
                   </div>
 
-                  <!-- Dynamisches Modul 4: Foto-Komprimierung -->
+                  <!-- Dynamisches Modul 4: Foto-Komprimierung & Backups -->
                   <div class="wd-live-block" id="wd-panel-photo">
                     <div class="wd-live-block__head">
-                      <span>MODUL · FOTO-ANHANG MIT SPAR-SCHALTER</span>
-                      <span style="color:#FBBF24;">~200 KB statt 8 MB</span>
+                      <span>MODUL · MEDIEN-KOMPRIMIERUNG &amp; SNAPSHOTS</span>
+                      <span style="color:#FBBF24;">Offline + Cloud</span>
                     </div>
                     <div class="wd-photo-row">
-                      <span>[✓] Bild beim Upload komprimieren (spart 95 % Speicherplatz)</span>
+                      <span>[✓] Bild vor Upload komprimieren · Snapshots &amp; .json-Restore bereit</span>
                     </div>
                   </div>
                 </div>
@@ -2162,7 +2162,7 @@ Projektleitung</div>
                 <div>
                   <h5 style="color:#F8FAFC;font-size:0.95rem;margin-bottom:0.2rem;">Bewährte Schnelleingabe: Ein Satz statt fünf Klicks</h5>
                   <p style="color:#94A3B8;font-size:0.8rem;margin:0;">
-                    Wähle ein Beispiel oder tippe eigenen Text mit <code>#Projekt</code>, <code>@Ort</code>, <code>!p1</code>, <code>+Name</code> oder <code>~ready</code>:
+                    Wähle ein Beispiel oder tippe eigenen Text mit <code>#Projekt</code>, <code>@Label</code>, <code>p1–p4</code>, <code>+Person</code> oder <code>!ai:bereit</code>:
                   </p>
                 </div>
               </div>
@@ -2184,7 +2184,7 @@ Projektleitung</div>
                   type="text"
                   id="wd-quickadd-input"
                   class="wd-quickadd-field"
-                  value="Morgen 14 Uhr Aufmaß prüfen #Montage @Baustelle !p1 +Manuel"
+                  value="Morgen 14:30 Aufmaß prüfen #Montage @Baustelle p1 +Manuel"
                   aria-label="Quick-Add Eingabe testen"
                 />
               </div>
@@ -4093,9 +4093,9 @@ Projektleitung</div>
       const outAssign = host.querySelector("#wd-out-assign");
 
       const samples = {
-        montage: "Morgen 14 Uhr Aufmaß prüfen #Montage @Baustelle !p1 +Manuel",
-        privat: "Freitag 9 Uhr Steuerbelege scannen #Privat @Büro !p2",
-        ki: "Login-Maske und PDF-Bericht erweitern #KundenApp ~ready !p1"
+        montage: "Morgen 14:30 Aufmaß prüfen #Montage @Baustelle p1 +Manuel",
+        privat: "Freitag 9 Uhr Steuerbelege scannen #Privat @Büro p2",
+        ki: "Login-Maske und PDF-Bericht erweitern #KundenApp !ai:bereit p1"
       };
 
       const parseQuickAddLine = (raw) => {
@@ -4110,7 +4110,7 @@ Projektleitung</div>
         const label = labelMatch ? `@${labelMatch[1]}` : "Kein Ort/Label";
         rest = rest.replace(/@[A-Za-zÄÖÜäöüß0-9_-]+/g, "");
 
-        const prioMatch = rest.match(/!p([1-4])/i);
+        const prioMatch = rest.match(/(?:^|\s)!?p([1-4])\b/i);
         const prioNum = prioMatch ? prioMatch[1] : "4";
         const prioLabels = {
           "1": "P1 · Hoch (Rot)",
@@ -4118,16 +4118,16 @@ Projektleitung</div>
           "3": "P3 · Normal (Blau)",
           "4": "P4 · Standard"
         };
-        rest = rest.replace(/!p[1-4]/gi, "");
+        rest = rest.replace(/(?:^|\s)!?p([1-4])\b/gi, " ");
 
         const assignMatch = rest.match(/\+([A-Za-zÄÖÜäöüß0-9_-]+)/);
-        const aiMatch = rest.match(/~([A-Za-z0-9_-]+)/);
+        const aiMatch = rest.match(/!ai:([A-Za-z0-9_-]+)/i);
         let assignText = "Eigenes To-Do";
         if (assignMatch) assignText = `+${assignMatch[1]} (Zugewiesen)`;
-        else if (aiMatch) assignText = `~${aiMatch[1]} (KI-Prompt bereit)`;
-        rest = rest.replace(/\+[A-Za-zÄÖÜäöüß0-9_-]+/g, "").replace(/~[A-Za-z0-9_-]+/g, "");
+        else if (aiMatch) assignText = `!ai:${aiMatch[1]} (KI-Pipeline)`;
+        rest = rest.replace(/\+[A-Za-zÄÖÜäöüß0-9_-]+/g, "").replace(/!ai:[A-Za-z0-9_-]+/gi, "");
 
-        const dateRegex = /\b(morgen|heute|freitag|montag|dienstag|mittwoch|donnerstag|samstag|sonntag)(?:\s+\d{1,2}(?::\d{2})?\s*uhr)?/i;
+        const dateRegex = /\b(morgen|heute|freitag|montag|dienstag|mittwoch|donnerstag|samstag|sonntag|täglich|werktags)(?:\s+\d{1,2}(?::\d{2})?(?:\s*uhr)?)?/i;
         const dateMatch = rest.match(dateRegex);
         const dateStr = dateMatch ? dateMatch[0].replace(/^\w/, (c) => c.toUpperCase()) : "Ohne feste Frist";
         rest = rest.replace(dateRegex, "");
