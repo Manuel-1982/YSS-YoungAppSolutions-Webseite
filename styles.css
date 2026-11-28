@@ -783,443 +783,794 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   Sektion 2: Live-KI-Highlight — „Der Chaos-zu-Fertig-Wandler“
+   Sektion 2: Flaggschiff 3D-Querschnitt-Haus („Chaos → Autopilot“)
    ========================================================================== */
 
-.ai-converter-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.08fr;
-  gap: 2rem;
-  align-items: start;
+.ah-section-header {
+  max-width: 780px;
 }
 
-.ai-card {
-  background: var(--bg-white);
-  border: 1.5px solid var(--border-light);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
+.ah-stage {
+  --wave-pct: 100%;
+  --wave-x: 86.5%;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.98) 0%, transparent 56%),
+    radial-gradient(ellipse at 88% 100%, rgba(79, 70, 229, 0.08) 0%, transparent 52%),
+    linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 58%, #EBF0F8 100%);
+  border: 1.5px solid #D7E1EE;
+  border-radius: 24px;
+  padding: 1.15rem 1.15rem 1.35rem;
+  box-shadow:
+    0 28px 64px -24px rgba(19, 58, 86, 0.2),
+    0 4px 16px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
   position: relative;
   overflow: hidden;
 }
 
-.ai-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--yas-accent), var(--yas-accent-light));
-}
-
-.ai-card--output::before {
-  background: linear-gradient(90deg, var(--ys-navy), var(--yas-accent));
-}
-
-.ai-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.8rem;
-  margin-bottom: 1.15rem;
-  flex-wrap: wrap;
-}
-
-.ai-step-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.76rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ys-navy);
-  background: var(--ys-navy-tint);
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-pill);
-}
-
-/* Mikrofon-Button (Web Speech API) */
-.mic-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--yas-accent-dark);
-  background: var(--yas-accent-tint);
-  border: 1px solid var(--yas-accent-border);
-  padding: 0.42rem 0.85rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.mic-btn:hover {
-  background: var(--yas-accent);
-  color: #FFFFFF;
-  border-color: var(--yas-accent);
-}
-
-.mic-btn.is-recording {
-  background: #DC2626;
-  color: #FFFFFF;
-  border-color: #DC2626;
-  animation: pulseRecording 1.4s infinite;
-}
-
-@keyframes pulseRecording {
-  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45); }
-  70% { box-shadow: 0 0 0 9px rgba(220, 38, 38, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-}
-
-/* Beispiel-Buttons */
-.examples-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 0.55rem;
-}
-
-.example-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 1.1rem;
-}
-
-.example-chip {
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--ys-navy);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-pill);
-  padding: 0.42rem 0.85rem;
-  cursor: pointer;
-  transition: all var(--transition);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.example-chip:hover,
-.example-chip.is-active {
-  background: var(--yas-accent-tint);
-  color: var(--yas-accent-dark);
-  border-color: var(--yas-accent);
-}
-
-/* Textarea & Zeichenzähler */
-.ai-textarea-wrap {
-  position: relative;
-  margin-bottom: 1rem;
-}
-
-.ai-textarea {
-  width: 100%;
-  min-height: 145px;
-  padding: 0.95rem 1rem 2.1rem;
-  font-family: inherit;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--text-main);
-  background: var(--bg-subtle);
-  border: 1.5px solid var(--border-light);
-  border-radius: var(--radius-md);
-  resize: vertical;
-  transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
-}
-
-.ai-textarea:focus {
-  outline: none;
-  background: var(--bg-white);
-  border-color: var(--yas-accent);
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
-}
-
-.char-counter {
-  position: absolute;
-  bottom: 0.65rem;
-  right: 0.85rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--text-light);
-  background: rgba(255, 255, 255, 0.88);
-  padding: 0.1rem 0.45rem;
-  border-radius: var(--radius-pill);
-  pointer-events: none;
-}
-
-.char-counter.is-near-limit {
-  color: var(--amber-dark);
-}
-
-.char-counter.is-at-limit {
-  color: #DC2626;
-}
-
-/* Spinner für Ladezustand */
-.btn-spinner {
-  width: 17px;
-  height: 17px;
-  border: 2.5px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #FFFFFF;
-  border-radius: 50%;
-  animation: spin 0.75s linear infinite;
-  display: none;
-}
-
-.is-loading .btn-spinner {
-  display: inline-block;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.ai-gdpr-note {
-  margin-top: 0.9rem;
-  padding: 0.7rem 0.85rem;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  line-height: 1.48;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.ai-error-box {
-  margin-top: 0.85rem;
-  padding: 0.75rem 0.95rem;
-  border-radius: var(--radius-sm);
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #991B1B;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-/* Ergebnisbereich Rechts */
-.ai-output-card {
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.ai-output-card.is-animating {
-  animation: resultReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@keyframes resultReveal {
-  0% {
-    opacity: 0.3;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.ai-tabs-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding-bottom: 1rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.ai-tabs {
-  display: inline-flex;
-  background: var(--ys-navy-tint);
-  padding: 0.25rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-light);
-}
-
-.ai-tab-btn {
-  border: none;
-  background: transparent;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  padding: 0.45rem 0.95rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all var(--transition);
-}
-
-.ai-tab-btn.is-active {
-  background: var(--ys-navy);
-  color: #FFFFFF;
-  box-shadow: var(--shadow-xs);
-}
-
-.ai-tab-panel {
-  display: none;
-}
-
-.ai-tab-panel.is-active {
-  display: block;
-}
-
-/* Einsatzbericht Struktur-Karten */
-.report-header-box {
-  background: var(--yas-accent-tint);
-  border: 1px solid var(--yas-accent-border);
-  border-radius: var(--radius-md);
-  padding: 0.95rem 1.1rem;
-  margin-bottom: 1rem;
+/* Live-Freizeit-Zähler-Leiste oben */
+.ah-live-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  padding: 0.72rem 1.08rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  margin-bottom: 1.05rem;
+  transition: border-color 0.35s ease, background-color 0.35s ease;
 }
 
-.report-header-box__title {
-  font-size: 1.02rem;
-  font-weight: 800;
+.ah-live-bar[data-state="chaos"] {
+  border-color: #FECACA;
+  background: linear-gradient(90deg, #FFF5F5 0%, #FFFFFF 55%);
+}
+
+.ah-live-bar[data-state="mid"] {
+  border-color: #C7D2FE;
+  background: linear-gradient(90deg, #EEF2FF 0%, #FFFFFF 60%);
+}
+
+.ah-live-bar[data-state="auto"] {
+  border-color: #A7F3D0;
+  background: linear-gradient(90deg, #ECFDF5 0%, #FFFFFF 65%);
+}
+
+.ah-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.58rem;
+  font-size: 0.9rem;
   color: var(--ys-navy);
 }
 
-.report-meta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.85rem;
-  margin-bottom: 0.95rem;
+.ah-live-pill strong {
+  font-weight: 800;
+  line-height: 1.35;
 }
 
-.report-block {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1.05rem;
-  margin-bottom: 0.85rem;
+.ah-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #EF4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.18);
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-.report-block:last-child {
-  margin-bottom: 0;
+.ah-live-bar[data-state="mid"] .ah-live-dot {
+  background: #4F46E5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.18);
 }
 
-.report-block__label {
+.ah-live-bar[data-state="auto"] .ah-live-dot {
+  background: #10B981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+
+/* 3D-Architektur-Diorama-Bühne mit echtem Multi-Plane-Parallax */
+.ah-viewport {
+  perspective: 1500px;
+  perspective-origin: 50% 48%;
+  padding: 0.25rem 0 0.45rem;
+  position: relative;
+}
+
+.ah-rig {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
   display: block;
-  font-size: 0.73rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-light);
-  margin-bottom: 0.35rem;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  will-change: transform;
 }
 
-.report-block__value {
-  font-size: 0.94rem;
-  font-weight: 700;
-  color: var(--ys-navy);
+/* Das 3D-Miniatur-Diorama (Dämmerungs-Studio-Rahmen mit echter Tiefe & Beleuchtung) */
+.ah-diorama {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1376 / 768;
+  border-radius: 18px;
+  background: #09182D;
+  box-shadow:
+    0 28px 60px -18px rgba(8, 22, 44, 0.55),
+    0 10px 24px -10px rgba(15, 23, 42, 0.35),
+    0 0 0 1.5px rgba(255, 255, 255, 0.14) inset;
+  transform-style: preserve-3d;
+  user-select: none;
 }
 
-.report-list {
+.ah-diorama-media {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #09182D;
+}
+
+.ah-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ah-layer--chaos {
+  z-index: 1;
+}
+
+.ah-layer--auto {
+  z-index: 2;
+  clip-path: inset(0 calc(100% - var(--wave-x)) 0 0);
+  will-change: clip-path;
+}
+
+.ah-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ah-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--sheen-x, 50%) var(--sheen-y, 50%),
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(99, 102, 241, 0.05) 36%,
+    transparent 70%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.ah-viewport:hover .ah-sheen {
+  opacity: 1;
+}
+
+/* 5 interaktive 3D-Raum-Hotspots exakt über den 5 Miniatur-Räumen */
+.ah-rooms-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.ah-room {
+  position: absolute;
+  appearance: none;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  padding: 0.42rem 0.5rem 0.42rem;
   display: flex;
   flex-direction: column;
-  gap: 0.42rem;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  font-family: inherit;
+  transform-style: preserve-3d;
+  transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.report-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-  font-size: 0.9rem;
-  color: var(--text-main);
-  line-height: 1.45;
+/* Pixelgenaue Raum-Koordinaten im 1376x768 3D-Diorama */
+.ah-room--living {
+  left: 16.0%;
+  top: 23.0%;
+  width: 33.4%;
+  height: 29.6%;
 }
 
-.report-list__bullet {
-  color: var(--yas-accent);
+.ah-room--family {
+  left: 50.8%;
+  top: 23.0%;
+  width: 34.4%;
+  height: 29.6%;
+}
+
+.ah-room--workshop {
+  left: 16.0%;
+  top: 55.6%;
+  width: 21.1%;
+  height: 32.0%;
+}
+
+.ah-room--office {
+  left: 38.6%;
+  top: 55.6%;
+  width: 22.8%;
+  height: 32.0%;
+}
+
+.ah-room--garage {
+  left: 62.9%;
+  top: 55.6%;
+  width: 22.3%;
+  height: 32.0%;
+}
+
+.ah-room:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.08);
+}
+
+.ah-room:focus-visible {
+  outline: 2.5px solid #818CF8;
+  outline-offset: 2px;
+  z-index: 8;
+}
+
+.ah-room.is-selected {
+  border-color: rgba(129, 140, 248, 0.92);
+  background: rgba(79, 70, 229, 0.08);
+  box-shadow:
+    inset 0 0 26px rgba(129, 140, 248, 0.24),
+    0 0 22px rgba(79, 70, 229, 0.32);
+  z-index: 7;
+}
+
+.ah-room.is-selected.is-auto {
+  border-color: rgba(52, 211, 153, 0.92);
+  background: rgba(16, 185, 129, 0.07);
+  box-shadow:
+    inset 0 0 24px rgba(52, 211, 153, 0.22),
+    0 0 22px rgba(16, 185, 129, 0.28);
+}
+
+/* Dezenter Raum-Titel oben links (schwebend in 3D) */
+.ah-room-kicker {
+  align-self: flex-start;
+  font-size: 0.58rem;
   font-weight: 800;
-  flex-shrink: 0;
-}
-
-.report-list--todos .report-list__bullet {
-  color: var(--ys-green-dark);
-}
-
-/* Tab 2: Fertige Kunden-E-Mail */
-.email-preview-box {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 1.1rem 1.2rem;
-}
-
-.email-subject-row {
-  padding-bottom: 0.75rem;
-  margin-bottom: 0.85rem;
-  border-bottom: 1px solid var(--border-light);
-  font-size: 0.9rem;
-  color: var(--ys-navy);
-}
-
-.email-subject-row strong {
-  color: var(--text-light);
-  font-size: 0.78rem;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: block;
-  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(241, 245, 249, 0.94);
+  background: rgba(9, 20, 38, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  padding: 0.13rem 0.4rem;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  transform: translateZ(24px);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
 }
 
-.email-body-text {
-  font-size: 0.9rem;
-  color: var(--text-main);
-  line-height: 1.6;
-  white-space: pre-line;
-  max-height: 270px;
-  overflow-y: auto;
+.ah-room.is-auto .ah-room-kicker {
+  background: rgba(6, 46, 38, 0.66);
+  border-color: rgba(110, 231, 183, 0.34);
+  color: #ECFDF5;
 }
 
-.ai-output-actions {
+/* Kompakter Mobile-Status-Indikator (auf Desktop verborgen) */
+.ah-room-dot {
+  display: none;
+}
+
+/* Schwebende 3D-Glas-Live-Plakette (Rot Chaos -> Smaragd Autopilot) */
+.ah-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.22rem 0.56rem;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  max-width: calc(100% - 2px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #FEF2F2;
+  background: rgba(127, 29, 29, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(252, 165, 165, 0.62);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.38),
+    0 0 16px rgba(239, 68, 68, 0.28);
+  transform: translateZ(38px);
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ah-badge--wrap {
+  white-space: normal;
+  text-align: center;
+  border-radius: 12px;
+  padding: 0.24rem 0.5rem;
+  font-size: 0.61rem;
+  line-height: 1.22;
+}
+
+.ah-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #FCA5A5;
+  box-shadow: 0 0 8px #EF4444;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ah-room.is-auto .ah-badge {
+  color: #ECFDF5;
+  background: rgba(6, 78, 59, 0.86);
+  border-color: rgba(110, 231, 183, 0.68);
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(16, 185, 129, 0.32);
+}
+
+.ah-room.is-auto .ah-badge-dot {
+  background: #34D399;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.ah-badge-auto {
+  display: none;
+}
+
+.ah-room.is-auto .ah-badge-chaos {
+  display: none;
+}
+
+.ah-room.is-auto .ah-badge-auto {
+  display: inline;
+}
+
+/* LEUCHTENDE VOLUMETRISCHE AUTOPILOT-WELLE + ANFASSBARER 3D-GRIFF */
+.ah-wave-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9;
+  transform: translateZ(44px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 2%, #000 13%, #000 89%, transparent 98%);
+  mask-image: linear-gradient(180deg, transparent 2%, #000 13%, #000 89%, transparent 98%);
+}
+
+.ah-wave-aura {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--wave-x) - 86px);
+  width: 86px;
+  background: linear-gradient(
+    270deg,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(79, 70, 229, 0.22) 34%,
+    rgba(16, 185, 129, 0.1) 66%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.ah-wave-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--wave-x) - 2px);
+  width: 4px;
+  background: linear-gradient(180deg, #818CF8 0%, #38BDF8 48%, #34D399 100%);
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.95),
+    0 0 28px rgba(79, 70, 229, 0.8),
+    0 0 48px rgba(16, 185, 129, 0.55);
+}
+
+.ah-wave {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--wave-x);
+  width: 0;
+  z-index: 12;
+  pointer-events: none;
+  transform: translateZ(56px);
+}
+
+.ah-wave-handle {
+  position: absolute;
+  top: 54%;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #6366F1 0%, #0EA5E9 55%, #10B981 100%);
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.45),
+    0 0 0 4px rgba(56, 189, 248, 0.28),
+    0 0 24px rgba(79, 70, 229, 0.55);
+  pointer-events: auto;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ah-wave-handle:hover,
+.ah-stage.is-dragging .ah-wave-handle {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.5),
+    0 0 0 6px rgba(52, 211, 153, 0.34),
+    0 0 32px rgba(56, 189, 248, 0.72);
+}
+
+/* Mobile Live-Plaketten-Leiste (standardmäßig auf Desktop ausgeblendet) */
+.ah-mobile-badges {
+  display: none;
+}
+
+/* Synchronisierte Steuerleiste unter dem Haus */
+.ah-controls {
+  margin-top: 1.05rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid #DCE4F0;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.ah-slider-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.ah-slider-labels {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-top: 1.15rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-light);
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
-/* Conversion-Brücke direkt unter dem Ergebnis */
-.conversion-bridge {
-  margin-top: 1.15rem;
-  background: linear-gradient(135deg, var(--ys-navy-tint) 0%, var(--yas-accent-tint) 100%);
+.ah-slider-end--chaos {
+  color: #B91C1C;
+}
+
+.ah-slider-end--auto {
+  color: #047857;
+}
+
+.ah-slider-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.ah-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 99px;
+  outline: none;
+  cursor: pointer;
+  background: linear-gradient(
+    90deg,
+    #4F46E5 0%,
+    #10B981 var(--wave-pct),
+    #E2E8F0 var(--wave-pct),
+    #E2E8F0 100%
+  );
+}
+
+.ah-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3.5px solid #4F46E5;
+  box-shadow: 0 4px 12px rgba(19, 58, 86, 0.25);
+  cursor: ew-resize;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.ah-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  border-color: #10B981;
+}
+
+.ah-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 3.5px solid #4F46E5;
+  box-shadow: 0 4px 12px rgba(19, 58, 86, 0.25);
+  cursor: ew-resize;
+}
+
+.ah-toggle-btn {
+  min-width: 215px;
+  white-space: nowrap;
+}
+
+/* Ultra-kompakte 1-Satz-Detailzeile bei Raum-Klick */
+.ah-detail-bar {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 1.05rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #DDE5F0;
+}
+
+.ah-detail-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--yas-accent-dark);
+  background: var(--yas-accent-tint);
   border: 1px solid var(--yas-accent-border);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.25rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.1rem;
-  flex-wrap: wrap;
+  padding: 0.22rem 0.62rem;
+  border-radius: 99px;
+  white-space: nowrap;
 }
 
-.conversion-bridge p {
-  font-size: 0.88rem;
-  color: var(--ys-navy);
-  font-weight: 600;
-  line-height: 1.5;
+.ah-detail-text {
   flex: 1;
   min-width: 220px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ys-navy);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Responsiveness für Tablet & Smartphone */
+@media (max-width: 1024px) {
+  .ah-room-kicker {
+    font-size: 0.56rem;
+    padding: 0.1rem 0.34rem;
+  }
+
+  .ah-badge {
+    font-size: 0.6rem;
+    padding: 0.2rem 0.48rem;
+  }
+
+  .ah-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .ah-toggle-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .ah-stage {
+    padding: 0.85rem 0.72rem 1rem;
+    border-radius: 18px;
+  }
+
+  .ah-live-bar {
+    padding: 0.6rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .ah-live-pill {
+    font-size: 0.8rem;
+  }
+
+  .ah-diorama,
+  .ah-diorama-media,
+  .ah-wave-clip {
+    border-radius: 12px;
+  }
+
+  /* Auf schmalen Smartphones bleiben die 3D-Räume frei sichtbar; kompakte Status-Dots im Haus + volle Plaketten darunter */
+  .ah-room {
+    padding: 0.18rem;
+    justify-content: flex-end;
+    align-items: flex-end;
+  }
+
+  .ah-room-kicker,
+  .ah-badge {
+    display: none;
+  }
+
+  .ah-room-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 0.66rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    background: rgba(220, 38, 38, 0.92);
+    border: 1.5px solid rgba(254, 202, 202, 0.9);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+
+  .ah-room.is-auto .ah-room-dot {
+    background: rgba(16, 185, 129, 0.94);
+    border-color: rgba(167, 243, 208, 0.95);
+  }
+
+  .ah-wave-handle {
+    width: 34px;
+    height: 34px;
+    font-size: 0.86rem;
+    border-width: 2.5px;
+  }
+
+  /* Synchronisierte mobile Live-Plaketten unter dem 3D-Haus */
+  .ah-mobile-badges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin-top: 0.72rem;
+  }
+
+  .ah-mchip {
+    appearance: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+    padding: 0.46rem 0.6rem;
+    border-radius: 10px;
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.25s ease;
+  }
+
+  .ah-mchip:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .ah-mchip.is-auto {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+  }
+
+  .ah-mchip.is-selected {
+    box-shadow: 0 0 0 2px var(--yas-accent);
+  }
+
+  .ah-mchip-room {
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #64748B;
+  }
+
+  .ah-mchip-chaos,
+  .ah-mchip-auto {
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .ah-mchip-chaos {
+    color: #B91C1C;
+  }
+
+  .ah-mchip-auto {
+    display: none;
+    color: #065F46;
+  }
+
+  .ah-mchip.is-auto .ah-mchip-chaos {
+    display: none;
+  }
+
+  .ah-mchip.is-auto .ah-mchip-auto {
+    display: inline;
+  }
+
+  .ah-controls {
+    margin-top: 0.78rem;
+    padding: 0.78rem 0.82rem;
+    gap: 0.82rem;
+  }
+
+  .ah-slider-labels {
+    font-size: 0.7rem;
+  }
+
+  .ah-detail-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding: 0.72rem 0.82rem;
+  }
+
+  .ah-detail-text {
+    flex: none;
+    font-size: 0.82rem;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ah-rig {
+    transform: none !important;
+  }
 }
 
 /* ==========================================================================
@@ -5834,7 +6185,6 @@ textarea.form-control {
   }
 
   .hero-grid,
-  .ai-converter-grid,
   .contact-grid,
   .about-box {
     grid-template-columns: 1fr;
@@ -5968,14 +6318,12 @@ textarea.form-control {
     padding: 3.8rem 0;
   }
 
-  .ai-card,
   .form-card,
   .package-card,
   .modal-dialog {
     padding: 1.45rem 1.2rem;
   }
 
-  .report-meta-grid,
   .form-row {
     grid-template-columns: 1fr;
   }
@@ -6335,7 +6683,183 @@ textarea.form-control {
 .pc3d-cockpit {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.9rem;
+}
+
+/* Studio-Kamera-Viewport: schwenkt bei „1. Einscannen“ weich zurück und zeigt den 3D-Scanner links neben dem Monitor */
+.pc-studio-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.2rem 0 0.15rem;
+  border-radius: 16px;
+}
+
+.pc-desk-camera {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 54%;
+  transform: translateX(0) scale(1);
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pc3d-cockpit.is-scanner-view .pc-desk-camera {
+  transform: translateX(10.8%) scale(0.75);
+}
+
+/* Realistischer 3D-Dokumenten-Scanner links neben dem Desktop-Monitor */
+.pc-scanner-unit {
+  position: absolute;
+  right: calc(100% + 18px);
+  bottom: 16px;
+  width: 204px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  opacity: 0;
+  transform: translateX(-18px);
+  pointer-events: none;
+  transition: opacity 0.45s ease 0.12s, transform 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.pc3d-cockpit.is-scanner-view .pc-scanner-unit {
+  opacity: 1;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+.pc-scanner-callout {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #3730A3;
+  background: #EEF2FF;
+  border: 1.5px solid #C7D2FE;
+  border-radius: 99px;
+  padding: 0.22rem 0.75rem;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.14);
+  white-space: nowrap;
+}
+
+.pc-scanner-body {
+  position: relative;
+  width: 196px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pc-scanner-svg {
+  width: 196px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.12));
+}
+
+.pc-sc-opt-beam {
+  opacity: 0.22;
+  transition: opacity 0.2s ease;
+}
+
+.pc-sc-out-sheet {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.pc-scanner-unit.is-feeding .pc-sc-opt-beam {
+  opacity: 1;
+}
+
+.pc-scanner-unit.is-feeding .pc-sc-led-dot {
+  fill: #38BDF8;
+}
+
+.pc-scanner-unit.is-feeding .pc-sc-feed-sheet {
+  animation: pcSvgSheetFeed 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pc-scanner-unit.is-feeding .pc-sc-out-sheet {
+  opacity: 1;
+  transform: translateY(4px);
+}
+
+@keyframes pcSvgSheetFeed {
+  0% { transform: translateY(0); opacity: 1; }
+  55% { transform: translateY(48px); opacity: 0.3; }
+  62% { transform: translateY(-14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Schlichter, taktiler SCAN-Auslöser unter dem 3D-Scanner */
+.pc-scanner-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.46rem 1.05rem;
+  border-radius: 99px;
+  border: 1.5px solid #4338CA;
+  background: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.32),
+    0 0 0 3px rgba(99, 102, 241, 0.16);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pc-scanner-btn:hover {
+  background: linear-gradient(180deg, #4F46E5 0%, #4338CA 100%);
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 22px rgba(79, 70, 229, 0.42),
+    0 0 0 4px rgba(99, 102, 241, 0.22);
+}
+
+.pc-scanner-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.pc-scanner-btn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6EE7B7;
+  box-shadow: 0 0 8px #6EE7B7;
+}
+
+/* Geschwungenes Datenkabel vom Scanner in den Monitor */
+.pc-scanner-cable {
+  position: absolute;
+  right: -30px;
+  bottom: 48px;
+  width: 56px;
+  height: 48px;
+  pointer-events: none;
+}
+
+.pc-cable-pulse {
+  opacity: 0;
+}
+
+.pc-scanner-unit.is-feeding .pc-cable-pulse {
+  opacity: 1;
+  animation: pcCableZip 0.55s linear infinite;
+}
+
+@keyframes pcCableZip {
+  from { stroke-dashoffset: 56; }
+  to { stroke-dashoffset: 0; }
 }
 
 /* Realistischer moderner Desktop-Monitor-Rahmen */
@@ -6615,51 +7139,6 @@ textarea.form-control {
   --pc-accent-border: #A7F3D0;
 }
 
-/* Interaktiver Dry-Run-Pfad-Anpassen-Hinweis */
-.pc3d-edit-banner {
-  position: relative;
-  z-index: 9;
-  align-self: center;
-  margin-top: 0.36rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.28rem 0.76rem;
-  border-radius: 99px;
-  background: rgba(239, 246, 255, 0.95);
-  border: 1px solid #93C5FD;
-  color: #1E40AF;
-  font-size: 0.68rem;
-  font-weight: 800;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-  max-height: 0;
-  overflow: hidden;
-  padding-top: 0;
-  padding-bottom: 0;
-  border-width: 0;
-  transition: opacity 0.24s ease, transform 0.24s ease, max-height 0.24s ease, padding 0.24s ease;
-}
-
-.pc3d-stage[data-phase="dryrun"] .pc3d-edit-banner {
-  opacity: 1;
-  transform: translateY(0);
-  max-height: 36px;
-  padding-top: 0.28rem;
-  padding-bottom: 0.28rem;
-  border-width: 1px;
-}
-
-.pc3d-edit-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2563EB;
-  flex-shrink: 0;
-}
-
 .pc3d-daylight-sheen {
   position: absolute;
   inset: 0;
@@ -6729,65 +7208,6 @@ textarea.form-control {
   font-size: 0.65rem;
   font-weight: 600;
   color: #475569;
-}
-
-/* Schwebender Mini-Tooltip bei Hover/Klick auf ein 3D-PDF-Blatt (unten mittig, kollisionsfrei) */
-.pc3d-doc-tooltip {
-  position: absolute;
-  left: 50%;
-  bottom: 10px;
-  z-index: 12;
-  transform: translate(-50%, 6px);
-  opacity: 0;
-  pointer-events: none;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.34rem;
-  max-width: calc(100% - 1.4rem);
-  padding: 0.32rem 0.72rem;
-  border-radius: 99px;
-  background: rgba(15, 23, 42, 0.94);
-  color: #F8FAFC;
-  font-size: 0.67rem;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.24);
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pc3d-doc-tooltip.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-.pc3d-tt-raw {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #CBD5E1;
-}
-
-.pc3d-tt-arrow {
-  color: #94A3B8;
-  font-weight: 800;
-}
-
-.pc3d-tt-clean {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  color: #6EE7B7;
-  font-weight: 800;
-}
-
-.pc3d-tt-badge {
-  background: rgba(255, 255, 255, 0.14);
-  color: #FDE68A;
-  padding: 1px 6px;
-  border-radius: 99px;
-  font-size: 0.62rem;
-  font-weight: 800;
-}
-
-.pc3d-tt-dest {
-  color: #FCD34D;
-  font-weight: 700;
 }
 
 /* Fester, ruhiger 3D-Desktop-Viewport (ohne 360°-Drehung) */
@@ -6905,23 +7325,6 @@ textarea.form-control {
   color: #047857;
   border-color: #A7F3D0;
   background: #ECFDF5;
-}
-
-.pc3d-manifest-pill {
-  margin-bottom: 0.85rem;
-  font-size: 0.58rem;
-  font-weight: 800;
-  color: #047857;
-  background: #FFFFFF;
-  border: 1px solid #A7F3D0;
-  border-radius: 99px;
-  padding: 3px 9px;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.12);
-}
-
-.pc3d-manifest-pill.is-hidden {
-  display: none;
 }
 
 /* Feine gestrichelte Dry-Run-Ziellinien */
@@ -7711,27 +8114,79 @@ textarea.form-control {
   transform: translate(-50%, -50%) scale(1);
 }
 
-/* Dateiname direkt am unteren Rand des weißen PDF-Blatts */
+/* Dateiname am unteren Rand des weißen PDF-Blatts (vor Dry-Run komplett verborgen!) */
 .pc3d-pdf-fname {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.46rem;
   font-weight: 800;
-  color: #1E293B;
-  background: #F1F5F9;
-  border: 1px solid #E2E8F0;
+  color: #1E40AF;
+  background: #EFF6FF;
+  border: 1px solid #93C5FD;
   border-radius: 3px;
   padding: 2px 3px;
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  max-height: 18px;
+  opacity: 1;
+  transition:
+    opacity 0.25s ease,
+    max-height 0.25s ease,
+    padding 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Vor dem Dry-Run (is-unnamed): PDFs tragen keinerlei Namen/Absender – nur anonyme graue Scan-Zeilen! */
+.pc3d-pdf.is-unnamed .pc3d-pdf-head {
+  color: transparent;
+  background: #CBD5E1;
+  border-radius: 2px;
+  height: 4px;
+  width: 68%;
+  margin-bottom: 2px;
+  user-select: none;
+}
+
+.pc3d-pdf.is-unnamed .pc3d-pdf-amt,
+.pc3d-pdf.is-unnamed .pc3d-pdf-amt-inline {
+  opacity: 0;
+}
+
+.pc3d-pdf.is-unnamed .pc3d-pdf-fname {
+  opacity: 0;
+  max-height: 0;
+  padding: 0;
+  border-width: 0;
 }
 
 .pc3d-pdf.is-renamed .pc3d-pdf-fname {
   background: #ECFDF5;
   border-color: #6EE7B7;
   color: #065F46;
+}
+
+.pc3d-pdf.is-teleporting {
+  transition: none !important;
+}
+
+.pc3d-extra-scans {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.pc3d-pdf--under {
+  pointer-events: none;
+  z-index: 0;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+}
+
+.pc3d-pdf--under.is-merged {
+  opacity: 0;
 }
 
 /* Kompakter Demo-Reset-Button in der Monitor-Titelleiste */
@@ -7758,7 +8213,7 @@ textarea.form-control {
   color: #1D4ED8;
 }
 
-/* --- 3. AUFGERÄUMTE STEUERUNG: GENAU DIE 3 HAUPT-AKTIONSBUTTONS --- */
+/* --- 3. 4 FARBIG ABGESTIMMTE HAUPT-AKTIONSBUTTONS (1. Einscannen -> 2. Dry-Run -> 3. Sortieren -> 4. Undo) --- */
 .pc3d-controls {
   display: flex;
   flex-direction: column;
@@ -7766,36 +8221,35 @@ textarea.form-control {
 
 .pc3d-action-bar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.58rem;
 }
 
 .pc3d-action-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.78rem 0.95rem;
+  gap: 0.48rem;
+  padding: 0.74rem 0.72rem;
   border-radius: 11px;
-  border: 1.5px solid #CBD5E1;
-  background: #FFFFFF;
-  color: #0F172A;
+  border: 1.5px solid transparent;
+  color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  white-space: nowrap;
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pc3d-step-badge {
-  width: 23px;
-  height: 23px;
+  width: 22px;
+  height: 22px;
   border-radius: 7px;
-  background: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  color: #334155;
-  font-size: 0.73rem;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #FFFFFF;
+  font-size: 0.72rem;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -7803,61 +8257,65 @@ textarea.form-control {
   flex-shrink: 0;
 }
 
-.pc3d-action-btn--dryrun:hover,
-.pc3d-action-btn--dryrun.is-active {
-  border-color: #2563EB;
-  background: #EFF6FF;
-  color: #1D4ED8;
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.16);
+/* 1. Einscannen (Indigo / Violett) */
+.pc3d-action-btn--scan {
+  border-color: #4F46E5;
+  background: linear-gradient(180deg, #6366F1 0%, #4F46E5 100%);
+  box-shadow: 0 5px 15px rgba(79, 70, 229, 0.24);
 }
-
-.pc3d-action-btn--dryrun:hover .pc3d-step-badge,
-.pc3d-action-btn--dryrun.is-active .pc3d-step-badge {
-  background: #2563EB;
-  border-color: #2563EB;
-  color: #FFFFFF;
-}
-
-.pc3d-action-btn--sort {
-  border-color: #059669;
-  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
-  color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(5, 150, 105, 0.24);
-}
-
-.pc3d-action-btn--sort .pc3d-step-badge {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.42);
-  color: #FFFFFF;
-}
-
-.pc3d-action-btn--sort:hover,
-.pc3d-action-btn--sort.is-active {
-  background: linear-gradient(180deg, #059669 0%, #047857 100%);
-  border-color: #047857;
-  box-shadow: 0 8px 22px rgba(5, 150, 105, 0.34);
+.pc3d-action-btn--scan:hover,
+.pc3d-action-btn--scan.is-active {
+  background: linear-gradient(180deg, #4F46E5 0%, #4338CA 100%);
+  border-color: #3730A3;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36), 0 0 0 3px rgba(99, 102, 241, 0.2);
   transform: translateY(-1px);
 }
 
+/* 2. Dry-Run prüfen (Ozeanblau) */
+.pc3d-action-btn--dryrun {
+  border-color: #2563EB;
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.24);
+}
+.pc3d-action-btn--dryrun:hover,
+.pc3d-action-btn--dryrun.is-active {
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+  border-color: #1E40AF;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.36), 0 0 0 3px rgba(59, 130, 246, 0.2);
+  transform: translateY(-1px);
+}
+
+/* 3. Jetzt sortieren (Smaragdgrün) */
+.pc3d-action-btn--sort {
+  border-color: #059669;
+  background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+  box-shadow: 0 5px 15px rgba(5, 150, 105, 0.24);
+}
+.pc3d-action-btn--sort:hover,
+.pc3d-action-btn--sort.is-active {
+  background: linear-gradient(180deg, #059669 0%, #047857 100%);
+  border-color: #065F46;
+  box-shadow: 0 8px 20px rgba(5, 150, 105, 0.36), 0 0 0 3px rgba(16, 185, 129, 0.2);
+  transform: translateY(-1px);
+}
+
+/* 4. 1-Klick-Undo (Warmes Amber / Orange) */
+.pc3d-action-btn--undo {
+  border-color: #D97706;
+  background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+  box-shadow: 0 5px 15px rgba(217, 119, 6, 0.24);
+}
 .pc3d-action-btn--undo:not(:disabled):hover {
-  border-color: #D97706;
-  background: #FFFBEB;
-  color: #92400E;
-  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.16);
+  background: linear-gradient(180deg, #D97706 0%, #B45309 100%);
+  border-color: #92400E;
+  box-shadow: 0 8px 20px rgba(217, 119, 6, 0.36), 0 0 0 3px rgba(245, 158, 11, 0.22);
+  transform: translateY(-1px);
 }
-
-.pc3d-action-btn--undo:not(:disabled):hover .pc3d-step-badge {
-  background: #D97706;
-  border-color: #D97706;
-  color: #FFFFFF;
-}
-
 .pc3d-action-btn--undo:disabled {
-  opacity: 0.45;
-  background: #F8FAFC;
-  color: #94A3B8;
+  opacity: 0.46;
   cursor: not-allowed;
   box-shadow: none;
+  transform: none;
 }
 
 @media (max-width: 860px) {
@@ -7867,7 +8325,30 @@ textarea.form-control {
   .pc3d-stage { min-height: 360px; }
   .pc3d-viewport { min-height: 290px; }
   .pc3d-rig { --pc-scale: 0.76; }
-  .pc3d-action-bar { grid-template-columns: 1fr; }
+  .pc3d-action-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  /* Auf schmalen Bildschirmen klappt der 3D-Scanner sauber über dem Monitor auf (kein Abschneiden!) */
+  .pc3d-cockpit.is-scanner-view .pc-desk-camera {
+    transform: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pc-scanner-unit {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 240px;
+    display: none;
+    transform: none;
+  }
+  .pc3d-cockpit.is-scanner-view .pc-scanner-unit {
+    display: flex;
+  }
+  .pc-scanner-cable { display: none; }
 }
 
 @media (max-width: 560px) {
@@ -7881,8 +8362,8 @@ textarea.form-control {
   .pc3d-hud-top { padding: 0.5rem 0.55rem 0; }
   .pc3d-hud-status { font-size: 0.57rem; padding: 0.25rem 0.52rem; }
   .pc3d-hud-counter { align-items: flex-start; width: 100%; }
-  .pc3d-edit-banner { font-size: 0.6rem; padding-left: 0.55rem; padding-right: 0.55rem; text-align: center; }
   .pc3d-reset-btn { font-size: 0.62rem; padding: 0.2rem 0.48rem; }
+  .pc3d-action-btn { font-size: 0.74rem; padding: 0.66rem 0.5rem; }
   .mini-pc-rig { max-width: 300px; grid-template-columns: 1fr 56px 1.05fr; }
 }
 
