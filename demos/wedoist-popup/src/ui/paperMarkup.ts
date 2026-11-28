@@ -7,10 +7,10 @@ export interface PaperDomNodes {
 }
 
 const MODULE_META: { id: ModuleId; label: string; short: string }[] = [
-  { id: 'privacy', label: 'Privat-Tresor & Team-Trennung', short: 'Privat-Tresor' },
-  { id: 'ai', label: 'KI-Command-Center', short: 'KI-Center' },
-  { id: 'gps', label: 'GPS-Orts-Erinnerung', short: 'GPS-Trigger' },
-  { id: 'photo', label: 'Wählbare Foto-Komprimierung', short: 'Foto-Sparer' },
+  { id: 'privacy', label: 'Privat, Team & Einfach-Modus', short: 'Privat & Fokus' },
+  { id: 'ai', label: 'KI-Command-Center (Markdown)', short: 'KI-Center' },
+  { id: 'gps', label: 'Orts-Erinnerung (Geofencing)', short: 'Geofencing' },
+  { id: 'photo', label: 'Fotos, Todoist-Import & Backups', short: 'Fotos & Sync' },
 ];
 
 const WEDOIST_MARK_SVG = `
@@ -57,7 +57,7 @@ export function createPaperDomNodes(
             type="text"
             class="wd-quickadd-input"
             data-role="quickadd-input"
-            placeholder="+ Morgen 14 Uhr Angebot prüfen #Montage !p1"
+            placeholder="+ Morgen 14:30 Prüfen #Montage p1"
             autocomplete="off"
             aria-label="Neue Aufgabe hinzufügen"
           />
@@ -99,7 +99,7 @@ export function createPaperDomNodes(
     <div class="paper-sheen" aria-hidden="true"></div>
     <div class="flap-head">
       <span class="flap-tag flap-tag--emerald">Modul 1</span>
-      <strong class="flap-title">Privat-Tresor</strong>
+      <strong class="flap-title">Privat &amp; Einfach-Modus</strong>
     </div>
     <div class="flap-seg" role="group" aria-label="Bereich wechseln">
       <button type="button" class="flap-seg-btn is-active" data-privacy-view="shared">Team</button>
@@ -120,7 +120,7 @@ export function createPaperDomNodes(
       <div class="flap-top-left">
         <span class="flap-tag flap-tag--indigo">Modul 2</span>
         <strong class="flap-title">KI-Command-Center</strong>
-        <p class="flap-mini-line">PDF-Export mit Foto-Sparer (~200 KB) im Portal ergänzen</p>
+        <p class="flap-mini-line">Entwurf → Bereit → Erledigt · 1-Klick Markdown-Export</p>
       </div>
       <button type="button" class="flap-action-btn flap-action-btn--indigo" data-role="ai-copy-btn">
         Prompt kopieren
@@ -157,7 +157,7 @@ export function createPaperDomNodes(
     <div class="paper-sheen" aria-hidden="true"></div>
     <div class="flap-head">
       <span class="flap-tag flap-tag--amber">Modul 4</span>
-      <strong class="flap-title">Foto-Upload</strong>
+      <strong class="flap-title">Fotos, Import &amp; Backups</strong>
     </div>
     <button type="button" class="flap-photo-toggle" data-role="photo-toggle">
       <span class="flap-photo-pill" data-role="photo-pill"></span>
@@ -297,13 +297,13 @@ export function createPaperDomNodes(
         privacyBody.innerHTML = `
           <div class="flap-folder-item"><span class="dot dot--blue"></span>#Montage · Team</div>
           <div class="flap-folder-item"><span class="dot dot--green"></span>#Einkauf · Geteilt</div>
-          <div class="flap-note">Alle Teammitglieder synchron</div>
+          <div class="flap-note">Liste, Kanban &amp; Einfach-Modus</div>
         `;
       } else {
         privacyBody.innerHTML = `
           <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Steuer Q4 · Gesperrt</div>
-          <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Ideen · Nur ich</div>
-          <div class="flap-note">Strikt getrennt per Zugriffsregel</div>
+          <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Fokus-Projekt · Nur ich</div>
+          <div class="flap-note">Strikt privat · Realtime-Sync</div>
         `;
       }
     }
@@ -322,8 +322,8 @@ export function createPaperDomNodes(
     if (gpsStatus) {
       const siteText =
         state.gpsActiveSite === 'baustelle'
-          ? 'Radius 150 m · Checkliste Raum 102'
-          : 'Radius 150 m · Dichtungsbänder';
+          ? 'Ankunft 150 m · Raum 102'
+          : 'Verlassen · Einkaufsliste';
       gpsStatus.innerHTML = state.gpsTriggered
         ? `<span class="gps-pulse"></span><strong>Ankunft erkannt:</strong> ${siteText}`
         : `<span class="gps-idle"></span>${siteText}`;
@@ -338,8 +338,8 @@ export function createPaperDomNodes(
       photoPill.textContent = state.photoCompressed ? '~200 KB' : 'Original';
       photoLabel.textContent = state.photoCompressed ? 'Spartarif aktiv' : 'Volle Auflösung';
       photoMeter.innerHTML = state.photoCompressed
-        ? `<div class="photo-bar"><span style="width:12%"></span></div><small>184 KB statt 4,2 MB</small>`
-        : `<div class="photo-bar photo-bar--full"><span style="width:100%"></span></div><small>4,2 MB Originaldatei</small>`;
+        ? `<div class="photo-bar"><span style="width:12%"></span></div><small>Todoist-Import &amp; .json-Backup</small>`
+        : `<div class="photo-bar photo-bar--full"><span style="width:100%"></span></div><small>4,2 MB + Auto-Snapshot</small>`;
     }
 
     onVisualDirty();

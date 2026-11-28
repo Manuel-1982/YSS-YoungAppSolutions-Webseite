@@ -9,8 +9,8 @@
 </head>
 <body>
   <div id="app"></div>
-  <script>var Yf=Object.defineProperty;var $f=(_n,Xt,Fn)=>Xt in _n?Yf(_n,Xt,{enumerable:!0,configurable:!0,writable:!0,value:Fn}):_n[Xt]=Fn;var Ee=(_n,Xt,Fn)=>$f(_n,typeof Xt!="symbol"?Xt+"":Xt,Fn);(function(){"use strict";const _n=[{id:"task-1",title:"Aufmaß & Zargentiefe Raum 102 prüfen",project:"#Montage",priority:1,due:"Heute 14:00",completed:!1},{id:"task-2",title:"Angebot Familie Weber versenden",project:"#Büro",priority:2,due:"Morgen",completed:!1},{id:"task-3",title:"Dichtungsbänder nachbestellen",project:"#Einkauf",priority:3,due:"Freitag",completed:!1}];class Xt{constructor(){Ee(this,"state");Ee(this,"listeners",new Set);this.state={tasks:_n.map(e=>({...e})),modules:{privacy:!0,ai:!1,gps:!1,photo:!1},privacyView:"shared",aiPromptCopied:!1,gpsActiveSite:"baustelle",gpsTriggered:!1,photoCompressed:!0}}getState(){return this.state}subscribe(e){return this.listeners.add(e),()=>this.listeners.delete(e)}emit(){this.listeners.forEach(e=>e(this.state))}addTaskFromQuickAdd(e){const t=e.trim().replace(/^\+\s*/,"");if(!t)return!1;let n=t;const r=n.match(/#([A-Za-zÄÖÜäöüß0-9_-]+)/),s=r?`#${r[1]}`:"#Eingang";n=n.replace(/#[A-Za-zÄÖÜäöüß0-9_-]+/g,"");const a=n.match(/!p([1-4])/i),o=a?Number(a[1]):4;n=n.replace(/!p[1-4]/gi,"");const l=/\b(heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?:\s+\d{1,2}(?::\d{2})?\s*(?:uhr)?)?/i,c=n.match(l),h=c?c[0].charAt(0).toUpperCase()+c[0].slice(1):"Ohne Frist";n=n.replace(l,"");const d=n.replace(/\s+/g," ").trim()||t;return this.state={...this.state,tasks:[{id:`task-${Date.now()}`,title:d,project:s,priority:o,due:h,completed:!1},...this.state.tasks]},this.emit(),!0}toggleTask(e){this.state={...this.state,tasks:this.state.tasks.map(t=>t.id===e?{...t,completed:!t.completed}:t)},this.emit()}toggleModule(e){this.state={...this.state,modules:{...this.state.modules,[e]:!this.state.modules[e]}},this.emit()}setPrivacyView(e){this.state={...this.state,privacyView:e},this.emit()}triggerAiPromptCopy(){const e=["### KI-Arbeitsauftrag (WeDoIst)","- Projekt: Kundenportal & Aufmaß","- Aufgabe: PDF-Bericht mit optionaler Foto-Komprimierung (~200 KB) ergänzen","- Status: Bereit für Umsetzung"].join(`
-`);navigator.clipboard&&typeof navigator.clipboard.writeText=="function"&&navigator.clipboard.writeText(e).catch(()=>{}),this.state={...this.state,aiPromptCopied:!0},this.emit(),window.setTimeout(()=>{this.state={...this.state,aiPromptCopied:!1},this.emit()},2e3)}selectGpsSite(e){this.state={...this.state,gpsActiveSite:e,gpsTriggered:!0},this.emit()}togglePhotoCompression(){this.state={...this.state,photoCompressed:!this.state.photoCompressed},this.emit()}}const Fn=[{id:"privacy",label:"Privat-Tresor & Team-Trennung",short:"Privat-Tresor"},{id:"ai",label:"KI-Command-Center",short:"KI-Center"},{id:"gps",label:"GPS-Orts-Erinnerung",short:"GPS-Trigger"},{id:"photo",label:"Wählbare Foto-Komprimierung",short:"Foto-Sparer"}],Go=`
+  <script>var Yf=Object.defineProperty;var $f=(_n,Xt,Fn)=>Xt in _n?Yf(_n,Xt,{enumerable:!0,configurable:!0,writable:!0,value:Fn}):_n[Xt]=Fn;var Ee=(_n,Xt,Fn)=>$f(_n,typeof Xt!="symbol"?Xt+"":Xt,Fn);(function(){"use strict";const _n=[{id:"task-1",title:"Aufmaß & Zargentiefe Raum 102 prüfen",project:"#Montage",priority:1,due:"Heute 14:00",completed:!1},{id:"task-2",title:"Angebot Familie Weber versenden",project:"#Büro",priority:2,due:"Morgen",completed:!1},{id:"task-3",title:"Dichtungsbänder nachbestellen",project:"#Einkauf",priority:3,due:"Freitag",completed:!1}];class Xt{constructor(){Ee(this,"state");Ee(this,"listeners",new Set);this.state={tasks:_n.map(e=>({...e})),modules:{privacy:!0,ai:!1,gps:!1,photo:!1},privacyView:"shared",aiPromptCopied:!1,gpsActiveSite:"baustelle",gpsTriggered:!1,photoCompressed:!0}}getState(){return this.state}subscribe(e){return this.listeners.add(e),()=>this.listeners.delete(e)}emit(){this.listeners.forEach(e=>e(this.state))}addTaskFromQuickAdd(e){const t=e.trim().replace(/^\+\s*/,"");if(!t)return!1;let n=t;const r=n.match(/#([A-Za-zÄÖÜäöüß0-9_-]+)/),s=r?`#${r[1]}`:"#Eingang";n=n.replace(/#[A-Za-zÄÖÜäöüß0-9_-]+/g,"");const a=n.match(/(?:^|\s)!?p([1-4])\b/i),o=a?Number(a[1]):4;n=n.replace(/(?:^|\s)!?p[1-4]\b/gi," "),n=n.replace(/!ai:[A-Za-z0-9_-]+/gi,"");const l=/\b(heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|täglich|werktags)(?:\s+\d{1,2}(?::\d{2})?\s*(?:uhr)?)?/i,c=n.match(l),h=c?c[0].charAt(0).toUpperCase()+c[0].slice(1):"Ohne Frist";n=n.replace(l,"");const d=n.replace(/\s+/g," ").trim()||t;return this.state={...this.state,tasks:[{id:`task-${Date.now()}`,title:d,project:s,priority:o,due:h,completed:!1},...this.state.tasks]},this.emit(),!0}toggleTask(e){this.state={...this.state,tasks:this.state.tasks.map(t=>t.id===e?{...t,completed:!t.completed}:t)},this.emit()}toggleModule(e){this.state={...this.state,modules:{...this.state.modules,[e]:!this.state.modules[e]}},this.emit()}setPrivacyView(e){this.state={...this.state,privacyView:e},this.emit()}triggerAiPromptCopy(){const e=["### KI-Arbeitsauftrag (WeDoIst)","- Projekt: Kundenportal & Aufmaß","- Aufgabe: PDF-Bericht mit optionaler Foto-Komprimierung (~200 KB) ergänzen","- Status: Bereit für Umsetzung"].join(`
+`);navigator.clipboard&&typeof navigator.clipboard.writeText=="function"&&navigator.clipboard.writeText(e).catch(()=>{}),this.state={...this.state,aiPromptCopied:!0},this.emit(),window.setTimeout(()=>{this.state={...this.state,aiPromptCopied:!1},this.emit()},2e3)}selectGpsSite(e){this.state={...this.state,gpsActiveSite:e,gpsTriggered:!0},this.emit()}togglePhotoCompression(){this.state={...this.state,photoCompressed:!this.state.photoCompressed},this.emit()}}const Fn=[{id:"privacy",label:"Privat, Team & Einfach-Modus",short:"Privat & Fokus"},{id:"ai",label:"KI-Command-Center (Markdown)",short:"KI-Center"},{id:"gps",label:"Orts-Erinnerung (Geofencing)",short:"Geofencing"},{id:"photo",label:"Fotos, Todoist-Import & Backups",short:"Fotos & Sync"}],Go=`
 <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true" class="wd-brand-icon">
   <rect width="64" height="64" rx="15" fill="#dc4c3e"/>
   <path d="M13 33l9 9 20-20" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -34,7 +34,7 @@
             type="text"
             class="wd-quickadd-input"
             data-role="quickadd-input"
-            placeholder="+ Morgen 14 Uhr Angebot prüfen #Montage !p1"
+            placeholder="+ Morgen 14:30 Prüfen #Montage p1"
             autocomplete="off"
             aria-label="Neue Aufgabe hinzufügen"
           />
@@ -67,7 +67,7 @@
     <div class="paper-sheen" aria-hidden="true"></div>
     <div class="flap-head">
       <span class="flap-tag flap-tag--emerald">Modul 1</span>
-      <strong class="flap-title">Privat-Tresor</strong>
+      <strong class="flap-title">Privat &amp; Einfach-Modus</strong>
     </div>
     <div class="flap-seg" role="group" aria-label="Bereich wechseln">
       <button type="button" class="flap-seg-btn is-active" data-privacy-view="shared">Team</button>
@@ -81,7 +81,7 @@
       <div class="flap-top-left">
         <span class="flap-tag flap-tag--indigo">Modul 2</span>
         <strong class="flap-title">KI-Command-Center</strong>
-        <p class="flap-mini-line">PDF-Export mit Foto-Sparer (~200 KB) im Portal ergänzen</p>
+        <p class="flap-mini-line">Entwurf → Bereit → Erledigt · 1-Klick Markdown-Export</p>
       </div>
       <button type="button" class="flap-action-btn flap-action-btn--indigo" data-role="ai-copy-btn">
         Prompt kopieren
@@ -104,7 +104,7 @@
     <div class="paper-sheen" aria-hidden="true"></div>
     <div class="flap-head">
       <span class="flap-tag flap-tag--amber">Modul 4</span>
-      <strong class="flap-title">Foto-Upload</strong>
+      <strong class="flap-title">Fotos, Import &amp; Backups</strong>
     </div>
     <button type="button" class="flap-photo-toggle" data-role="photo-toggle">
       <span class="flap-photo-pill" data-role="photo-pill"></span>
@@ -130,12 +130,12 @@
         `).join("")),t.querySelectorAll("[data-mod-toggle]").forEach(b=>{const R=b.getAttribute("data-mod-toggle"),I=g.modules[R];b.classList.toggle("is-on",I),b.setAttribute("aria-pressed",I?"true":"false")}),n.querySelectorAll("[data-privacy-view]").forEach(b=>{const R=b.getAttribute("data-privacy-view");b.classList.toggle("is-active",R===g.privacyView)});const u=n.querySelector('[data-role="privacy-body"]');u&&(g.privacyView==="shared"?u.innerHTML=`
           <div class="flap-folder-item"><span class="dot dot--blue"></span>#Montage · Team</div>
           <div class="flap-folder-item"><span class="dot dot--green"></span>#Einkauf · Geteilt</div>
-          <div class="flap-note">Alle Teammitglieder synchron</div>
+          <div class="flap-note">Liste, Kanban &amp; Einfach-Modus</div>
         `:u.innerHTML=`
           <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Steuer Q4 · Gesperrt</div>
-          <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Ideen · Nur ich</div>
-          <div class="flap-note">Strikt getrennt per Zugriffsregel</div>
-        `),d&&(d.textContent=g.aiPromptCopied?"✓ Prompt kopiert":"Prompt kopieren",d.classList.toggle("is-copied",g.aiPromptCopied)),s.querySelectorAll("[data-gps-site]").forEach(b=>{b.classList.toggle("is-active",b.getAttribute("data-gps-site")===g.gpsActiveSite)});const A=s.querySelector('[data-role="gps-status"]');if(A){const b=g.gpsActiveSite==="baustelle"?"Radius 150 m · Checkliste Raum 102":"Radius 150 m · Dichtungsbänder";A.innerHTML=g.gpsTriggered?`<span class="gps-pulse"></span><strong>Ankunft erkannt:</strong> ${b}`:`<span class="gps-idle"></span>${b}`}const T=a.querySelector('[data-role="photo-pill"]'),y=a.querySelector('[data-role="photo-label"]'),U=a.querySelector('[data-role="photo-meter"]');T&&y&&U&&(f==null||f.classList.toggle("is-compressed",g.photoCompressed),T.textContent=g.photoCompressed?"~200 KB":"Original",y.textContent=g.photoCompressed?"Spartarif aktiv":"Volle Auflösung",U.innerHTML=g.photoCompressed?'<div class="photo-bar"><span style="width:12%"></span></div><small>184 KB statt 4,2 MB</small>':'<div class="photo-bar photo-bar--full"><span style="width:100%"></span></div><small>4,2 MB Originaldatei</small>'),e()};return p(i.getState()),{mainSheet:t,flaps:o,syncFromState:p}}/**
+          <div class="flap-folder-item flap-folder-item--lock"><span class="dot dot--red"></span>Fokus-Projekt · Nur ich</div>
+          <div class="flap-note">Strikt privat · Realtime-Sync</div>
+        `),d&&(d.textContent=g.aiPromptCopied?"✓ Prompt kopiert":"Prompt kopieren",d.classList.toggle("is-copied",g.aiPromptCopied)),s.querySelectorAll("[data-gps-site]").forEach(b=>{b.classList.toggle("is-active",b.getAttribute("data-gps-site")===g.gpsActiveSite)});const A=s.querySelector('[data-role="gps-status"]');if(A){const b=g.gpsActiveSite==="baustelle"?"Ankunft 150 m · Raum 102":"Verlassen · Einkaufsliste";A.innerHTML=g.gpsTriggered?`<span class="gps-pulse"></span><strong>Ankunft erkannt:</strong> ${b}`:`<span class="gps-idle"></span>${b}`}const T=a.querySelector('[data-role="photo-pill"]'),y=a.querySelector('[data-role="photo-label"]'),U=a.querySelector('[data-role="photo-meter"]');T&&y&&U&&(f==null||f.classList.toggle("is-compressed",g.photoCompressed),T.textContent=g.photoCompressed?"~200 KB":"Original",y.textContent=g.photoCompressed?"Spartarif aktiv":"Volle Auflösung",U.innerHTML=g.photoCompressed?'<div class="photo-bar"><span style="width:12%"></span></div><small>Todoist-Import &amp; .json-Backup</small>':'<div class="photo-bar photo-bar--full"><span style="width:100%"></span></div><small>4,2 MB + Auto-Snapshot</small>'),e()};return p(i.getState()),{mainSheet:t,flaps:o,syncFromState:p}}/**
  * @license
  * Copyright 2010-2025 Three.js Authors
  * SPDX-License-Identifier: MIT

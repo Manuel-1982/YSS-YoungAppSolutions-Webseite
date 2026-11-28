@@ -92,12 +92,13 @@ export class WeDoIstStore {
     const project = projMatch ? `#${projMatch[1]}` : '#Eingang';
     rest = rest.replace(/#[A-Za-zÄÖÜäöüß0-9_-]+/g, '');
 
-    const prioMatch = rest.match(/!p([1-4])/i);
+    const prioMatch = rest.match(/(?:^|\s)!?p([1-4])\b/i);
     const priority = (prioMatch ? Number(prioMatch[1]) : 4) as 1 | 2 | 3 | 4;
-    rest = rest.replace(/!p[1-4]/gi, '');
+    rest = rest.replace(/(?:^|\s)!?p[1-4]\b/gi, ' ');
+    rest = rest.replace(/!ai:[A-Za-z0-9_-]+/gi, '');
 
     const dueRegex =
-      /\b(heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?:\s+\d{1,2}(?::\d{2})?\s*(?:uhr)?)?/i;
+      /\b(heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|täglich|werktags)(?:\s+\d{1,2}(?::\d{2})?\s*(?:uhr)?)?/i;
     const dueMatch = rest.match(dueRegex);
     const due = dueMatch
       ? dueMatch[0].charAt(0).toUpperCase() + dueMatch[0].slice(1)

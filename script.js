@@ -5078,8 +5078,23 @@ Projektleitung</div>
       activeModalCleanup = null;
     }
 
-    // 5. Tool (WeDoIst Pop-up-Faltblatt): Minimaler Header oben, sofort voller Fokus auf die interaktive Demo, Details erst unten
+    // 5. Tool (WeDoIst Pop-up-Faltblatt): Minimaler Header oben, sofort voller Fokus auf die interaktive Demo, Details + Features unten
     if (proj.id === "wedoist-popup") {
+      const metricsHtml = (proj.metrics || [])
+        .map(
+          (m) => `
+          <div class="modal-metric-card">
+            <div class="modal-metric-top">
+              <span class="modal-metric-icon" aria-hidden="true">${m.iconSvg || m.icon || ""}</span>
+              <span class="modal-metric-value">${m.value}</span>
+            </div>
+            <div class="modal-metric-label">${m.label}</div>
+            <div class="modal-metric-desc">${m.desc}</div>
+          </div>
+        `
+        )
+        .join("");
+
       const beforePoints = (proj.beforeAfter?.before?.points || [])
         .map(
           (pt) => `
@@ -5102,6 +5117,20 @@ Projektleitung</div>
         )
         .join("");
 
+      const featuresHtml = (proj.featureCards || [])
+        .map(
+          (f) => `
+          <div class="modal-feature-card">
+            <div class="modal-feature-icon" aria-hidden="true">${f.iconSvg || f.icon || ""}</div>
+            <div class="modal-feature-body">
+              <h5>${f.title}</h5>
+              <p>${f.desc}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
       modalContentHost.innerHTML = `
         <div class="modal-header-compact">
           <img src="${proj.originalGraphic}" alt="${proj.originalGraphicAlt || proj.title}" class="modal-compact-icon" width="42" height="42" />
@@ -5120,6 +5149,12 @@ Projektleitung</div>
           ></iframe>
         </div>
 
+        ${
+          metricsHtml
+            ? `<div class="modal-metrics-grid modal-metrics-grid--below">${metricsHtml}</div>`
+            : ""
+        }
+
         <div class="modal-compare-grid modal-compare-grid--below">
           <div class="compare-card compare-card--before">
             <div class="compare-head">
@@ -5136,6 +5171,15 @@ Projektleitung</div>
             <ul class="compare-list">${afterPoints}</ul>
           </div>
         </div>
+
+        ${
+          featuresHtml
+            ? `<div class="modal-features-section">
+          <h4 class="modal-section-title">Wichtige Funktionen im Überblick</h4>
+          <div class="modal-features-grid">${featuresHtml}</div>
+        </div>`
+            : ""
+        }
 
         <div class="modal-footer-cta">
           <div class="modal-footer-text">

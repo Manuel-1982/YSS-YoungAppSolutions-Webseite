@@ -320,23 +320,33 @@ window.YAS_PROJECTS = [
     featureCards: [
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
-        title: "Smart Quick-Add & Serienregeln",
-        desc: "Erkennt „morgen 14:30“ oder „werktags“ live im Text, plus #Projekt, @Label, p1–p4, +Person, !ai:bereit, Diktierfunktion und Q / Shortcuts."
+        title: "Smart Quick-Add, NLP & Sprache",
+        desc: "Erkennt „morgen 14:30“ oder „am 15.12.“ live (pfirsichfarben markiert, per Backspace verwerfbar), inkl. #Projekt, @Label, p1–p4, +Person, !ai:..., Diktat & Shortcuts (Q, /, Esc)."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>`,
+        title: "Ansichten, Kanban & Serienregeln",
+        desc: "Eingang, Heute, Demnächst, Mir zugewiesen & KI-Board; je Projekt Liste ↔ Kanban per Drag & Drop, Abschnitte, Unteraufgaben, Wiederholungen („alle 2 Wochen“) & Undo-Toast."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
-        title: "Team, Privat & Einfach-Modus",
-        desc: "Geteilte vs. streng private Projekte, Listen-/Kanban-Drag & Drop, Unteraufgaben, Undo-Toast sowie ablenkungsfreier Einfach-Modus pro Nutzer."
+        title: "Multi-User, Privat & Einfach-Modus",
+        desc: "Geteilte Haushalts-/Teamprojekte vs. streng private Ordner plus individueller Einfach-Modus pro Nutzer (reduziert auf ein Fokus-Projekt ohne Ballast)."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>`,
-        title: "KI-Command-Center & Geofencing",
-        desc: "Status-Pipeline (Entwurf → Bereit → Erledigt) mit 1-Klick-Markdown-Prompt, plus ortsbasierte Erinnerungen bei Ankunft/Verlassen & Foto-Komprimierung."
+        title: "KI-Command-Center & Prompt-Export",
+        desc: "Getrennte KI-Boards mit 4-Stufen-Pipeline (Entwurf → Bereit → In Arbeit → Erledigt), Mehrfachauswahl und 1-Klick-Markdown-Export für Coding-Agenten."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        title: "Geofencing, Details & Foto-Sparer",
+        desc: "Gespeicherte Orte mit Ankunft-/Verlassen-Trigger (inkl. Cooldown & nativ auf Android), Detail-Drawer mit Kommentaren, Aktivitätslog & Bildkomprimierung im privaten Cloud-Bucket."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-        title: "Offline-First, Import & Snapshots",
-        desc: "Sofortige IndexedDB + Realtime-Sync (auch lokal ohne Cloud), Todoist-API-Import sowie automatische Backups mit .json-Export & 1-Klick-Restore."
+        title: "Offline-First, Todoist-Import & Backups",
+        desc: "IndexedDB + Supabase Realtime-Sync (auch komplett lokal), Web/PWA & Android-App, Todoist-API-Import, Auto-Snapshots mit Geräte-Tag, .json-Restore & geschützter Reset."
       }
     ]
   },
@@ -347,29 +357,85 @@ window.YAS_PROJECTS = [
     isMinimalOriginalCard: true,
     title: "WeDoIst",
     tagline: "Smart Quick-Add, Einfach-Modus, KI-Center & Offline-Sync.",
-    subtitle: "Aufgabenplaner + KI-Command-Center · Web, PWA & native Android-App",
+    subtitle: "Gemeinsam erledigt (+AI) · Web, PWA & native Android-App",
     originalGraphic: "assets/wedoist-icon.png",
     originalGraphicAlt: "WeDoIst Original-App-Icon",
     demoUrl: "demos/wedoist-popup/dist/index.html",
 
+    metrics: [
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        value: "NLP + Q",
+        label: "Smart Quick-Add",
+        desc: "Deutsche Daten & Serienregeln, #Projekt @Label p1–p4, Diktat & Shortcuts"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>`,
+        value: "AI + GPS",
+        label: "KI-Center & Orte",
+        desc: "Markdown-Prompt-Export, Einfach-Modus & Ankunft/Verlassen-Trigger"
+      },
+      {
+        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        value: "0 ms",
+        label: "Offline & Snapshots",
+        desc: "IndexedDB + Realtime-Sync, Todoist-Import & .json-1-Klick-Restore"
+      }
+    ],
+
     beforeAfter: {
       before: {
-        title: "Starrheit bei Standard-Apps",
-        badge: "Entweder / Oder",
+        title: "Klassische To-Do-Apps",
+        badge: "Ohne Extras",
         points: [
-          "Entweder überladene Menüs für alle oder fehlende Power-Module.",
-          "Kein KI-Prompt-Workflow, kein Geofencing, kostenpflichtige Team-Abos."
+          "Entweder überladene Profi-Menüs oder fehlende Sonderfunktionen.",
+          "Kein KI-Command-Center, kein Geofencing, kostenpflichtige Team-Abos.",
+          "Cloud-Zwang ohne eigene Auto-Snapshots und portablen Export."
         ]
       },
       after: {
-        title: "WeDoIst (Das Beste aus 2 Welten)",
+        title: "WeDoIst (+AI & Offline-First)",
         badge: "Bewährt + Frei",
         points: [
-          "Deutsches NLP Quick-Add (#Projekt @Label p1–p4), Liste/Kanban & Einfach-Modus.",
-          "KI-Command-Center (Markdown), Geofencing, Foto-Sparer, Todoist-Import & Backups."
+          "Deutsches NLP Quick-Add („morgen 14:30“), Diktat, Liste/Kanban & Undo-Toast.",
+          "Geteilt vs. Privat, Einfach-Modus, KI-Prompt-Export & Geofencing.",
+          "Offline-First-Sync (auch lokal), Foto-Sparer, Todoist-Import & Snapshots."
         ]
       }
-    }
+    },
+
+    featureCards: [
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        title: "Smart Quick-Add, NLP & Sprache",
+        desc: "Erkennt „morgen 14:30“ oder „am 15.12.“ live im Text (per Backspace verwerfbar), plus #Projekt, @Label, p1–p4, +Person, !ai:..., Diktierfunktion & Q / Esc Shortcuts."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>`,
+        title: "Ansichten, Kanban & Serienregeln",
+        desc: "Eingang, Heute, Demnächst, Mir zugewiesen & KI-Board; Liste ↔ Kanban per Drag & Drop, Abschnitte, Unteraufgaben, Wiederholungen („alle 2 Wochen“) & Undo-Toast."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+        title: "Multi-User, Privat & Einfach-Modus",
+        desc: "Geteilte vs. streng private Projekte plus ablenkungsfreier Einfach-Modus pro Nutzer – reduziert die Oberfläche auf ein einziges Fokus-Projekt."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>`,
+        title: "KI-Command-Center & Prompt-Export",
+        desc: "Eigene KI-Boards mit 4-Stufen-Pipeline (Entwurf → Bereit → In Arbeit → Erledigt), Mehrfachauswahl und 1-Klick-Markdown-Prompt für Coding-Agenten."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+        title: "Geofencing, Details & Foto-Sparer",
+        desc: "Ankunft-/Verlassen-Trigger für gespeicherte Orte (inkl. Cooldown & Android), Detail-Drawer mit Kommentaren, Aktivitätsprotokoll & Bildkomprimierung im privaten Cloud-Storage."
+      },
+      {
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+        title: "Offline-First, Todoist-Import & Backups",
+        desc: "IndexedDB + Supabase Realtime-Sync (oder rein lokal), Web/PWA & Android-App, Todoist-API-Import, Auto-Snapshots mit Geräte-Tag, .json-Restore & geschützter Reset."
+      }
+    ]
   },
   {
     id: "papercraft",
