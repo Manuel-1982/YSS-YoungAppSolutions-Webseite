@@ -443,80 +443,80 @@ window.YAS_PROJECTS = [
     platformBadge: "Windows Desktop & PWA · Lokal",
     logo: "assets/papercraft-logo.svg",
     title: "PaperCraft",
-    tagline: "PDF-Stapel lokal per Regel-Engine & opt. KI mit Datenschutz-Schleuse sortieren.",
-    subtitle: "Ordnung für jede Datei · Lokal, vorab prüfbar & 1-Klick-Undo auf Windows",
+    tagline: "Schluss mit dem Sonntagabend am Scan-Stapel: Belege in Minuten sauber benannt & im richtigen Windows-Ordner.",
+    subtitle: "Ordnung für jede Datei · Volle Transparenz vor jedem Klick, direkt auf deinem PC",
     shortText:
-      "Prüft PDF-Stapel risikofrei im Dry-Run, sortiert Belege offline über Regeln (rules.yaml) und schwärzt vor optionaler KI lokal IBAN, Karte & PIN.",
+      "Spart jede Woche nervige Ablage-Arbeit: Liest ganze Scan-Stapel in Sekunden, zeigt jeden Vorschlag vorab transparent in der Vorschau und sortiert direkt in dein bestehendes Windows-Archiv.",
     cardBullets: [
-      "Dry-Run mit Ampel-Konfidenz, 4 Modi & 1-Klick-Lernfunktion (rules.yaml)",
-      "Lokale IBAN-/CVV-/PIN-Maskierung + Vision-Fallback für reine Bild-Scans",
-      "Doppel-Ablage, 6.200+-Ordner-Cache (~0,4 s) & 1-Klick-Undo per Manifest"
+      "Kein Abtippen & Durchklicken mehr: ganzer Monatsstapel in Minuten vom Tisch",
+      "Volle Kontrolle statt Blackbox: erst Vorschau prüfen, dann ablegen – jederzeit rückgängig",
+      "Nutzt deine bestehenden Windows-Ordner, lernt per Klick dazu & schwärzt Bankdaten lokal"
     ],
     ctaTitle: "Ähnliches Automatisierungs-Tool für dein Büro gewünscht?",
     ctaSubtitle: "Passgenau für deine Ordnerstruktur und Belege, lokal lauffähig, ohne laufende Cloud-Gebühren.",
 
     metrics: [
       {
-        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-        value: "< 1 Sek.",
-        label: "Regel-Engine & Lernen",
-        desc: "Belege offline sortiert & per 1 Klick als Regel gespeichert"
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        value: "Minuten",
+        label: "statt Feierabend",
+        desc: "ganze Scan-Stapel auf einmal erledigt"
       },
       {
-        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
         value: "6.200+",
-        label: "Ordner-Cache (~0,4 s)",
-        desc: "Klick-Navigator, Doppel-Ablage & sichere Unterordner-Anlage"
+        label: "eigene Ordner",
+        desc: "dein Windows-/OneDrive-Archiv"
       },
       {
-        iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>`,
-        value: "100 %",
-        label: "Dry-Run & 1-Klick-Undo",
-        desc: "Windows-/OneDrive-Pfadprüfung (< 255 Zeichen) & Run-Manifest"
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        value: "Lokal",
+        label: "& ohne Abo",
+        desc: "kein Überschreiben, 1-Klick-Rückgängig"
       }
     ],
 
     beforeAfter: {
       before: {
-        title: "Vorher: Scanner-Chaos",
+        title: "Vorher: Der monatliche Zeitfresser",
         badge: "Ohne App",
         points: [
-          "Jedes PDF einzeln öffnen, Datum & Betrag abtippen.",
-          "Tausende Unterordner mühsam von Hand durchsuchen.",
-          "Überschreiben oder Tippfehler ohne Zurück-Option."
+          "30 PDFs im Eingangsordner: jedes einzeln öffnen, lesen, abtippen und durch Unterordner klicken.",
+          "Im Steuer- oder Garantiefall fehlt der Beleg, weil er damals schnell anders benannt oder verlegt wurde.",
+          "Monat für Monat geht wertvolle Freizeit für stumpfe Sortierarbeit drauf."
         ]
       },
       after: {
-        title: "Nachher: Mit PaperCraft",
-        badge: "Lokal & Sicher",
+        title: "Nachher: In Minuten erledigt",
+        badge: "Mit PaperCraft",
         points: [
-          "Dry-Run & rules.yaml: Stapel mit Ampel-Konfidenz vorab geprüft.",
-          "Datenschutz-Schleuse schwärzt IBAN, Karte & PIN vor optionaler KI.",
-          "Doppel-Ablage, Pfad-Check & 1-Klick-Undo über Run-Manifest."
+          "Ganzer Stapel in einem Rutsch einheitlich benannt („Datum_Absender_Betrag“) und sofort wiederfindbar.",
+          "Glasklare Vorschau vor dem Verschieben: Du siehst jeden Schritt vorab und hast das letzte Wort.",
+          "Funktioniert mit deinen vorhandenen Windows-Ordnern – lokal, diskret und ohne Cloud-Zwang."
         ]
       }
     },
 
     featureCards: [
       {
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
-        title: "Dry-Run & 1-Klick-Regellernen",
-        desc: "Vorab-Analyse mit Konfidenz-Ampel, 4 Ausführungsmodi und 1-Klick-Speichern direkt in die lokale rules.yaml."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        title: "Dein Monatsstapel in Minuten statt am Sonntagabend",
+        desc: "Kein einzelnes Öffnen, Abtippen und Wegklicken mehr: PaperCraft liest jeden Beleg – auch reine Handy-Fotos – und macht sofort fertige Vorschläge für Dateiname und Ordner."
       },
       {
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/></svg>`,
-        title: "Datenschutz-Schleuse & Vision-KI",
-        desc: "Schwärzt IBAN, Karte, CVV & PIN lokal; liest Bild-Scans per Vision-Fallback und schützt bereits gute Dateinamen."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+        title: "Volle Kontrolle statt „KI-Blackbox“",
+        desc: "Bevor eine einzige Datei bewegt wird, siehst du jeden Vorschlag mit Ampel-Sicherheit und PDF-Vorschau daneben. Ziele änderst du per Klick – und ein Klick holt den ganzen Lauf zurück."
       },
       {
         iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
-        title: "Doppel-Ablage & Ordner-Navigator",
-        desc: "Gleichzeitiges Duplizieren in weitere Zielordner (z. B. Steuer); neue Unterordner nur kontrolliert, Top-Level gesperrt."
+        title: "Passt sich deinem Archiv an – nicht umgekehrt",
+        desc: "Deine gewachsene Windows-Ordnerstruktur bleibt exakt wie sie ist. Neue Belege merkst du dir mit 1 Klick für die Zukunft – und Steuer- oder Versicherungsbelege landen auf Wunsch automatisch doppelt im Archiv."
       },
       {
-        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
-        title: "Pfad-Check, Undo & Zweitmonitor",
-        desc: "Verhindert Überschreiben (TOCTOU) & Pfadfehler, bietet 1-Klick-Undo per Manifest sowie eine Dual-Monitor-PDF-Vorschau."
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/></svg>`,
+        title: "Nachvollziehbar & diskret bei deinen Daten",
+        desc: "Wiederkehrende Belege erkennt PaperCraft 100 % offline über feste Regeln. Hilft bei unbekannten Schreiben die KI, werden IBAN, Kartennummern und PINs vorher automatisch lokal geschwärzt."
       }
     ]
   }

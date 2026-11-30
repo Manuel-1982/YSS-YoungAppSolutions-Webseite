@@ -2422,7 +2422,7 @@ Projektleitung</div>
 
                         <div class="pc3d-hud-counter" id="pc3d-hud-counter">
                           <strong id="pc3d-counter-main">0 Dateien verändert</strong>
-                          <span id="pc3d-counter-sub">Noch keine Dateinamen · Bereit für Dry-Run</span>
+                          <span id="pc3d-counter-sub">Noch keine Dateinamen · Bereit für die Vorschau</span>
                         </div>
                       </div>
 
@@ -2696,25 +2696,37 @@ Projektleitung</div>
             </div>
           </div>
 
-          <!-- 4 FARBIG ABGESTIMMTE HAUPT-SCHRITT-BUTTONS (1. Einscannen -> 2. Dry-Run -> 3. Sortieren -> 4. Undo) -->
+          <!-- 4 FARBIG ABGESTIMMTE HAUPT-SCHRITT-BUTTONS MIT KLEINER ANLEITUNGS-UNTERSCHRIFT -->
           <div class="pc3d-controls">
             <div class="pc3d-action-bar" role="group" aria-label="PaperCraft 4-Schritte-Steuerung">
-              <button type="button" class="pc3d-action-btn pc3d-action-btn--scan" id="pc3d-btn-scan">
-                <span class="pc3d-step-badge">1</span>
-                <span>Einscannen</span>
-              </button>
-              <button type="button" class="pc3d-action-btn pc3d-action-btn--dryrun" id="pc3d-btn-dryrun">
-                <span class="pc3d-step-badge">2</span>
-                <span>Dry-Run prüfen</span>
-              </button>
-              <button type="button" class="pc3d-action-btn pc3d-action-btn--sort" id="pc3d-btn-sort">
-                <span class="pc3d-step-badge">3</span>
-                <span>Jetzt sortieren</span>
-              </button>
-              <button type="button" class="pc3d-action-btn pc3d-action-btn--undo" id="pc3d-btn-undo" disabled>
-                <span class="pc3d-step-badge">4</span>
-                <span>1-Klick-Undo</span>
-              </button>
+              <div class="pc3d-step-item">
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--scan" id="pc3d-btn-scan">
+                  <span class="pc3d-step-badge">1</span>
+                  <span>Einscannen</span>
+                </button>
+                <span class="pc3d-step-hint">Stapel vom Scanner holen</span>
+              </div>
+              <div class="pc3d-step-item">
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--dryrun" id="pc3d-btn-dryrun">
+                  <span class="pc3d-step-badge">2</span>
+                  <span>Vorschau prüfen</span>
+                </button>
+                <span class="pc3d-step-hint">Vorschläge sehen &amp; Ziele anklicken</span>
+              </div>
+              <div class="pc3d-step-item">
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--sort" id="pc3d-btn-sort">
+                  <span class="pc3d-step-badge">3</span>
+                  <span>Jetzt sortieren</span>
+                </button>
+                <span class="pc3d-step-hint">Geprüften Stapel ablegen</span>
+              </div>
+              <div class="pc3d-step-item">
+                <button type="button" class="pc3d-action-btn pc3d-action-btn--undo" id="pc3d-btn-undo" disabled>
+                  <span class="pc3d-step-badge">4</span>
+                  <span>Rückgängig</span>
+                </button>
+                <span class="pc3d-step-hint">Alles 1:1 zurückholen</span>
+              </div>
             </div>
           </div>
         </div>
@@ -4592,11 +4604,11 @@ Projektleitung</div>
           if (counterSub) {
             counterSub.textContent = scannerView
               ? "Drücke links auf „SCAN“ zum Einziehen neuer Belege"
-              : "Noch keine Dateinamen · Bereit für Dry-Run";
+              : "Noch keine Dateinamen · Bereit für die Vorschau";
           }
           if (inboxCount) inboxCount.textContent = "Ohne Namen";
         } else if (nextPhase === "dryrun") {
-          if (statusText) statusText.textContent = "DRY-RUN AKTIV · PFADE ANPASSBAR";
+          if (statusText) statusText.textContent = "VORSCHAU AKTIV · ZIELE ANPASSBAR";
           if (counterMain) counterMain.textContent = "0 Dateien verändert";
           if (counterSub) counterSub.textContent = "Namensvorschläge & Zielordner live anpassbar";
           if (inboxCount) inboxCount.textContent = "Vorschau aktiv";
@@ -4607,10 +4619,10 @@ Projektleitung</div>
         } else if (nextPhase === "sorted") {
           if (statusText) statusText.textContent = "ARCHIV SORTIERT · 0 FEHLER";
           if (counterMain) counterMain.textContent = `5 PDFs sortiert · ${totalDrops} Ablagen`;
-          if (counterSub) counterSub.textContent = "Alle Belege einsortiert · 1-Klick-Undo bereit";
+          if (counterSub) counterSub.textContent = "Alle Belege einsortiert · Jederzeit rückgängig";
           if (inboxCount) inboxCount.textContent = "Eingang leer";
         } else if (nextPhase === "undone") {
-          if (statusText) statusText.textContent = "UNDO WIEDERHERGESTELLT";
+          if (statusText) statusText.textContent = "ALLES ZURÜCKGEHOLT";
           if (counterMain) counterMain.textContent = "0 Dateien verändert";
           if (counterSub) counterSub.textContent = "Ausgangszustand 1:1 wiederhergestellt";
           if (inboxCount) inboxCount.textContent = "Ohne Namen";
@@ -4917,7 +4929,7 @@ Projektleitung</div>
           clearAnimTimers();
           selectedDocKey = null;
           highlightDoc(null);
-          if (statusText) statusText.textContent = "1-KLICK-UNDO LÄUFT RÜCKWÄRTS …";
+          if (statusText) statusText.textContent = "RÜCKGÄNGIG LÄUFT RÜCKWÄRTS …";
           if (counterMain) counterMain.textContent = "Stelle Original-Stapel wieder her …";
           if (btnUndo) btnUndo.disabled = true;
 
@@ -5194,6 +5206,8 @@ Projektleitung</div>
 
       bindShowcaseEvents(modalContentHost, proj.id);
 
+      const modalDialog = modal.querySelector(".modal-dialog");
+      if (modalDialog) modalDialog.scrollTop = 0;
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("modal-open");
@@ -5293,26 +5307,113 @@ Projektleitung</div>
         ${isDoorHeroFirst ? "" : `<p class="modal-project-subtitle">${proj.subtitle}</p>`}
       </div>`;
 
-    modalContentHost.innerHTML = `
+      const subtleFactsHtml = (proj.metrics || [])
+        .map(
+          (m) => `
+          <div class="modal-fact-pill">
+            <span class="modal-fact-icon" aria-hidden="true">${m.iconSvg || m.icon || ""}</span>
+            <div>
+              <strong>${m.value} ${m.label}</strong>
+              <span>${m.desc}</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      modalContentHost.innerHTML = `
       ${headerHtml}
 
       ${
-        isDoorHeroFirst || isPaperCraftCompact
+        isPaperCraftCompact
           ? `<!-- 3D-Hero-Showcase direkt ganz oben -->
+      ${showcaseHtml}
+
+      <!-- Vorher vs. Nachher direkt unterm Monitor: Nutzen sofort sichtbar -->
+      <div class="modal-compare-grid modal-compare-grid--below">
+        <div class="compare-card compare-card--before">
+          <div class="compare-head">
+            <span class="compare-title">${proj.beforeAfter?.before?.title || "Bisheriger Alltag"}</span>
+            <span class="compare-badge compare-badge--before">${proj.beforeAfter?.before?.badge || "Ohne App"}</span>
+          </div>
+          <ul class="compare-list">
+            ${beforePoints}
+          </ul>
+        </div>
+
+        <div class="compare-card compare-card--after">
+          <div class="compare-head">
+            <span class="compare-title">${proj.beforeAfter?.after?.title || "Mit passender Software"}</span>
+            <span class="compare-badge compare-badge--after">${proj.beforeAfter?.after?.badge || "Direkt erfasst"}</span>
+          </div>
+          <ul class="compare-list">
+            ${afterPoints}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Priorisierte Kundenvorteile -->
+      <div class="modal-features-section">
+        <h4 class="modal-section-title">
+          Warum das im Alltag wirklich Zeit spart &amp; Vertrauen schafft
+        </h4>
+        <div class="modal-features-grid">
+          ${featuresHtml}
+        </div>
+      </div>
+
+      <!-- Zahlen & Fakten dezent im Kleinen darunter -->
+      <div class="modal-facts-strip" aria-label="Zahlen und Fakten">
+        ${subtleFactsHtml}
+      </div>`
+          : isDoorHeroFirst
+            ? `<!-- 3D-Hero-Showcase direkt ganz oben -->
       ${showcaseHtml}
 
       <!-- Impact-Kennzahlen im Detailbereich darunter -->
       <div class="modal-metrics-grid modal-metrics-grid--below">
         ${metricsHtml}
+      </div>
+
+      <!-- Vorher vs. Nachher -->
+      <div class="modal-compare-grid">
+        <div class="compare-card compare-card--before">
+          <div class="compare-head">
+            <span class="compare-title">${proj.beforeAfter?.before?.title || "Bisheriger Alltag"}</span>
+            <span class="compare-badge compare-badge--before">${proj.beforeAfter?.before?.badge || "Ohne App"}</span>
+          </div>
+          <ul class="compare-list">
+            ${beforePoints}
+          </ul>
+        </div>
+
+        <div class="compare-card compare-card--after">
+          <div class="compare-head">
+            <span class="compare-title">${proj.beforeAfter?.after?.title || "Mit passender Software"}</span>
+            <span class="compare-badge compare-badge--after">${proj.beforeAfter?.after?.badge || "Direkt erfasst"}</span>
+          </div>
+          <ul class="compare-list">
+            ${afterPoints}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Kernfunktionen & Highlights -->
+      <div class="modal-features-section">
+        <h4 class="modal-section-title">
+          Wichtige Funktionen im Überblick
+        </h4>
+        <div class="modal-features-grid">
+          ${featuresHtml}
+        </div>
       </div>`
-          : `<!-- Impact-Kennzahlen (Sofort ins Auge springend) -->
+            : `<!-- Impact-Kennzahlen (Sofort ins Auge springend) -->
       <div class="modal-metrics-grid">
         ${metricsHtml}
       </div>
 
       <!-- Interaktives Software-Showcase (Mit Animationen & Live-Mockup) -->
-      ${showcaseHtml}`
-      }
+      ${showcaseHtml}
 
       <!-- Vorher vs. Nachher (Visueller Kontrast statt Textwand) -->
       <div class="modal-compare-grid">
@@ -5345,7 +5446,8 @@ Projektleitung</div>
         <div class="modal-features-grid">
           ${featuresHtml}
         </div>
-      </div>
+      </div>`
+      }
 
       <!-- Footer CTA -->
       <div class="modal-footer-cta">
@@ -5361,6 +5463,8 @@ Projektleitung</div>
 
     bindShowcaseEvents(modalContentHost, proj.id);
 
+    const modalDialog = modal.querySelector(".modal-dialog");
+    if (modalDialog) modalDialog.scrollTop = 0;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");

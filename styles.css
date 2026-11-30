@@ -8223,6 +8223,67 @@ textarea.form-control {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.58rem;
+  align-items: start;
+}
+
+.pc3d-step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.28rem;
+}
+
+.pc3d-step-hint {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #64748B;
+  text-align: center;
+  line-height: 1.25;
+  padding: 0 0.15rem;
+}
+
+/* Dezente Zahlen-Daten-Fakten-Leiste ganz unten im PaperCraft-Modal */
+.modal-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed #DDE5F0;
+}
+
+.modal-fact-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.52rem 0.72rem;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.modal-fact-icon {
+  color: var(--yas-accent-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.modal-fact-pill strong {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ys-navy);
+  line-height: 1.2;
+}
+
+.modal-fact-pill span {
+  display: block;
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  line-height: 1.25;
 }
 
 .pc3d-action-btn {
@@ -8326,6 +8387,7 @@ textarea.form-control {
   .pc3d-viewport { min-height: 290px; }
   .pc3d-rig { --pc-scale: 0.76; }
   .pc3d-action-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modal-facts-strip { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
